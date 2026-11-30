@@ -4,11 +4,12 @@
   const textFor = (item, field) => item[`${field}${language() === 'sw' ? 'Sw' : language() === 'so' ? 'So' : ''}`] || item[field] || '';
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
   const imageValue = value => typeof value === 'string' ? value : value && (value.image || value.photo || value.url || value.src || value.path) || '';
-  const imagePath = value => { const path = imageValue(value); return path ? (path.startsWith('/') || /^https?:/i.test(path) ? path : `/${path.replace(/^\.\//, '')}`) : ''; };
+  const imagePath = value => { const path = imageValue(value); if (!path) return ''; if (path.startsWith('/') || /^https?:/i.test(path)) return path; const clean = path.replace(/^\.\//, ''); if (clean.startsWith('assets/uploads/products/')) return `/content/products/${clean}`; return `/${clean}`; };
   const productImages = item => (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean);
   const categoryNames = { Laptop: 'Laptops', Camera: 'Cameras', Printer: 'Printers', 'Phone & Tablet': 'Phones & tablets', Accessories: 'Accessories', Networking: 'Networking', 'Storage & Components': 'Storage & components', 'Audio & Video': 'Audio & video', 'Software & Services': 'Software & services', 'Other Tech': 'Other tech' };
   const categoryLabel = value => categoryNames[value] || (value === 'Laptop' ? 'Laptops' : value || 'Other tech');
   const whatsapp = (name) => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Elmitech, I’m interested in the ${name}. Please confirm today’s price, availability, condition, photos and delivery cost.`)}`;
+  const formatPrice = value => { const amount = Number(String(value).replace(/,/g, '').trim()); return Number.isFinite(amount) ? `KSh ${amount.toLocaleString('en-KE')}` : ''; };
 
   function productCard(item, compact = false) {
     const card = node('article', compact ? 'product-card cms-product-card' : 'catalog-card cms-product-card');
@@ -36,7 +37,7 @@
     copy.append(node('p', compact ? 'product-summary' : '', textFor(item, 'description')));
     // Listing cards stay deliberately short. Photos, full details and specifications live on the detail page.
     const bottom = node('div', compact ? 'product-bottom' : 'cms-product-actions');
-    const price = item.price ? `KSh ${Number(item.price).toLocaleString('en-KE')}` : (item.priceLabel || 'Ask us for today’s price');
+    const price = item.price ? (formatPrice(item.price) || item.priceLabel || 'Ask us for today’s price') : (item.priceLabel || 'Ask us for today’s price');
     bottom.append(node('span', compact ? 'ask-price' : 'catalog-price', price));
     copy.append(bottom);
     const moreLink = node('a', 'button button-dark cms-more-link', 'View details ↗');
