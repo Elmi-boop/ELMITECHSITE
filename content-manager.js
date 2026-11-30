@@ -24,8 +24,7 @@
       photo.append(placeholder);
     }
     const copy = node('div', compact ? 'product-info' : 'catalog-copy');
-    copy.append(node('div', compact ? 'product-kicker' : 'eyebrow', `${item.brand || 'ELMITECH'} · ${item.category || 'TECH'}${item.condition ? ` · ${item.condition}` : ''}`));
-    if (item.topic) copy.append(node('div', 'cms-topic-label', `Best for: ${item.topic}`));
+    // The listing preview is intentionally minimal: image, product name, short summary and price.
     const title = node(compact ? 'h3' : 'h2', '', textFor(item, 'name')); copy.append(title);
     copy.append(node('p', compact ? 'product-summary' : '', textFor(item, 'description')));
     // Keep product cards short: full specifications are shown only on the product detail page.
