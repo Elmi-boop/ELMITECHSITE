@@ -32,7 +32,7 @@ collections:
     media_folder: assets/uploads/products
     public_folder: assets/uploads/products
     fields:
-      - { label: Product name, name: name, widget: string, hint: "Example: HP EliteBook 840 G3 i5 8GB / 256GB SSD" }
+      - { label: Product title (brand + model only), name: name, widget: string, hint: "Enter only the brand and model, for example: Lenovo IdeaPad Slim 3. Do not add specifications, price or extra punctuation here." }
       - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Canon, Epson, Lenovo, Dell, Apple" }
       - { label: Category, name: category, widget: select, options: [Laptop, Camera, Printer, "Phone & Tablet", Accessories, Networking, "Storage & Components", "Audio & Video", "Software & Services", "Other Tech"], default: Laptop, hint: "Choose where this product should appear on the public Laptops & Equipment page." }
       - label: Product gallery (add one photo at a time; first photo is the main image)
@@ -42,8 +42,8 @@ collections:
         min: 0
         field: { label: Product photo, name: image, widget: image, hint: "Choose one photo here. Click Add product photos again for each extra photo." }
       - { label: Price in KSh (optional), name: price, widget: string, required: false, hint: "Leave empty if customers should ask on WhatsApp" }
-      - { label: Short description (shown on the laptop card), name: description, widget: text, hint: "Example: Core i5 · 8GB RAM · 256GB SSD · Refurbished" }
-      - { label: Full description (shown after the customer opens the laptop), name: details, widget: text, required: false }
+      - { label: Short description (shown on the product card), name: description, widget: text, hint: "One clear customer-facing line with confirmed key specifications, separated by ·. Example: 13th Gen Intel Core i5 · 16GB RAM · 512GB SSD · 14-inch display." }
+      - { label: Full description (product details page), name: details, widget: text, required: false, hint: "Write 1–3 short plain-text paragraphs. Do not repeat the product title, add hashtags, or type specifications already entered below." }
       - label: Extra specifications (optional)
         name: specifications
         widget: object

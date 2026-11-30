@@ -10,10 +10,13 @@
   const categoryLabel = value => categoryNames[value] || (value === 'Laptop' ? 'Laptops' : value || 'Other tech');
   const whatsapp = (name) => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Elmitech, I’m interested in the ${name}. Please confirm today’s price, availability, condition, photos and delivery cost.`)}`;
   const formatPrice = value => { const amount = Number(String(value).replace(/,/g, '').trim()); return Number.isFinite(amount) ? `KSh ${amount.toLocaleString('en-KE')}` : ''; };
+  const slugify = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const productSlug = item => typeof item.slug === 'string' && item.slug.trim() && !item.slug.includes('{{') ? item.slug.trim() : slugify(item.name);
 
   function productCard(item, compact = false) {
     const card = node('article', compact ? 'product-card cms-product-card' : 'catalog-card cms-product-card');
-    card.id = item.slug || '';
+    const slug = productSlug(item);
+    card.id = slug;
     const photo = node('div', compact ? 'product-image' : 'catalog-photo');
     const images = productImages(item);
     if (images.length) {
@@ -27,7 +30,7 @@
       photo.append(placeholder);
     }
     const imageLink = node('a', 'cms-product-image-link');
-    imageLink.href = `/product.html?slug=${encodeURIComponent(item.slug || '')}`;
+    imageLink.href = `/product.html?slug=${encodeURIComponent(slug)}`;
     while (photo.firstChild) imageLink.append(photo.firstChild);
     photo.append(imageLink);
 
@@ -41,7 +44,7 @@
     bottom.append(node('span', compact ? 'ask-price' : 'catalog-price', price));
     copy.append(bottom);
     const moreLink = node('a', 'button button-dark cms-more-link', 'View details ↗');
-    moreLink.href = `/product.html?slug=${encodeURIComponent(item.slug || '')}`;
+    moreLink.href = `/product.html?slug=${encodeURIComponent(slug)}`;
     copy.append(moreLink);
     card.append(photo, copy); return card;
   }
@@ -59,9 +62,9 @@
       if (images.length > 1) {
         const thumbs = node('div', 'cms-detail-thumbs');
         images.forEach((path, index) => {
-          const button = node('button', 'cms-detail-thumb'); button.type = 'button';
+          const button = node('button', `cms-detail-thumb${index === 0 ? ' is-active' : ''}`); button.type = 'button';
           const img = node('img'); img.src = imagePath(path); img.alt = `${item.name} photo ${index + 1}`;
-          button.append(img); button.addEventListener('click', () => { mainImage.src = imagePath(path); mainImage.alt = img.alt; });
+          button.append(img); button.addEventListener('click', () => { mainImage.src = imagePath(path); mainImage.alt = img.alt; thumbs.querySelectorAll('.cms-detail-thumb').forEach(thumb => thumb.classList.toggle('is-active', thumb === button)); });
           thumbs.append(button);
         });
         gallery.append(thumbs);
@@ -219,7 +222,7 @@
       addStyles();
       if (document.querySelector('.cms-product-detail')) {
         const slug = new URLSearchParams(location.search).get('slug');
-        const product = productsData.products?.find(x => x.slug === slug && x.published);
+        const product = productsData.products?.find(x => productSlug(x) === slug && x.published);
         if (product) {
           renderProductDetail(product);
           document.title = `${textFor(product, 'name')} | Elmitech`;
