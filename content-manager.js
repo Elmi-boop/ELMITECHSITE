@@ -27,14 +27,12 @@
     // The listing preview is intentionally minimal: image, product name, short summary and price.
     const title = node(compact ? 'h3' : 'h2', '', textFor(item, 'name')); copy.append(title);
     copy.append(node('p', compact ? 'product-summary' : '', textFor(item, 'description')));
-    // Keep product cards short: full specifications are shown only on the product detail page.
-    if (item.warranty) copy.append(node('p', 'cms-warranty', `Warranty: ${item.warranty}`));
+    // Listing cards stay deliberately short. Photos, full details and specifications live on the detail page.
     const bottom = node('div', compact ? 'product-bottom' : 'cms-product-actions');
     const price = item.price ? `KSh ${Number(item.price).toLocaleString('en-KE')}` : (item.priceLabel || 'Ask us for today’s price');
     bottom.append(node('span', compact ? 'ask-price' : 'catalog-price', price));
-    const ask = node('a', compact ? 'button button-dark' : 'button button-dark', compact ? 'Ask on WhatsApp ↗' : 'Ask on WhatsApp');
-    ask.href = whatsapp(item.name); ask.target = '_blank'; ask.rel = 'noreferrer'; bottom.append(ask); copy.append(bottom);
-    const moreLink = node('a', 'button button-dark cms-more-link', 'View full details ↗');
+    copy.append(bottom);
+    const moreLink = node('a', 'button button-dark cms-more-link', 'View details ↗');
     moreLink.href = `/product.html?slug=${encodeURIComponent(item.slug || '')}`;
     copy.append(moreLink);
     card.append(photo, copy); return card;
