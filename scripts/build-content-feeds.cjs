@@ -19,6 +19,15 @@ for (const collection of collections) {
       if (!record || typeof record !== 'object' || Array.isArray(record)) {
         throw new Error('Invalid record: ' + filename);
       }
+      const validSlug = typeof record.slug === 'string' && record.slug.trim() && !record.slug.includes('{{') && !record.slug.includes('}}');
+      if (!validSlug) {
+        record.slug = String(record.name || path.basename(entry.name, '.json'))
+          .normalize('NFKD')
+          .replace(/[\\u0300-\\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
       return record;
     });
 
