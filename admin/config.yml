@@ -35,12 +35,12 @@ collections:
       - { label: Product name, name: name, widget: string, hint: "Example: HP EliteBook 840 G3 i5 8GB / 256GB SSD" }
       - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Canon, Epson, Lenovo, Dell, Apple" }
       - { label: Category, name: category, widget: select, options: [Laptop, Camera, Printer, "Phone & Tablet", Accessories, Networking, "Storage & Components", "Audio & Video", "Software & Services", "Other Tech"], default: Laptop, hint: "Choose where this product should appear on the public Laptops & Equipment page." }
-      - label: Product photos (first photo is the main listing image)
+      - label: Product gallery (add one photo at a time; first photo is the main image)
         name: images
         widget: list
         required: false
         min: 0
-        field: { label: Product photo, name: image, widget: image }
+        field: { label: Product photo, name: image, widget: image, hint: "Choose one photo here. Click Add product photos again for each extra photo." }
       - { label: Price in KSh (optional), name: price, widget: string, required: false, hint: "Leave empty if customers should ask on WhatsApp" }
       - { label: Short description (shown on the laptop card), name: description, widget: text, hint: "Example: Core i5 · 8GB RAM · 256GB SSD · Refurbished" }
       - { label: Full description (shown after the customer opens the laptop), name: details, widget: text, required: false }
