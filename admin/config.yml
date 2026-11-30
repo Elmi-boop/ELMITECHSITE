@@ -67,7 +67,6 @@ collections:
           - { label: Battery, name: battery, widget: string, required: false }
           - { label: Ports, name: ports, widget: text, required: false }
       - { label: Warranty, name: warranty, widget: string, required: false }
-      - { label: WhatsApp number, name: whatsappNumber, widget: hidden, default: "254729111898" }
       - { label: Availability, name: status, widget: select, options: [available, sold, coming soon], default: available }
 
   - name: articles
