@@ -36,16 +36,18 @@
 
     const copy = node('div', compact ? 'product-info' : 'catalog-copy');
     // The listing preview is intentionally minimal: image, product name, short summary and price.
-    const title = node(compact ? 'h3' : 'h2', '', textFor(item, 'name')); copy.append(title);
+    const titleLink = node('a', 'cms-product-title-link');
+    titleLink.href = `/product.html?slug=${encodeURIComponent(slug)}`;
+    const title = node(compact ? 'h3' : 'h2', '', textFor(item, 'name')); titleLink.append(title); copy.append(titleLink);
     copy.append(node('p', compact ? 'product-summary' : '', textFor(item, 'description')));
     // Listing cards stay deliberately short. Photos, full details and specifications live on the detail page.
     const bottom = node('div', compact ? 'product-bottom' : 'cms-product-actions');
     const price = item.price ? (formatPrice(item.price) || item.priceLabel || 'Ask us for today’s price') : (item.priceLabel || 'Ask us for today’s price');
     bottom.append(node('span', compact ? 'ask-price' : 'catalog-price', price));
+    const orderLink = node('a', 'button button-dark cms-whatsapp-order', 'WhatsApp order');
+    orderLink.href = whatsapp(item.name); orderLink.target = '_blank'; orderLink.rel = 'noreferrer';
+    bottom.append(orderLink);
     copy.append(bottom);
-    const moreLink = node('a', 'button button-dark cms-more-link', 'View details ↗');
-    moreLink.href = `/product.html?slug=${encodeURIComponent(slug)}`;
-    copy.append(moreLink);
     card.append(photo, copy); return card;
   }
 
@@ -90,7 +92,7 @@
     if (item.warranty) copy.append(node('p', 'cms-detail-warranty', `Warranty: ${item.warranty}`));
     const price = item.price ? `KSh ${Number(item.price).toLocaleString('en-KE')}` : (item.priceLabel || 'Ask us for today’s price');
     copy.append(node('p', 'cms-detail-price', price));
-    const ask = node('a', 'button button-dark', 'Ask about this laptop on WhatsApp ↗');
+    const ask = node('a', 'button button-dark cms-whatsapp-order', 'WhatsApp order');
     ask.href = whatsapp(item.name); ask.target = '_blank'; ask.rel = 'noreferrer'; copy.append(ask);
     root.append(gallery, copy);
 

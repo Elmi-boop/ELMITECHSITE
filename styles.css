@@ -60,3 +60,13 @@ body{font-size:16px;color:var(--ink)}
   .cms-product-main-image{aspect-ratio:4/3;padding:10px}
   .cms-detail-thumb{width:72px;height:58px}
 }
+
+
+/* Clear product-card actions: clickable title for details, direct WhatsApp order */
+.cms-product-title-link{display:block;color:inherit;text-decoration:none}
+.cms-product-title-link:hover{color:#293fe0}
+.cms-product-title-link h2,.cms-product-title-link h3{color:inherit;transition:color .18s}
+.cms-product-title-link:hover h2,.cms-product-title-link:hover h3{color:#293fe0}
+.cms-product-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cms-whatsapp-order{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+@media(max-width:760px){.cms-product-actions{align-items:stretch}.cms-whatsapp-order{width:100%}}
