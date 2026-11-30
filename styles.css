@@ -70,3 +70,23 @@ body{font-size:16px;color:var(--ink)}
 .cms-product-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .cms-whatsapp-order{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 @media(max-width:760px){.cms-product-actions{align-items:stretch}.cms-whatsapp-order{width:100%}}
+
+
+/* Live ElmiTech YouTube uploads */
+.elmitech-youtube-feed{width:100%;min-width:0}
+.youtube-feed-loading,.youtube-feed-empty{min-height:310px;display:flex;align-items:center;justify-content:center;gap:12px;color:#c4c5d5;font-size:13px;border:1px solid #ffffff20;background:#1b1c55}
+.youtube-feed-spinner{width:19px;height:19px;border:2px solid #ffffff45;border-top-color:#d6b74f;border-radius:50%;animation:ytspin .8s linear infinite}
+@keyframes ytspin{to{transform:rotate(360deg)}}
+.youtube-feed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.youtube-feed-card{min-width:0;display:block;color:#fff;text-decoration:none;background:#1b1c55;border:1px solid #ffffff20;transition:transform .2s,border-color .2s;overflow:hidden}
+.youtube-feed-card:hover{transform:translateY(-4px);border-color:#d6b74f}
+.youtube-feed-thumb{position:relative;display:block;aspect-ratio:16/9;background:#10113b;overflow:hidden}
+.youtube-feed-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.youtube-feed-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#d6b74f;color:#171747;font-size:19px;padding-left:3px;box-shadow:0 5px 18px #0005}
+.youtube-feed-card-copy{display:block;padding:15px 15px 17px}
+.youtube-feed-card-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 13px/1.45 var(--display);color:#fff;min-height:38px}
+.youtube-feed-date{display:block;margin-top:9px;color:#b8b9ca;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.youtube-feed-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:18px}
+.youtube-feed-footer a{color:#e2c45b;text-decoration:none;font-size:10px;font-weight:700}
+.youtube-feed-footer span{color:#aeb0c4;font-size:9px}
+@media(max-width:760px){.youtube-feed-grid{grid-template-columns:1fr;gap:12px}.youtube-feed-card{display:grid;grid-template-columns:42% 58%;align-items:center}.youtube-feed-thumb{height:100%;aspect-ratio:auto;min-height:100px}.youtube-feed-card-copy{padding:12px}.youtube-feed-card-title{font-size:11px;min-height:0}.youtube-feed-play{width:34px;height:34px;font-size:14px}.youtube-feed-loading,.youtube-feed-empty{min-height:190px}}
