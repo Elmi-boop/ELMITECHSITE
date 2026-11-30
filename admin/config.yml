@@ -34,13 +34,12 @@ collections:
     fields:
       - { label: Product name, name: name, widget: string, hint: "Example: HP EliteBook 840 G3 i5 8GB / 256GB SSD" }
       - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Lenovo, Dell, Apple" }
-      - label: Main product image
+      - label: Product photos (first photo is the main listing image)
         name: images
         widget: list
         required: false
         min: 0
-        max: 1
-        field: { label: Main photo, name: image, widget: image }
+        field: { label: Product photo, name: image, widget: image }
       - { label: Price in KSh (optional), name: price, widget: string, required: false, hint: "Leave empty if customers should ask on WhatsApp" }
       - { label: Short description (shown on the laptop card), name: description, widget: text, hint: "Example: Core i5 · 8GB RAM · 256GB SSD · Refurbished" }
       - { label: Full description (shown after the customer opens the laptop), name: details, widget: text, required: false }
