@@ -6,6 +6,8 @@
   const imageValue = value => typeof value === 'string' ? value : value && (value.image || value.photo || value.url || value.src || value.path) || '';
   const imagePath = value => { const path = imageValue(value); return path ? (path.startsWith('/') || /^https?:/i.test(path) ? path : `/${path.replace(/^\.\//, '')}`) : ''; };
   const productImages = item => (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean);
+  const categoryNames = { Laptop: 'Laptops', Camera: 'Cameras', Printer: 'Printers', 'Phone & Tablet': 'Phones & tablets', Accessories: 'Accessories', Networking: 'Networking', 'Storage & Components': 'Storage & components', 'Audio & Video': 'Audio & video', 'Software & Services': 'Software & services', 'Other Tech': 'Other tech' };
+  const categoryLabel = value => categoryNames[value] || (value === 'Laptop' ? 'Laptops' : value || 'Other tech');
   const whatsapp = (name) => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Elmitech, I’m interested in the ${name}. Please confirm today’s price, availability, condition, photos and delivery cost.`)}`;
 
   function productCard(item, compact = false) {
@@ -15,12 +17,12 @@
     const images = productImages(item);
     if (images.length) {
       if (compact) { const badge = node('span', 'product-tag', 'FEATURED PICK'); photo.append(badge); }
-      const img = node('img'); img.src = imagePath(images[0]); img.alt = `${item.name} laptop`;
+      const img = node('img'); img.src = imagePath(images[0]); img.alt = `${item.name} product photo`;
       photo.append(img);
     } else {
       photo.classList.add('catalog-photo-placeholder');
       const placeholder = node('div'); placeholder.append(node('span', '', 'ELMITECH FEATURED'), node('strong', '', item.name));
-      placeholder.append(node('p', '', 'Ask us for current unit photos'));
+      placeholder.append(node('p', '', 'Ask us for current product photos'));
       photo.append(placeholder);
     }
     const imageLink = node('a', 'cms-product-image-link');
@@ -64,7 +66,7 @@
         gallery.append(thumbs);
       }
     } else {
-      gallery.append(node('div', 'cms-detail-empty', 'Laptop photos will be added soon.'));
+      gallery.append(node('div', 'cms-detail-empty', 'Product photos will be added soon.'));
     }
     const copy = node('div', 'cms-product-detail-copy');
     copy.append(node('div', 'eyebrow', `${item.brand || 'ELMITECH'} · ${item.category || 'TECH'}${item.condition ? ` · ${item.condition}` : ''}`));
@@ -154,7 +156,51 @@
   function addStyles() {
     const style = document.createElement('style');
     style.textContent = `.cms-product-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}.cms-product-actions .button{white-space:nowrap}.cms-warranty,.cms-more,.cms-article-expand{font-size:12px;color:#66697b}.cms-more-link{display:inline-block;margin-top:14px;font-weight:700}.cms-topic-label{display:inline-block;margin:4px 0 12px;padding:6px 10px;border-radius:99px;background:#f4f1e7;color:#62511d;font-size:12px;font-weight:700}.cms-gallery-thumbs{display:flex;gap:7px;position:absolute;left:10px;right:10px;bottom:10px;overflow:auto}.cms-gallery-thumb{width:48px;height:42px;flex:0 0 auto;padding:2px;border:1px solid #ddd;background:white;cursor:pointer}.cms-gallery-thumb img{width:100%;height:100%;object-fit:cover}.cms-product-card .catalog-photo,.cms-product-card .product-image{position:relative}.cms-product-image-link{display:block;width:100%;height:100%;color:inherit;text-decoration:none}.cms-product-image-link>img{display:block}.cms-product-image-link>div{height:100%}.cms-video-start,.cms-detail-video-start{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;background:#171747;cursor:pointer;overflow:hidden;margin:18px 0}.cms-video-start img,.cms-detail-video-start img{width:100%;height:100%;object-fit:cover}.cms-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;width:58px;height:58px;color:#fff;background:#293fe0;font-size:21px}.cms-video-card iframe,.cms-related-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin:18px 0}.cms-article-cover{width:100%;max-height:220px;object-fit:cover;margin-bottom:18px}.cms-article-body{white-space:pre-line}.cms-video-card .text-link{display:inline-block;margin-top:14px}.cms-product-gallery{min-width:0}.cms-product-main-image{display:block;width:100%;max-height:620px;object-fit:contain;background:#f0efeb}.cms-detail-thumbs{display:flex;gap:8px;overflow:auto;padding-top:10px}.cms-detail-thumb{width:70px;height:58px;flex:none;padding:3px;border:1px solid #ddd;background:#fff;cursor:pointer}.cms-detail-thumb img{width:100%;height:100%;object-fit:cover}.cms-detail-empty{display:grid;place-items:center;min-height:350px;background:#f0efeb;color:#66697b}.cms-product-detail-copy h1{font:800 clamp(35px,4vw,52px)/1.05 var(--display);letter-spacing:-.055em;margin:12px 0}.cms-product-lede,.cms-product-long-description{font-size:16px;line-height:1.75;color:#555970;white-space:pre-line}.cms-detail-specs{display:grid;grid-template-columns:1fr 1fr;margin:24px 0;border-top:1px solid #e6e5df}.cms-detail-specs div{padding:14px 10px;border-bottom:1px solid #e6e5df}.cms-detail-specs dt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#73758b}.cms-detail-specs dd{margin:4px 0 0;font-size:14px;line-height:1.5}.cms-detail-warranty{font-size:13px;color:#555970}.cms-detail-price{font:800 20px var(--display);margin:20px 0}.cms-related-video{max-width:800px;margin:55px auto 0}.cms-related-video[hidden]{display:none}.cms-related-video h2{font:750 28px var(--display)}.cms-related-video .cms-play-icon{pointer-events:none}`;
+    style.textContent += `
+      .equipment-layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:30px;align-items:start}
+      .equipment-sidebar{position:sticky;top:22px;padding:22px 16px;background:#f3f1ea;border:1px solid #e9e5d8}
+      .equipment-sidebar-heading{display:flex;align-items:center;gap:9px;margin:0 0 16px;font:700 9px var(--sans);letter-spacing:.14em;color:#77798a}
+      .equipment-categories{display:grid;gap:5px}
+      .equipment-category-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 10px;border:1px solid transparent;background:transparent;color:#55576a;text-align:left;font:600 11px var(--sans);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+      .equipment-category-btn:hover{background:#fff;border-color:#e8e5db;color:#171747}
+      .equipment-category-btn.is-active{background:#171747;color:#fff;border-color:#171747}
+      .equipment-count{font-size:9px;opacity:.7}
+      .equipment-sidebar-note{margin-top:18px;padding-top:15px;border-top:1px solid #e2dfd4;font-size:9px;line-height:1.7;color:#858596}
+      .equipment-results{min-width:0}
+      .equipment-results-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 22px}
+      .equipment-results-heading h2{font:750 27px/1.1 var(--display);letter-spacing:-.05em;margin:9px 0 0;color:#171747}
+      .equipment-results-count{font-size:10px;color:#858596}
+      .cms-category-label{display:inline-flex;align-self:flex-start;margin-bottom:8px;padding:5px 8px;background:#f4f1e7;color:#66551f;font:700 8px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+      .equipment-empty{grid-column:1/-1;padding:36px 24px;border:1px dashed #d8d6ce;background:#fff;color:#77798a;font-size:12px;line-height:1.7}
+      @media(max-width:760px){.equipment-layout{grid-template-columns:1fr;gap:19px}.equipment-sidebar{position:static;padding:16px 13px}.equipment-categories{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.equipment-category-btn{width:auto;flex:0 0 auto;white-space:nowrap;padding:10px 12px;border-color:#e5e2d8;background:#fff}.equipment-sidebar-note{display:none}.equipment-results-heading h2{font-size:23px}.equipment-results-count{font-size:9px;text-align:right}}
+    `;
     document.head.append(style);
+  }
+
+  function setupEquipmentCategories(products) {
+    const nav = document.querySelector('.equipment-categories');
+    const grid = document.querySelector('.catalog-grid');
+    if (!nav || !grid) return;
+    const buttons = [...nav.querySelectorAll('[data-category-filter]')];
+    nav.querySelectorAll('[data-category-count]').forEach(el => {
+      const key = el.dataset.categoryCount;
+      el.textContent = String(products.filter(item => key === 'all' || (item.category || 'Laptop') === key).length);
+    });
+    const title = document.getElementById('equipment-category-title');
+    const total = document.getElementById('equipment-results-count');
+    const render = category => {
+      const selected = products.filter(item => category === 'all' || (item.category || 'Laptop') === category);
+      grid.replaceChildren(...(selected.length ? selected.map(item => productCard(item)) : [node('div', 'equipment-empty', 'No products in this category yet. New items will appear here when published.')]));
+      buttons.forEach(button => {
+        const active = button.dataset.categoryFilter === category;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      if (title) title.textContent = category === 'all' ? 'All equipment' : categoryLabel(category);
+      if (total) total.textContent = `${selected.length} ${selected.length === 1 ? 'product' : 'products'}`;
+    };
+    buttons.forEach(button => button.addEventListener('click', () => render(button.dataset.categoryFilter)));
+    render('all');
   }
 
   async function loadContent() {
@@ -178,11 +224,12 @@
           document.title = `${textFor(product, 'name')} | Elmitech`;
         } else {
           const root = document.querySelector('.cms-product-detail');
-          if (root) root.textContent = 'This laptop listing is not available.';
+          if (root) root.textContent = 'This product listing is not available.';
         }
       }
       const catalog = document.querySelector('.catalog-grid');
       if (catalog && products.length) { catalog.replaceChildren(...products.map(x => productCard(x))); }
+      setupEquipmentCategories(products);
       const homeProduct = document.querySelector('.product-layout .product-card');
       const featured = products.find(x => x.featured) || products[0];
       if (homeProduct && featured) homeProduct.replaceWith(productCard(featured, true));
