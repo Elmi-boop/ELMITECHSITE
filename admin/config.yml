@@ -3,20 +3,31 @@ backend:
   turbo_site_id: e27ddfa8-72db-4783-84ac-1d854efa4c79
   branch: main
 
+site_url: https://elmitechsite.pages.dev
+display_url: https://elmitechsite.pages.dev
+logo:
+  src: /assets/elmitech-logo.jpeg
+  show_in_header: true
+
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
 locale: "en"
 publish_mode: simple
+show_preview_links: false
+editor:
+  preview: false
 
 collections:
   - name: products
-    label: Laptops & equipment
+    label: Laptop Shop
+    label_singular: Laptop
+    description: "Manage the laptops customers can browse and order through WhatsApp. Select an existing laptop to edit it, or use Add listings to create a new one."
     files:
       - name: inventory
-        label: Laptop and equipment listings
+        label: Manage laptops
         file: content/products.json
         fields:
-          - label: Listings
+          - label: Laptop listings
             name: products
             widget: list
             summary: "{{fields.name}} — {{fields.status}}"
@@ -59,13 +70,15 @@ collections:
               - { label: Availability, name: status, widget: select, options: [available, sold, coming soon], default: available }
 
   - name: articles
-    label: Guides & AI
+    label: Guides & Articles
+    label_singular: Article
+    description: "Publish practical laptop guides, reviews, tech news, software tutorials and AI articles."
     files:
       - name: articles_list
-        label: Guides, articles and tech news
+        label: Manage articles
         file: content/articles.json
         fields:
-          - label: Articles
+          - label: Published articles
             name: articles
             widget: list
             summary: "{{fields.title}} — {{fields.category}}"
@@ -86,26 +99,27 @@ collections:
               - { label: Show on Guides & AI, name: published, widget: boolean, default: true }
 
   - name: videos
-    label: Tech videos
+    label: YouTube Videos
+    label_singular: Video
+    description: "Add YouTube video links and optional thumbnails. Upload thumbnails in the Media tab; videos themselves stay hosted on YouTube."
     files:
       - name: video_list
-        label: Videos to show on the Tech videos page
+        label: Manage YouTube videos
         file: content/videos.json
         fields:
-          - label: Videos and posts
+          - label: YouTube video listings
             name: videos
             widget: list
-            summary: "{{fields.title}} — {{fields.platform}}"
+            summary: "{{fields.title}}"
             fields:
-              - { label: Video or post title (English), name: title, widget: string }
+              - { label: Video title (English), name: title, widget: string }
               - { label: Title (Kiswahili), name: titleSw, widget: string, required: false }
               - { label: Title (Somali), name: titleSo, widget: string, required: false }
-              - { label: Platform, name: platform, widget: select, options: [YouTube, Instagram, TikTok] }
-              - { label: Video or post link, name: url, widget: string }
+              - { label: Platform, name: platform, widget: hidden, default: YouTube }
+              - { label: YouTube video link, name: url, widget: string }
               - { label: Topic, name: topic, widget: select, options: [Laptop review, Laptop tips, Laptop buying guide, Buying guide, Phone tips, Computer performance, Video editing, AI tools, Apps and software, Tech news, Other], default: Other }
               - { label: Short description (English), name: summary, widget: text, required: false }
               - { label: Short description (Kiswahili), name: summarySw, widget: text, required: false }
               - { label: Short description (Somali), name: summarySo, widget: text, required: false }
               - { label: Thumbnail photo (optional), name: thumbnail, widget: image, required: false }
               - { label: Show on Tech videos page, name: published, widget: boolean, default: true }
-

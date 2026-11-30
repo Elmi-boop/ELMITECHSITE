@@ -4,9 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171747">
-  <title>Elmitech | Content Editor</title>
+  <meta name="description" content="ElmiTech publishing dashboard for laptops, guides, media and YouTube videos.">
+  <title>ElmiTech | Admin Dashboard</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#fbfaf7;color:#171747;font:16px/1.65 Arial,sans-serif}#cms{min-height:100vh}.setup{max-width:720px;margin:8vh auto;background:#fff;border:1px solid #e9e8e3;padding:clamp(26px,6vw,52px);box-shadow:0 18px 60px #17174712}.brand{font-weight:800;font-size:24px;letter-spacing:-1.5px}.brand span{color:#293fe0}.tag{font-size:11px;letter-spacing:.12em;color:#77798a;margin:6px 0 34px}.gold{color:#a4872d;font-weight:bold;font-size:12px;letter-spacing:.13em}h1{font-size:34px;letter-spacing:-1.3px;line-height:1.12;margin:14px 0}p,li{color:#606176}.link{display:inline-block;margin-top:14px;background:#293fe0;color:#fff;padding:13px 18px;text-decoration:none;font-weight:bold}.note{border-top:1px solid #eee;padding-top:18px;margin-top:28px;font-size:13px}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#fbfaf7;color:#171747;font:16px/1.6 Arial,sans-serif}
+    body{min-height:100vh}
+    #cms{min-height:100vh;width:100%}
+    .setup{max-width:720px;margin:7vh auto;background:#fff;border:1px solid #e9e8e3;padding:clamp(26px,6vw,52px);box-shadow:0 18px 60px #17174712}
+    .brand{font-weight:800;font-size:24px;letter-spacing:-1.5px}.brand span{color:#293fe0}
+    .tag{font-size:11px;letter-spacing:.12em;color:#77798a;margin:6px 0 34px}
+    .gold{color:#a4872d;font-weight:bold;font-size:12px;letter-spacing:.13em}
+    h1{font-size:34px;letter-spacing:-1.3px;line-height:1.12;margin:14px 0}
+    p{color:#606176}
+    .link{display:inline-block;margin-top:14px;background:#293fe0;color:#fff;padding:13px 18px;text-decoration:none;font-weight:bold}
+    .note{border-top:1px solid #eee;padding-top:18px;margin-top:28px;font-size:13px}
+    @media(max-width:600px){.setup{margin:18px;padding:24px}}
   </style>
 </head>
 <body>
@@ -14,11 +27,11 @@
     <div class="brand">elmi<span>tech</span></div>
     <div class="tag">EMPOWERING YOUR DIGITAL TECH IN ONE CLICK</div>
     <div class="gold">ELMITECH PUBLISHING</div>
-    <h1>Your content editor is being connected.</h1>
-    <p>This editor will let you add or update laptop listings, tech articles, buying guides and YouTube videos. Published content will appear on the Elmitech website.</p>
-    <p>The editor needs one secure connection to the Elmitech GitHub repository before sign-in can be enabled. Do not enter your password or verification codes on this page.</p>
-    <a class="link" href="../index.html">Return to the Elmitech website ↗</a>
-    <p class="note">Website files and posts are stored in the separate <strong>Elmi-boop/ELMITECHSITE</strong> repository. The e-Ledger project is not part of this site.</p>
+    <h1>Your ElmiTech dashboard is loading.</h1>
+    <p>Manage existing laptops, add new products, upload product photos and video thumbnails, publish YouTube links, and create technology articles from one place.</p>
+    <p>Sign in using the secure publishing service. Never enter your GitHub password or verification codes into an unfamiliar page.</p>
+    <a class="link" href="../index.html">Return to the ElmiTech website ↗</a>
+    <p class="note">Your public website and its design remain separate from this publishing dashboard.</p>
   </main>
   <div id="cms"></div>
   <script>
@@ -28,11 +41,10 @@
         document.getElementById('setup').remove();
         const script=document.createElement('script');
         script.src='https://cdn.jsdelivr.net/npm/decap-cms@3.17.0-beta.0/dist/decap-cms.js';
-        script.onerror=()=>{document.getElementById('cms').textContent='The editor could not load. Refresh this page or contact Elmitech support.'};
+        script.onerror=()=>{document.getElementById('cms').textContent='The editor could not load. Refresh this page or contact ElmiTech support.'};
         document.body.appendChild(script);
       }
     }).catch(()=>{});
   </script>
 </body>
 </html>
-
