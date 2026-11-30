@@ -40,7 +40,9 @@
       if(id && id !== 'PENDING_SITE_ID'){
         document.getElementById('setup').remove();
         const script=document.createElement('script');
-        script.src='https://cdn.jsdelivr.net/npm/decap-cms@3.17.0-beta.0/dist/decap-cms.js';
+        // Use the current stable Decap CMS release. Earlier beta builds did not
+        // include the fix that preserves blob: URLs for unsaved image previews.
+        script.src='https://cdn.jsdelivr.net/npm/decap-cms@3.18.0/dist/decap-cms.js';
         script.onerror=()=>{document.getElementById('cms').textContent='The editor could not load. Refresh this page or contact ElmiTech support.'};
         document.body.appendChild(script);
       }
