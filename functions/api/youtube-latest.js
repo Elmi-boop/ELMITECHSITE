@@ -9,7 +9,7 @@ export async function onRequest(context) {
     });
     if (!channelResponse.ok) throw new Error('Unable to read YouTube channel');
     const page = await channelResponse.text();
-    const idMatch = page.match(/(?:\"channelId\"\s*:\s*|\\"externalId\\"\s*:\s*|itemprop=\"channelId\" content=\")((?:UC)[A-Za-z0-9_-]{22})/);
+    const idMatch = page.match(/"(?:channelId|externalId|browseId)"\s*:\s*"(UC[A-Za-z0-9_-]{22})"/) || page.match(/itemprop="channelId"\s+content="(UC[A-Za-z0-9_-]{22})"/);
     if (!idMatch) throw new Error('YouTube channel ID not found');
     const feedResponse = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + idMatch[1], {
       headers: {'User-Agent':'Mozilla/5.0 (compatible; ElmiTechSite/1.0)','Accept':'application/atom+xml'}
