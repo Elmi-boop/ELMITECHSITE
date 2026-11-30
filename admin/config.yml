@@ -21,7 +21,7 @@ collections:
   - name: products
     label: Laptop Shop
     label_singular: Laptop
-    description: "Existing laptops appear in this list. Select one to edit it, or choose Add Laptop to open a completely blank form."
+    description: "Choose an existing laptop on the left, or add a new laptop on the right. Only the essentials are shown."
     folder: content/products
     create: true
     extension: json
@@ -32,31 +32,24 @@ collections:
     media_folder: assets/uploads/products
     public_folder: /assets/uploads/products
     fields:
-      - { label: Product name, name: name, widget: string }
-      - { label: Web address name (lowercase, use dashes), name: slug, widget: string }
-      - { label: Show as featured on the home page, name: featured, widget: boolean, default: false }
-      - { label: Publish on the site, name: published, widget: boolean, default: true }
-      - { label: Brand, name: brand, widget: string, default: HP }
-      - { label: Category, name: category, widget: select, options: [Laptop, Desktop, Monitor, Accessory, Other], default: Laptop }
-      - { label: Condition, name: condition, widget: select, options: [Refurbished, New], default: Refurbished }
-      - { label: Best for, name: topic, widget: select, options: [Work and business, Study, Video editing and content creation, Everyday use, Gaming, Other], default: Everyday use }
-      - { label: Price in KSh (digits only; leave empty to ask on WhatsApp), name: price, widget: string, required: false }
-      - { label: Price message, name: priceLabel, widget: string, default: "Ask us for today’s price" }
-      - { label: Description in English, name: description, widget: text }
-      - { label: Description in Kiswahili, name: descriptionSw, widget: text, required: false }
-      - { label: Description in Somali, name: descriptionSo, widget: text, required: false }
-      - { label: More about this laptop, name: details, widget: text, required: false }
-      - { label: More about this laptop (Kiswahili), name: detailsSw, widget: text, required: false }
-      - { label: More about this laptop (Somali), name: detailsSo, widget: text, required: false }
-      - { label: Related YouTube video link, name: videoUrl, widget: string, required: false }
-      - label: Product photos
+      - { label: Product name, name: name, widget: string, hint: "Example: HP EliteBook 840 G3 i5 8GB / 256GB SSD" }
+      - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Lenovo, Dell, Apple" }
+      - label: Main product image
         name: images
         widget: list
         required: false
-        field: { label: Photo, name: image, widget: image }
-      - label: Specifications
+        min: 0
+        max: 1
+        field: { label: Main photo, name: image, widget: image }
+      - { label: Price in KSh (optional), name: price, widget: string, required: false, hint: "Leave empty if customers should ask on WhatsApp" }
+      - { label: Short description (shown on the laptop card), name: description, widget: text, hint: "Example: Core i5 · 8GB RAM · 256GB SSD · Refurbished" }
+      - { label: Full description (shown after the customer opens the laptop), name: details, widget: text, required: false }
+      - label: Extra specifications (optional)
         name: specifications
         widget: object
+        required: false
+        collapsed: true
+        summary: "Extra specifications — open only when needed"
         fields:
           - { label: Processor, name: processor, widget: string, required: false }
           - { label: Memory, name: memory, widget: string, required: false }
@@ -66,8 +59,23 @@ collections:
           - { label: Weight, name: weight, widget: string, required: false }
           - { label: Battery, name: battery, widget: string, required: false }
           - { label: Ports, name: ports, widget: text, required: false }
-      - { label: Warranty, name: warranty, widget: string, required: false }
+      - { label: Condition, name: condition, widget: select, options: [Refurbished, New], default: Refurbished }
       - { label: Availability, name: status, widget: select, options: [available, sold, coming soon], default: available }
+
+      # Keep older product data when an existing listing is edited; these fields stay out of the form.
+      - { name: slug, widget: hidden, default: "{{slug}}" }
+      - { name: featured, widget: hidden, default: false }
+      - { name: published, widget: hidden, default: true }
+      - { name: category, widget: hidden, default: Laptop }
+      - { name: topic, widget: hidden, required: false }
+      - { name: priceLabel, widget: hidden, required: false }
+      - { name: descriptionSw, widget: hidden, required: false }
+      - { name: descriptionSo, widget: hidden, required: false }
+      - { name: detailsSw, widget: hidden, required: false }
+      - { name: detailsSo, widget: hidden, required: false }
+      - { name: videoUrl, widget: hidden, required: false }
+      - { name: warranty, widget: hidden, required: false }
+      - { name: whatsappNumber, widget: hidden, default: "254729111898" }
 
   - name: articles
     label: Guides & Articles
