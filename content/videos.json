@@ -1,19 +1,6 @@
 {
   "videos": [
     {
-      "title": "How to Increase the Speed of Your Computer",
-      "titleSw": "Jinsi ya Kuongeza Kasi ya Kompyuta Yako",
-      "titleSo": "Sida loo dedejiyo kombiyuutarkaaga",
-      "platform": "YouTube",
-      "url": "https://www.youtube.com/watch?v=YlDkyzi1jU0",
-      "topic": "Computer performance",
-      "summary": "Practical steps to improve a slow computer. Watch the video for the exact instructions.",
-      "summarySw": "Hatua za vitendo za kuboresha kompyuta inayofanya kazi polepole. Tazama video kwa maelekezo.",
-      "summarySo": "Tallaabooyin wax ku ool ah oo lagu dedejinayo kombiyuutar gaabis ah. Daawo fiidiyowga si aad u aragto tilmaamaha.",
-      "thumbnail": "https://i.ytimg.com/vi/YlDkyzi1jU0/hqdefault.jpg",
-      "published": true
-    },
-    {
       "title": "Laptop-kan HA IIBSAN! HDD vs SSD (Sida lagu ogaado 2026)",
       "titleSw": "Usinunue Laptop Hii! HDD dhidi ya SSD",
       "titleSo": "Laptop-kan HA IIBSAN! HDD vs SSD (Sida lagu ogaado 2026)",
@@ -40,6 +27,19 @@
       "published": true
     },
     {
+      "title": "How to Find and Turn On Your Laptop Keyboard Backlight",
+      "titleSw": "Jinsi ya Kupata na Kuwasha Mwangaza wa Kibodi ya Laptop",
+      "titleSo": "Sida loo helo loona shido iftiinka keyboard-ka laptop-ka",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=tKz5eH0LK7w",
+      "topic": "Laptop tips",
+      "summary": "A Somali-language walkthrough for checking and switching on a laptop keyboard backlight.",
+      "summarySw": "Maelekezo ya Kisomali ya kukagua na kuwasha mwangaza wa kibodi ya laptop.",
+      "summarySo": "Tilmaamo af-Soomaali ah oo lagu hubinayo laguna shidayo iftiinka keyboard-ka laptop-ka.",
+      "thumbnail": "https://i.ytimg.com/vi/tKz5eH0LK7w/hqdefault.jpg",
+      "published": true
+    },
+    {
       "title": "New or Refurbished Laptop: Which Is Better?",
       "titleSw": "Laptop Mpya au Iliyorekebishwa: Ipi ni Bora?",
       "titleSo": "Laptop cusub iyo mid refurbished ah—kee baa fiican?",
@@ -53,16 +53,16 @@
       "published": true
     },
     {
-      "title": "How to Find and Turn On Your Laptop Keyboard Backlight",
-      "titleSw": "Jinsi ya Kupata na Kuwasha Mwangaza wa Kibodi ya Laptop",
-      "titleSo": "Sida loo helo loona shido iftiinka keyboard-ka laptop-ka",
+      "title": "How to Increase the Speed of Your Computer",
+      "titleSw": "Jinsi ya Kuongeza Kasi ya Kompyuta Yako",
+      "titleSo": "Sida loo dedejiyo kombiyuutarkaaga",
       "platform": "YouTube",
-      "url": "https://www.youtube.com/watch?v=tKz5eH0LK7w",
-      "topic": "Laptop tips",
-      "summary": "A Somali-language walkthrough for checking and switching on a laptop keyboard backlight.",
-      "summarySw": "Maelekezo ya Kisomali ya kukagua na kuwasha mwangaza wa kibodi ya laptop.",
-      "summarySo": "Tilmaamo af-Soomaali ah oo lagu hubinayo laguna shidayo iftiinka keyboard-ka laptop-ka.",
-      "thumbnail": "https://i.ytimg.com/vi/tKz5eH0LK7w/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=YlDkyzi1jU0",
+      "topic": "Computer performance",
+      "summary": "Practical steps to improve a slow computer. Watch the video for the exact instructions.",
+      "summarySw": "Hatua za vitendo za kuboresha kompyuta inayofanya kazi polepole. Tazama video kwa maelekezo.",
+      "summarySo": "Tallaabooyin wax ku ool ah oo lagu dedejinayo kombiyuutar gaabis ah. Daawo fiidiyowga si aad u aragto tilmaamaha.",
+      "thumbnail": "https://i.ytimg.com/vi/YlDkyzi1jU0/hqdefault.jpg",
       "published": true
     }
   ]

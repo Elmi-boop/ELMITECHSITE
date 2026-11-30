@@ -1,38 +1,6 @@
 {
   "products": [
     {
-      "name": "HP EliteBook 840 G6",
-      "slug": "hp-elitebook-840-g6",
-      "featured": true,
-      "published": true,
-      "brand": "HP",
-      "category": "Laptop",
-      "condition": "Refurbished",
-      "topic": "Work and business",
-      "price": "",
-      "priceLabel": "Ask us for today’s price",
-      "description": "A capable, lightweight laptop for work, study and creative projects.",
-      "descriptionSw": "",
-      "descriptionSo": "",
-      "details": "Suitable for office work, online classes, browsing, video calls and light creative work. Its integrated graphics are intended for everyday use; performance for video editing depends on the project and software. Ask us to confirm the exact unit, battery condition, included accessories and current availability.",
-      "detailsSw": "",
-      "detailsSo": "",
-      "images": ["assets/hp-elitebook-840-g6.jpg"],
-      "specifications": {
-        "processor": "Intel Core i7-8565U (8th gen, 4 cores / 8 threads, up to 4.6 GHz)",
-        "memory": "16GB DDR4 (2 SODIMM slots, upgradable up to 32GB)",
-        "storage": "512GB NVMe SSD (M.2, replaceable)",
-        "display": "14-inch Full HD IPS (1920 × 1080); touchscreen/privacy screen vary by unit",
-        "graphics": "Intel UHD 620 integrated graphics",
-        "weight": "About 1.5 kg",
-        "battery": "50Wh; roughly 8–10 hours of light use (varies by unit and usage)",
-        "ports": "2× USB-A 3.1, USB-C with Thunderbolt 3, HDMI, headphone/mic; SmartCard reader, SIM slot and docking connector vary by unit"
-      },
-      "warranty": "Refurbished: 6 months. Software coverage only; hardware is not covered.",
-      "status": "available",
-      "whatsappNumber": "254729111898"
-    },
-    {
       "name": "HP EliteBook 840 G3",
       "slug": "hp-elitebook-840-g3",
       "featured": false,
@@ -63,7 +31,40 @@
       "warranty": "Refurbished: 6 months. Software coverage only; hardware is not covered.",
       "status": "available",
       "whatsappNumber": "254729111898"
+    },
+    {
+      "name": "HP EliteBook 840 G6",
+      "slug": "hp-elitebook-840-g6",
+      "featured": true,
+      "published": true,
+      "brand": "HP",
+      "category": "Laptop",
+      "condition": "Refurbished",
+      "topic": "Work and business",
+      "price": "",
+      "priceLabel": "Ask us for today’s price",
+      "description": "A capable, lightweight laptop for work, study and creative projects.",
+      "descriptionSw": "",
+      "descriptionSo": "",
+      "details": "Suitable for office work, online classes, browsing, video calls and light creative work. Its integrated graphics are intended for everyday use; performance for video editing depends on the project and software. Ask us to confirm the exact unit, battery condition, included accessories and current availability.",
+      "detailsSw": "",
+      "detailsSo": "",
+      "images": [
+        "/assets/hp-elitebook-840-g6.jpg"
+      ],
+      "specifications": {
+        "processor": "Intel Core i7-8565U (8th gen, 4 cores / 8 threads, up to 4.6 GHz)",
+        "memory": "16GB DDR4 (2 SODIMM slots, upgradable up to 32GB)",
+        "storage": "512GB NVMe SSD (M.2, replaceable)",
+        "display": "14-inch Full HD IPS (1920 × 1080); touchscreen/privacy screen vary by unit",
+        "graphics": "Intel UHD 620 integrated graphics",
+        "weight": "About 1.5 kg",
+        "battery": "50Wh; roughly 8–10 hours of light use (varies by unit and usage)",
+        "ports": "2× USB-A 3.1, USB-C with Thunderbolt 3, HDMI, headphone/mic; SmartCard reader, SIM slot and docking connector vary by unit"
+      },
+      "warranty": "Refurbished: 6 months. Software coverage only; hardware is not covered.",
+      "status": "available",
+      "whatsappNumber": "254729111898"
     }
   ]
 }
-
