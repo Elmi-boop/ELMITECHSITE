@@ -11,7 +11,8 @@
       "summarySw": "Mwongozo wa Kisomali kuhusu HDD na SSD, pamoja na mambo ya kukagua kabla ya kununua laptop.",
       "summarySo": "Hagaha HDD iyo SSD oo af-Soomaali ah, iyo waxyaabaha la hubinayo ka hor iibsashada laptop.",
       "thumbnail": "https://i.ytimg.com/vi/cEMReWm-Mxc/hqdefault.jpg",
-      "published": true
+      "published": true,
+      "slug": "cemrewm-mxc"
     },
     {
       "title": "How to Spot a Fake iPhone Screen or Battery",
@@ -24,7 +25,8 @@
       "summarySw": "Video ya Kisomali kuhusu kukagua ikiwa skrini au betri ya iPhone inaweza kuwa bandia.",
       "summarySo": "Fiidiyow af-Soomaali ah oo ku saabsan sida loo hubiyo shaashad ama baytari iPhone oo laga yaabo inuu been abuur yahay.",
       "thumbnail": "https://i.ytimg.com/vi/kf2TdKX5lNg/hqdefault.jpg",
-      "published": true
+      "published": true,
+      "slug": "ktdkxlng"
     },
     {
       "title": "How to Find and Turn On Your Laptop Keyboard Backlight",
@@ -37,7 +39,8 @@
       "summarySw": "Maelekezo ya Kisomali ya kukagua na kuwasha mwangaza wa kibodi ya laptop.",
       "summarySo": "Tilmaamo af-Soomaali ah oo lagu hubinayo laguna shidayo iftiinka keyboard-ka laptop-ka.",
       "thumbnail": "https://i.ytimg.com/vi/tKz5eH0LK7w/hqdefault.jpg",
-      "published": true
+      "published": true,
+      "slug": "tkzehlkw"
     },
     {
       "title": "New or Refurbished Laptop: Which Is Better?",
@@ -50,7 +53,8 @@
       "summarySw": "Ulinganisho wa Kisomali unaoeleza maana ya refurbished na jinsi ya kulinganisha laptop mpya na iliyorekebishwa.",
       "summarySo": "Isbarbardhig af-Soomaali ah oo sharxaya refurbished iyo sida loo kala dooran karo laptop cusub iyo mid refurbished ah.",
       "thumbnail": "https://i.ytimg.com/vi/WcgiE_hnGHU/hqdefault.jpg",
-      "published": true
+      "published": true,
+      "slug": "wcgie-hngh"
     },
     {
       "title": "How to Increase the Speed of Your Computer",
@@ -63,7 +67,8 @@
       "summarySw": "Hatua za vitendo za kuboresha kompyuta inayofanya kazi polepole. Tazama video kwa maelekezo.",
       "summarySo": "Tallaabooyin wax ku ool ah oo lagu dedejinayo kombiyuutar gaabis ah. Daawo fiidiyowga si aad u aragto tilmaamaha.",
       "thumbnail": "https://i.ytimg.com/vi/YlDkyzi1jU0/hqdefault.jpg",
-      "published": true
+      "published": true,
+      "slug": "yldkyzij"
     }
   ]
 }
