@@ -28,26 +28,14 @@
     if (item.topic) copy.append(node('div', 'cms-topic-label', `Best for: ${item.topic}`));
     const title = node(compact ? 'h3' : 'h2', '', textFor(item, 'name')); copy.append(title);
     copy.append(node('p', compact ? 'product-summary' : '', textFor(item, 'description')));
-    const spec = item.specifications || {};
-    const specEntries = [['Processor', spec.processor], ['Memory', spec.memory], ['Storage', spec.storage], ['Display', spec.display], ['Graphics', spec.graphics], ['Battery', spec.battery], ['Ports', spec.ports]].filter(([, value]) => value);
-    if (specEntries.length) {
-      if (compact) {
-        const grid = node('div', 'spec-grid');
-        specEntries.slice(0, 4).forEach(([label, value]) => { const cell = node('div'); cell.append(node('span', '', label.toUpperCase()), node('strong', '', value)); grid.append(cell); });
-        copy.append(grid);
-      } else {
-        const ul = node('ul', 'catalog-specs');
-        specEntries.forEach(([label, value]) => { const li = node('li'); const strong = node('strong', '', `${label}: `); li.append(strong, document.createTextNode(value)); ul.append(li); });
-        copy.append(ul);
-      }
-    }
+    // Keep product cards short: full specifications are shown only on the product detail page.
     if (item.warranty) copy.append(node('p', 'cms-warranty', `Warranty: ${item.warranty}`));
     const bottom = node('div', compact ? 'product-bottom' : 'cms-product-actions');
     const price = item.price ? `KSh ${Number(item.price).toLocaleString('en-KE')}` : (item.priceLabel || 'Ask us for today’s price');
     bottom.append(node('span', compact ? 'ask-price' : 'catalog-price', price));
     const ask = node('a', compact ? 'button button-dark' : 'button button-dark', compact ? 'Ask on WhatsApp ↗' : 'Ask on WhatsApp');
     ask.href = whatsapp(item.name); ask.target = '_blank'; ask.rel = 'noreferrer'; bottom.append(ask); copy.append(bottom);
-    const moreLink = node('a', 'text-link cms-more-link', 'More about this laptop →');
+    const moreLink = node('a', 'button button-dark cms-more-link', 'View full details ↗');
     moreLink.href = `/product.html?slug=${encodeURIComponent(item.slug || '')}`;
     copy.append(moreLink);
     card.append(photo, copy); return card;
