@@ -18,7 +18,7 @@ Do not open `admin/index.html` directly as a `file://` URL. Browsers block the C
 
 An initial Decap CMS editor configuration is in `admin/`. The content model covers laptops and equipment, articles, and video/social links. The CMS uses GitHub as its content store, so each editor needs a GitHub account with write access to the repository. You can invite the second person later.
 
-The CMS needs a GitHub OAuth service to authenticate the editors. Decap documents an OAuth proxy approach and also offers Decap Turbo as hosted authentication. The `admin/config.template.yml` is a template with placeholders for the GitHub repo and OAuth hostname; it is not loaded by the public editor page. Do not put tokens or secrets in it. Set up the authentication service first, then make a real `admin/config.yml` using the correct repository and auth endpoint. Protect the OAuth client secret as a hosting secret/environment variable.
+The CMS uses the configured Decap Turbo authentication service. The Laptop Shop, Guides & Articles, and YouTube Videos collections are folder collections: each saved entry is an individual file, so Add Laptop opens a clean form instead of displaying the entire existing inventory. Images and thumbnails upload to `assets/uploads/`; videos themselves remain hosted on YouTube. The editor commits changes to the configured GitHub branch.
 
 ### Enable the visitor AI
 
@@ -36,7 +36,7 @@ The CMS needs a GitHub OAuth service to authenticate the editors. Decap document
 4. Enable the visitor AI by following the steps above.
 5. Configure Decap's documented GitHub OAuth proxy/hosted authentication. Set the CMS `repo` value to `Elmi-boop/ELMITECHSITE`, and replace the OAuth hostname placeholder only after the auth endpoint is deployed and restricted to the correct GitHub OAuth application.
 6. Test editor login with your own account first. Give the second editor repository write access when you are ready to invite them.
-7. Confirm CMS changes are visible on the deployed site. New product/article/video CMS records do not automatically become public listings yet; a content-rendering step is still needed before relying on CMS publishing for public pages.
+7. Confirm CMS changes are visible on the deployed site. After an editor saves a product, article, or video, the `Build published content feeds` GitHub Actions workflow regenerates the public JSON feeds. Cloudflare Pages must be connected to the repository's `main` branch so the updated feeds deploy to the public site. Check the Actions run and the Cloudflare deployment after the first test publish.
 
 Cloudflare can connect a Pages project to GitHub and deploy automatically on pushes. GitHub Pages is not recommended for this shop: GitHub says Pages is not intended as free hosting for online businesses or sites primarily facilitating commercial transactions. Vercel's free Hobby plan is personal/non-commercial. Verify current plan limits and terms when you connect accounts. [Cloudflare integration](https://developers.cloudflare.com/pages/configuration/git-integration/) · [Decap GitHub auth](https://decapcms.org/docs/github-backend/) · [Decap CMS](https://decapcms.org/docs/intro/)
 

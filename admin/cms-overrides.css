@@ -1,0 +1,20 @@
+/* Keep the CMS inside the browser viewport instead of allowing a tall empty page. */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+#cms, #nc-root {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 100%;
+}
+#nc-root {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
