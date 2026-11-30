@@ -63,19 +63,19 @@ collections:
       - { label: Availability, name: status, widget: select, options: [available, sold, coming soon], default: available }
 
       # Keep older product data when an existing listing is edited; these fields stay out of the form.
-      - { name: slug, widget: hidden, default: "{{slug}}" }
-      - { name: featured, widget: hidden, default: false }
-      - { name: published, widget: hidden, default: true }
-      - { name: category, widget: hidden, default: Laptop }
-      - { name: topic, widget: hidden, required: false }
-      - { name: priceLabel, widget: hidden, required: false }
-      - { name: descriptionSw, widget: hidden, required: false }
-      - { name: descriptionSo, widget: hidden, required: false }
-      - { name: detailsSw, widget: hidden, required: false }
-      - { name: detailsSo, widget: hidden, required: false }
-      - { name: videoUrl, widget: hidden, required: false }
-      - { name: warranty, widget: hidden, required: false }
-      - { name: whatsappNumber, widget: hidden, default: "254729111898" }
+      - { label: Internal product URL, name: slug, widget: hidden, default: "{{slug}}" }
+      - { label: Featured on homepage, name: featured, widget: hidden, default: false }
+      - { label: Published, name: published, widget: hidden, default: true }
+      - { label: Product category, name: category, widget: hidden, default: Laptop }
+      - { label: Best for, name: topic, widget: hidden, required: false }
+      - { label: Price message, name: priceLabel, widget: hidden, required: false }
+      - { label: Short description (Kiswahili), name: descriptionSw, widget: hidden, required: false }
+      - { label: Short description (Somali), name: descriptionSo, widget: hidden, required: false }
+      - { label: Full details (Kiswahili), name: detailsSw, widget: hidden, required: false }
+      - { label: Full details (Somali), name: detailsSo, widget: hidden, required: false }
+      - { label: Related YouTube video, name: videoUrl, widget: hidden, required: false }
+      - { label: Warranty, name: warranty, widget: hidden, required: false }
+      - { label: Legacy WhatsApp number, name: whatsappNumber, widget: hidden, default: "254729111898" }
 
   - name: articles
     label: Guides & Articles
