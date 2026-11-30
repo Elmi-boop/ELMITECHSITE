@@ -19,21 +19,22 @@ editor:
 
 collections:
   - name: products
-    label: Laptop Shop
-    label_singular: Laptop
-    description: "Choose an existing laptop on the left, or add a new laptop on the right. Only the essentials are shown."
+    label: Laptops & Equipment
+    label_singular: Product
+    description: "Choose an existing item on the left, or add a new product on the right. Select its category so it appears in the right section of the public shop."
     folder: content/products
     create: true
     extension: json
     format: json
     identifier_field: name
     slug: "{{slug}}"
-    summary: "{{name}} — {{status}}"
+    summary: "{{category}} — {{name}} — {{status}}"
     media_folder: assets/uploads/products
     public_folder: /assets/uploads/products
     fields:
       - { label: Product name, name: name, widget: string, hint: "Example: HP EliteBook 840 G3 i5 8GB / 256GB SSD" }
-      - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Lenovo, Dell, Apple" }
+      - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Canon, Epson, Lenovo, Dell, Apple" }
+      - { label: Category, name: category, widget: select, options: [Laptop, Camera, Printer, "Phone & Tablet", Accessories, Networking, "Storage & Components", "Audio & Video", "Software & Services", "Other Tech"], default: Laptop, hint: "Choose where this product should appear on the public Laptops & Equipment page." }
       - label: Product photos (first photo is the main listing image)
         name: images
         widget: list
@@ -65,7 +66,6 @@ collections:
       - { label: Internal product URL, name: slug, widget: hidden, default: "{{slug}}" }
       - { label: Featured on homepage, name: featured, widget: hidden, default: false }
       - { label: Published, name: published, widget: hidden, default: true }
-      - { label: Product category, name: category, widget: hidden, default: Laptop }
       - { label: Best for, name: topic, widget: hidden, required: false }
       - { label: Price message, name: priceLabel, widget: hidden, required: false }
       - { label: Short description (Kiswahili), name: descriptionSw, widget: hidden, required: false }
