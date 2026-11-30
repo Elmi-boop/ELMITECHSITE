@@ -29,7 +29,7 @@ collections:
     identifier_field: name
     slug: "{{slug}}"
     summary: "{{name}} — {{status}}"
-    media_folder: /assets/uploads/products
+    media_folder: assets/uploads/products
     public_folder: /assets/uploads/products
     fields:
       - { label: Product name, name: name, widget: string }
@@ -81,7 +81,7 @@ collections:
     identifier_field: title
     slug: "{{slug}}"
     summary: "{{title}} — {{category}}"
-    media_folder: /assets/uploads/articles
+    media_folder: assets/uploads/articles
     public_folder: /assets/uploads/articles
     fields:
       - { label: Article title (English), name: title, widget: string }
@@ -110,7 +110,7 @@ collections:
     identifier_field: title
     slug: "{{slug}}"
     summary: "{{title}}"
-    media_folder: /assets/uploads/videos
+    media_folder: assets/uploads/videos
     public_folder: /assets/uploads/videos
     fields:
       - { label: Video title (English), name: title, widget: string }
