@@ -10,25 +10,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .product-detail-wrap{padding-top:34px;padding-bottom:80px}
+    .product-detail-breadcrumb{font-size:12px;color:#77798a;margin-bottom:28px}
+    .product-detail-breadcrumb a{color:#293fe0;text-decoration:none}
+    .cms-product-detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+    .cms-product-gallery{position:sticky;top:22px;min-width:0}
+    .cms-product-main-image{display:block;width:100%;height:470px;max-height:none;object-fit:contain;background:#f0efeb;border-radius:3px}
+    .cms-product-detail-copy{padding:12px 0;min-width:0}
+    .cms-product-detail-copy h1{color:#171747}
+    .cms-detail-price{color:#171747}
+    .cms-product-detail-copy .button{margin-top:8px}
+    .cms-related-video{max-width:800px;margin:55px auto 0;padding-bottom:30px}
+    .cms-related-video[hidden]{display:none}
+    .product-detail-back{display:inline-flex;margin-top:28px;color:#293fe0;text-decoration:none;font-size:12px;font-weight:700}
+    @media(max-width:760px){
+      .product-detail-wrap{padding-top:22px;padding-bottom:48px}
+      .cms-product-detail{grid-template-columns:1fr;gap:24px}
+      .cms-product-gallery{position:static}
+      .cms-product-main-image{height:320px}
+      .cms-product-detail-copy{padding:0}
+      .cms-detail-specs{grid-template-columns:1fr}
+    }
+  </style>
 </head>
 <body>
   <div class="announcement"><span class="status-dot"></span><span>Trusted laptops. Practical tech. Local support.</span><a href="tech-videos.html">Tech videos</a></div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Elmitech home"><img src="assets/elmitech-logo.jpeg" alt="Elmitech logo"><span>elmi<span>tech</span><small>Empowering Your Digital Tech in One Click</small></span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Main navigation"><a href="laptops.html">Laptops & equipment</a><a href="tech-videos.html">Tech videos</a><a href="guides.html">Guides & AI</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="laptops.html">Laptops & equipment</a><a href="tech-videos.html">Tech videos</a><a href="guides.html">Guides & AI</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
     <div class="header-actions"><label class="language-select"><span class="sr-only">Language</span><select id="language" aria-label="Choose language"><option value="en">English</option><option value="sw">Kiswahili</option><option value="so">Soomaali</option></select></label><a class="header-cta" href="laptops.html">Browse laptops <span>↗</span></a></div>
   </header>
-  <main class="subpage-content section-wrap">
-    <div class="breadcrumb"><a href="laptops.html">Laptops & equipment</a> / <span>Laptop details</span></div>
-    <div class="product-page-layout cms-product-detail" aria-live="polite">Loading laptop details…</div>
-    <section class="product-video-link cms-related-video" hidden></section>
-    <p class="trust-note">Ask Elmitech to confirm today’s price, availability, actual-unit photos and delivery cost on WhatsApp. Delivery cost depends on distance and destination.</p>
+  <main class="section-wrap product-detail-wrap">
+    <div class="product-detail-breadcrumb"><a href="laptops.html">Laptops & equipment</a> / Laptop details</div>
+    <section class="cms-product-detail" aria-live="polite"><p>Loading laptop details…</p></section>
+    <section class="cms-related-video" hidden></section>
+    <a class="product-detail-back" href="laptops.html">← Back to all laptops</a>
   </main>
-  <footer class="site-footer"><div class="footer-main section-wrap"><a class="brand brand-footer" href="index.html"><img src="assets/elmitech-logo.jpeg" alt=""><span>elmi<span>tech</span><small>Empowering Your Digital Tech in One Click</small></span></a><p>Trusted laptops and useful technology videos. From Nairobi CBD, serving customers with honest guidance.</p><div class="footer-nav"><a href="laptops.html">Laptops & equipment</a><a href="tech-videos.html">Tech videos</a><a href="guides.html">Guides & AI</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="policies.html">Warranty & support</a></div></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> ELMITECH.</span><span>EMPOWERING YOUR DIGITAL TECH IN ONE CLICK <b>✳</b></span><a href="index.html">HOME</a></div></footer>
+  <footer class="site-footer">
+    <div class="footer-main section-wrap"><a class="brand brand-footer" href="index.html"><img src="assets/elmitech-logo.jpeg" alt=""><span>elmi<span>tech</span><small>Empowering Your Digital Tech in One Click</small></span></a><p>Trusted laptops and useful technology videos. From Nairobi CBD, serving customers with honest guidance.</p><div class="footer-nav"><a href="laptops.html">Laptops & equipment</a><a href="tech-videos.html">Tech videos</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="policies.html">Warranty & support</a></div></div>
+    <div class="footer-bottom section-wrap"><span>© <span id="year"></span> ELMITECH.</span><span>EMPOWERING YOUR DIGITAL TECH IN ONE CLICK <b>✳</b></span><a href="index.html">HOME</a></div>
+  </footer>
   <script src="script.js"></script>
   <script src="site-translations.js"></script>
+  <script src="assistant-widget.js"></script>
   <script src="content-manager.js"></script>
 </body>
 </html>
-
