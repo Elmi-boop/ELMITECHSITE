@@ -10,7 +10,7 @@ logo:
   show_in_header: true
 
 media_folder: "assets/uploads"
-public_folder: "/assets/uploads"
+public_folder: "assets/uploads"
 locale: "en"
 publish_mode: simple
 show_preview_links: false
@@ -30,7 +30,7 @@ collections:
     slug: "{{slug}}"
     summary: "{{category}} — {{name}} — {{status}}"
     media_folder: assets/uploads/products
-    public_folder: /assets/uploads/products
+    public_folder: assets/uploads/products
     fields:
       - { label: Product name, name: name, widget: string, hint: "Example: HP EliteBook 840 G3 i5 8GB / 256GB SSD" }
       - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Canon, Epson, Lenovo, Dell, Apple" }
@@ -88,7 +88,7 @@ collections:
     slug: "{{slug}}"
     summary: "{{title}} — {{category}}"
     media_folder: assets/uploads/articles
-    public_folder: /assets/uploads/articles
+    public_folder: assets/uploads/articles
     fields:
       - { label: Article title (English), name: title, widget: string }
       - { label: Title (Kiswahili), name: titleSw, widget: string, required: false }
@@ -117,7 +117,7 @@ collections:
     slug: "{{slug}}"
     summary: "{{title}}"
     media_folder: assets/uploads/videos
-    public_folder: /assets/uploads/videos
+    public_folder: assets/uploads/videos
     fields:
       - { label: Video title (English), name: title, widget: string }
       - { label: Title (Kiswahili), name: titleSw, widget: string, required: false }
