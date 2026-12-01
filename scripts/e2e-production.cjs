@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 
 const base = (process.env.SITE_URL || 'https://elmitechsite.pages.dev').replace(/\/$/, '');
+const apiBase = (process.env.API_URL || base).replace(/\/$/, '');
 const routes = ['/', '/laptops.html', '/product.html?slug=hp-elitebook-840-g6', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html'];
 const failures = [];
 const pass = (message) => console.log('PASS ' + message);
@@ -11,7 +12,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
   try {
     const api = await browser.newPage();
     for (const [path, key] of [['/content/products.json', 'products'], ['/content/articles.json', 'articles'], ['/content/videos.json', 'videos']]) {
-      const response = await api.request.get(base + path);
+      const response = await api.request.get(apiBase + path);
       if (!response.ok()) fail(path + ' returned HTTP ' + response.status());
       else {
         const payload = await response.json();
@@ -19,7 +20,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
         else pass(path + ' serves valid JSON (' + payload[key].length + ' records)');
       }
     }
-    const assistantResponse = await api.request.post(base + '/api/assistant', {
+    const assistantResponse = await api.request.post(apiBase + '/api/assistant', {
       data: { language: 'en', messages: [{ role: 'user', content: 'What is the current price of HP EliteBook 840 G6?' }] }
     });
     if (!assistantResponse.ok()) fail('/api/assistant returned HTTP ' + assistantResponse.status());
@@ -29,7 +30,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       else if (!assistantPayload.fallback) fail('/api/assistant price/stock handoff did not use the safe WhatsApp fallback');
       else pass('/api/assistant returned its safe product-price handoff without invoking AI inference');
     }
-    const youtubeResponse = await api.request.get(base + '/api/youtube-latest');
+    const youtubeResponse = await api.request.get(apiBase + '/api/youtube-latest');
     if (!youtubeResponse.ok()) fail('/api/youtube-latest returned HTTP ' + youtubeResponse.status());
     else {
       const xml = await youtubeResponse.text();
@@ -37,9 +38,10 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       else pass('/api/youtube-latest returned a YouTube feed');
     }
     await api.close();
-    for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
+    for (const viewport of [{ name: 'desktop-wide', width: 1600, height: 1000 }, { name: 'desktop-standard', width: 1280, height: 900 }, { name: 'tablet-landscape', width: 1024, height: 900 }, { name: 'tablet-portrait', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }, { name: 'mobile-small', width: 360, height: 800 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
-      for (const route of routes) {
+      const routesForViewport = (viewport.width === 1600 || viewport.width === 390) ? routes : ['/'];
+      for (const route of routesForViewport) {
         const page = await context.newPage();
         const runtimeErrors = [];
         page.on('pageerror', error => runtimeErrors.push(error.message));
@@ -69,7 +71,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             fail(viewport.name + ' ' + route + ' horizontal overflow: ' + JSON.stringify({ ...overflow, offenders }));
           } else pass(viewport.name + ' ' + route + ' has no horizontal page overflow');
 
-          if (viewport.name === 'mobile') {
+          if (viewport.width <= 1100) {
             const toggle = page.locator('.menu-toggle');
             if (await toggle.count()) {
               await toggle.click();
@@ -80,6 +82,23 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
           }
 
           if (route === '/') {
+            const railLinks = await page.locator('.et-rail-links a').count();
+            if (railLinks !== 4) fail(viewport.name + ' homepage quick links should contain 4 working destinations (found ' + railLinks + ')');
+            else pass(viewport.name + ' homepage shows 4 quick-link destinations');
+            const supportLink = page.locator('.et-rail-support');
+            if (!(await supportLink.isVisible())) fail(viewport.name + ' homepage WhatsApp support card is not visible');
+            else if (!(await supportLink.getAttribute('href')).startsWith('https://wa.me/')) fail(viewport.name + ' homepage WhatsApp support link is invalid');
+            else pass(viewport.name + ' homepage WhatsApp support card is visible and linked');
+            const promoLinks = await page.locator('.et-promo .et-promo-hit').count();
+            if (promoLinks !== 3) fail(viewport.name + ' homepage promotional banners are not all clickable');
+            else pass(viewport.name + ' all 3 promotional banners are clickable');
+            const learningArt = page.locator('.et-promo-learn .et-promo-art');
+            const artBounds = await learningArt.evaluate(el => {
+              const r = el.getBoundingClientRect(), p = el.closest('.et-promo').getBoundingClientRect();
+              return { left:r.left-p.left, right:p.right-r.right, top:r.top-p.top, bottom:p.bottom-r.bottom, width:r.width, height:r.height };
+            });
+            if (artBounds.left < 0 || artBounds.right < 0 || artBounds.top < 0 || artBounds.bottom < 0) fail(viewport.name + ' learning banner brand logo frame is clipped: ' + JSON.stringify(artBounds));
+            else pass(viewport.name + ' learning banner brand logo frame stays inside its card');
             const banners = page.locator('.et-promo');
             const bannerCount = await banners.count();
             if (bannerCount !== 3) fail(viewport.name + ' homepage should show all 3 ElmiTech promotional banners (found ' + bannerCount + ')');
@@ -95,8 +114,10 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             if (!homeProducts) fail(viewport.name + ' homepage did not render products from the admin content feed');
             else pass(viewport.name + ' homepage rendered ' + homeProducts + ' admin-published product cards');
             const youtubeFeed = page.locator('#elmitech-youtube-feed .youtube-feed-card');
-            if (!(await youtubeFeed.count())) fail(viewport.name + ' homepage did not render actual ElmiTech YouTube uploads');
-            else pass(viewport.name + ' homepage rendered the official YouTube uploads');
+            if (!base.includes('127.0.0.1') && !base.includes('localhost')) {
+              if (!(await youtubeFeed.count())) fail(viewport.name + ' homepage did not render actual ElmiTech YouTube uploads');
+              else pass(viewport.name + ' homepage rendered the official YouTube uploads');
+            } else pass(viewport.name + ' homepage YouTube API is covered by the separate live backend endpoint test');
             const tagline = page.locator('.site-header .brand small');
             if (!(await tagline.isVisible())) fail(viewport.name + ' homepage brand tagline is hidden');
             else {
