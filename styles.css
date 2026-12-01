@@ -184,3 +184,65 @@ body{font-size:16px;color:var(--ink)}
     letter-spacing:0 !important;
   }
 }
+
+
+/* ElmiTech Store banner — selected Shopping Banner option 2 */
+.store-promo{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center;gap:28px;min-height:390px;margin:46px auto 0;padding:38px 48px;
+  overflow:hidden;border-radius:18px;background:linear-gradient(118deg,#11134b 0%,#1c2174 58%,#10133f 100%);
+  color:#fff;box-shadow:0 24px 55px #17174720;
+}
+.store-promo:before{
+  content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-130px;top:-250px;
+  border:2px solid #d8b94d66;border-radius:50%;box-shadow:0 0 0 28px #d8b94d0b,0 0 0 70px #ffffff08;
+}
+.store-promo:after{
+  content:"";position:absolute;z-index:-1;width:340px;height:340px;left:-210px;bottom:-260px;
+  border:1px solid #ffffff20;border-radius:50%;
+}
+.store-promo-copy{position:relative;z-index:2;max-width:570px}
+.store-promo-kicker{margin:0 0 16px;color:#e2c45e;font-size:11px;font-weight:800;letter-spacing:.18em}
+.store-promo h2{margin:0;color:#fff;font:800 clamp(38px,4.4vw,62px)/1.02 var(--display);letter-spacing:-.065em}
+.store-promo h2 em{color:#e2c45e;font-style:normal}
+.store-promo-categories{margin:13px 0 22px;color:#f4f4fb;font-size:clamp(15px,1.5vw,20px);font-weight:600;letter-spacing:.01em}
+.store-promo-points{display:flex;flex-wrap:wrap;gap:12px 19px;margin:0 0 25px}
+.store-promo-points>span{display:inline-flex;align-items:center;gap:8px;color:#f2f2fb;font-size:12px;font-weight:600}
+.store-promo-points b{display:grid;place-items:center;width:22px;height:22px;border:1px solid #e3c65f;border-radius:50%;color:#e3c65f;font-size:13px}
+.store-promo-button{margin:0;background:#e0bd4c;color:#151747;min-width:190px;font-weight:800}
+.store-promo-button span{font-size:17px}
+.store-promo-note{margin:14px 0 0;color:#c3c5e0;font-size:11px;line-height:1.5}
+.store-promo-visual{position:relative;min-height:300px;display:grid;place-items:center}
+.store-promo-orbit{position:absolute;border:1px solid #e1c15a88;border-radius:50%;aspect-ratio:1}
+.store-promo-orbit-one{width:min(90%,360px)}
+.store-promo-orbit-two{width:min(105%,420px);border-color:#ffffff25}
+.store-promo-product{position:relative;z-index:1;width:min(88%,390px);height:245px;display:grid;place-items:center;padding:14px;background:linear-gradient(145deg,#fff,#e9eaf3);border:1px solid #ffffffb5;border-radius:15px;box-shadow:0 22px 45px #0005;transform:rotate(-3deg)}
+.store-promo-product img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.store-promo-sticker{position:absolute;z-index:2;top:6px;right:2%;padding:8px 11px;border:1px solid #e2c45e;border-radius:99px;color:#f5dc80;background:#141747e8;font-size:9px;font-weight:800;letter-spacing:.12em}
+.store-promo-chip{position:absolute;z-index:2;padding:10px 13px;border:1px solid #ffffff35;border-radius:9px;background:#17194feF;color:#fff;font-size:11px;font-weight:700;box-shadow:0 8px 25px #0003}
+.store-promo-chip-top{left:0;top:35px}
+.store-promo-chip-bottom{right:-5px;bottom:28px}
+@media(max-width:900px){
+  .store-promo{grid-template-columns:1fr 1fr;gap:12px;padding:32px 28px}
+  .store-promo-points{gap:10px}
+  .store-promo-points>span{font-size:11px}
+  .store-promo-product{height:220px}
+}
+@media(max-width:650px){
+  .store-promo{grid-template-columns:1fr;margin-top:28px;padding:27px 22px 23px;border-radius:14px;gap:8px}
+  .store-promo-kicker{font-size:9px;margin-bottom:12px}
+  .store-promo h2{font-size:42px}
+  .store-promo-categories{font-size:15px;margin:10px 0 16px}
+  .store-promo-points{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .store-promo-points>span{font-size:10px}
+  .store-promo-button{width:100%;justify-content:space-between;margin-top:2px}
+  .store-promo-note{font-size:10px}
+  .store-promo-visual{min-height:240px;margin-top:4px}
+  .store-promo-product{width:84%;height:185px;padding:9px}
+  .store-promo-orbit-one{width:74%}
+  .store-promo-orbit-two{width:90%}
+  .store-promo-sticker{top:2px;right:0;font-size:8px}
+  .store-promo-chip{font-size:9px;padding:8px 9px}
+  .store-promo-chip-top{left:0;top:20px}
+  .store-promo-chip-bottom{right:0;bottom:15px}
+}
