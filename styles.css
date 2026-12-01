@@ -153,3 +153,34 @@ body{font-size:16px;color:var(--ink)}
   body.page-laptops .catalog-copy h2 { font-size:19px; }
   body.page-laptops .footer-nav { gap:0 10px !important; }
 }
+
+
+/* Brand tagline: always visible and bold on desktop, tablet and mobile. */
+.site-header .brand small {
+  display:block !important;
+  max-width:260px;
+  margin-top:5px;
+  color:var(--ink) !important;
+  font-family:var(--sans);
+  font-size:10px !important;
+  font-weight:800 !important;
+  line-height:1.2;
+  letter-spacing:0 !important;
+  white-space:normal;
+}
+@media (max-width:900px) {
+  .site-header .brand small { display:block !important; font-size:9px !important; }
+}
+@media (max-width:650px) {
+  .site-header .brand { gap:8px; min-width:0; }
+  .site-header .brand > span { min-width:0; }
+  .site-header .brand small {
+    display:block !important;
+    max-width:158px;
+    margin-top:4px;
+    font-size:7.5px !important;
+    font-weight:800 !important;
+    line-height:1.15;
+    letter-spacing:0 !important;
+  }
+}
