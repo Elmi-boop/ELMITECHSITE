@@ -19,6 +19,23 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
         else pass(path + ' serves valid JSON (' + payload[key].length + ' records)');
       }
     }
+    const assistantResponse = await api.request.post(base + '/api/assistant', {
+      data: { language: 'en', messages: [{ role: 'user', content: 'What is the current price of HP EliteBook 840 G6?' }] }
+    });
+    if (!assistantResponse.ok()) fail('/api/assistant returned HTTP ' + assistantResponse.status());
+    else {
+      const assistantPayload = await assistantResponse.json();
+      if (typeof assistantPayload.answer !== 'string' || !assistantPayload.answer.trim()) fail('/api/assistant did not return a useful answer');
+      else if (!assistantPayload.fallback) fail('/api/assistant price/stock handoff did not use the safe WhatsApp fallback');
+      else pass('/api/assistant returned its safe product-price handoff without invoking AI inference');
+    }
+    const youtubeResponse = await api.request.get(base + '/api/youtube-latest');
+    if (!youtubeResponse.ok()) fail('/api/youtube-latest returned HTTP ' + youtubeResponse.status());
+    else {
+      const xml = await youtubeResponse.text();
+      if (!xml.includes('<feed') || !xml.includes('youtube.com')) fail('/api/youtube-latest did not return a YouTube Atom feed');
+      else pass('/api/youtube-latest returned a YouTube feed');
+    }
     await api.close();
     for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
