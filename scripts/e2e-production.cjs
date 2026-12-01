@@ -9,6 +9,17 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    const api = await browser.newPage();
+    for (const [path, key] of [['/content/products.json', 'products'], ['/content/articles.json', 'articles'], ['/content/videos.json', 'videos']]) {
+      const response = await api.request.get(base + path);
+      if (!response.ok()) fail(path + ' returned HTTP ' + response.status());
+      else {
+        const payload = await response.json();
+        if (!Array.isArray(payload[key])) fail(path + ' does not contain a ' + key + ' array');
+        else pass(path + ' serves valid JSON (' + payload[key].length + ' records)');
+      }
+    }
+    await api.close();
     for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
       for (const route of routes) {
@@ -34,7 +45,11 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             body: document.body.scrollWidth
           }));
           if (overflow.document > overflow.viewport + 2 || overflow.body > overflow.viewport + 2) {
-            fail(viewport.name + ' ' + route + ' horizontal overflow: ' + JSON.stringify(overflow));
+            const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')].map(el => {
+              const rect = el.getBoundingClientRect();
+              return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', id: el.id, text: (el.textContent || '').trim().slice(0,80), href: el.getAttribute('href'), parent: el.parentElement ? { tag: el.parentElement.tagName, className: el.parentElement.className, right: Math.round(el.parentElement.getBoundingClientRect().right) } : null, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), overflowX: getComputedStyle(el).overflowX };
+            }).filter(item => item.right > innerWidth + 1 || item.left < -1).sort((a,b) => b.right - a.right).slice(0,12));
+            fail(viewport.name + ' ' + route + ' horizontal overflow: ' + JSON.stringify({ ...overflow, offenders }));
           } else pass(viewport.name + ' ' + route + ' has no horizontal page overflow');
 
           if (viewport.name === 'mobile') {
