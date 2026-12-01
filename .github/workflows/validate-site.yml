@@ -26,6 +26,7 @@ jobs:
           node --check site-translations.js
           node --check assistant.js
           node --check youtube-feed.js
+          node --check home-feature-slider.js
       - name: Check Pages Functions syntax
         run: |
           node --input-type=module --check < functions/api/assistant.js
