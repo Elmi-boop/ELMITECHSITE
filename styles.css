@@ -176,9 +176,9 @@ body{font-size:16px;color:var(--ink)}
   .site-header .brand > span { min-width:0; }
   .site-header .brand small {
     display:block !important;
-    max-width:158px;
+    max-width:185px;
     margin-top:4px;
-    font-size:7.5px !important;
+    font-size:9px !important;
     font-weight:800 !important;
     line-height:1.15;
     letter-spacing:0 !important;
