@@ -80,13 +80,23 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
           }
 
           if (route === '/') {
-            const banner = page.locator('.store-promo');
-            if (!(await banner.isVisible())) fail(viewport.name + ' homepage Store banner is not visible');
+            const banners = page.locator('.et-promo');
+            const bannerCount = await banners.count();
+            if (bannerCount !== 3) fail(viewport.name + ' homepage should show all 3 ElmiTech promotional banners (found ' + bannerCount + ')');
+            else pass(viewport.name + ' homepage shows all 3 ElmiTech promotional banners');
+            const storeBanner = page.locator('.et-promo-store');
+            if (!(await storeBanner.isVisible())) fail(viewport.name + ' homepage Store banner is not visible');
             else pass(viewport.name + ' homepage Store banner is visible');
-            const bannerImage = page.locator('.store-promo-product img');
-            const imageLoaded = await bannerImage.evaluate(img => img.complete && img.naturalWidth > 0);
-            if (!imageLoaded) fail(viewport.name + ' homepage Store banner image did not load');
-            else pass(viewport.name + ' homepage Store banner image loaded');
+            const heroImage = page.locator('.et-hero-visual img');
+            const heroImageLoaded = await heroImage.evaluate(img => img.complete && img.naturalWidth > 0);
+            if (!heroImageLoaded) fail(viewport.name + ' homepage hero laptop image did not load');
+            else pass(viewport.name + ' homepage hero laptop image loaded');
+            const homeProducts = await page.locator('.home-product-grid .cms-product-card').count();
+            if (!homeProducts) fail(viewport.name + ' homepage did not render products from the admin content feed');
+            else pass(viewport.name + ' homepage rendered ' + homeProducts + ' admin-published product cards');
+            const youtubeFeed = page.locator('#elmitech-youtube-feed .youtube-feed-card');
+            if (!(await youtubeFeed.count())) fail(viewport.name + ' homepage did not render actual ElmiTech YouTube uploads');
+            else pass(viewport.name + ' homepage rendered the official YouTube uploads');
             const tagline = page.locator('.site-header .brand small');
             if (!(await tagline.isVisible())) fail(viewport.name + ' homepage brand tagline is hidden');
             else {
