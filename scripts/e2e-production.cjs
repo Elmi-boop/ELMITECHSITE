@@ -9,6 +9,17 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    const api = await browser.newPage();
+    for (const [path, key] of [['/content/products.json', 'products'], ['/content/articles.json', 'articles'], ['/content/videos.json', 'videos']]) {
+      const response = await api.request.get(base + path);
+      if (!response.ok()) fail(path + ' returned HTTP ' + response.status());
+      else {
+        const payload = await response.json();
+        if (!Array.isArray(payload[key])) fail(path + ' does not contain a ' + key + ' array');
+        else pass(path + ' serves valid JSON (' + payload[key].length + ' records)');
+      }
+    }
+    await api.close();
     for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
       for (const route of routes) {
