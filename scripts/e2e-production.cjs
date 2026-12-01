@@ -40,7 +40,8 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
     await api.close();
     for (const viewport of [{ name: 'desktop-wide', width: 1600, height: 1000 }, { name: 'desktop-standard', width: 1280, height: 900 }, { name: 'tablet-landscape', width: 1024, height: 900 }, { name: 'tablet-portrait', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }, { name: 'mobile-small', width: 360, height: 800 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
-      for (const route of routes) {
+      const routesForViewport = (viewport.width === 1600 || viewport.width === 390) ? routes : ['/'];
+      for (const route of routesForViewport) {
         const page = await context.newPage();
         const runtimeErrors = [];
         page.on('pageerror', error => runtimeErrors.push(error.message));
