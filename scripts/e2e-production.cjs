@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 
 const base = (process.env.SITE_URL || 'https://elmitechsite.pages.dev').replace(/\/$/, '');
-const routes = ['/', '/laptops.html', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html'];
+const routes = ['/', '/laptops.html', '/product.html?slug=hp-elitebook-840-g6', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html'];
 const failures = [];
 const pass = (message) => console.log('PASS ' + message);
 const fail = (message) => { failures.push(message); console.error('FAIL ' + message); };
@@ -87,6 +87,17 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             const cards = await page.locator('.video-page-grid .cms-video-card').count();
             if (!cards) fail(viewport.name + ' Tech Videos page did not load published video cards');
             else pass(viewport.name + ' Tech Videos page loaded ' + cards + ' published video cards');
+          }
+          if (route.startsWith('/product.html?')) {
+            const productName = await page.locator('.cms-product-detail h1').textContent().catch(() => '');
+            if (!productName || !productName.includes('HP EliteBook 840 G6')) fail(viewport.name + ' CMS product detail did not render the selected laptop');
+            else pass(viewport.name + ' CMS product detail rendered ' + productName.trim());
+            const productImage = page.locator('.cms-product-detail .cms-product-main-image');
+            if (await productImage.count()) {
+              const loaded = await productImage.evaluate(img => img.complete && img.naturalWidth > 0);
+              if (!loaded) fail(viewport.name + ' CMS product detail image did not load');
+              else pass(viewport.name + ' CMS product detail image loaded');
+            } else fail(viewport.name + ' CMS product detail image element is missing');
           }
           if (runtimeErrors.length) fail(viewport.name + ' ' + route + ' JavaScript errors: ' + runtimeErrors.join(' | '));
         } catch (error) {
