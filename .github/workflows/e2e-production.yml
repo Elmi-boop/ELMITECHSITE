@@ -35,6 +35,22 @@ jobs:
           done
           cat /tmp/elmitech-http.log
           exit 1
+      - name: Wait for the matching Cloudflare Pages production deployment
+        if: github.event_name == 'push'
+        env:
+          SITE_URL: https://elmitechsite.pages.dev
+        run: |
+          echo "Waiting for Cloudflare Pages to publish commit $GITHUB_SHA"
+          for i in {1..72}; do
+            if curl -fsSL -H "Cache-Control: no-cache" "$SITE_URL/homepage-professional.css?deployment-check=$GITHUB_SHA" | grep -q "et-rail-quick"; then
+              echo "Cloudflare is serving the new ElmiTech homepage stylesheet."
+              exit 0
+            fi
+            echo "New homepage stylesheet not live yet ($i/72)."
+            sleep 10
+          done
+          echo "Cloudflare Pages did not publish the expected homepage stylesheet within 12 minutes."
+          exit 1
       - name: Test ElmiTech pages across desktop, tablet and mobile
         env:
           SITE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:8788' || 'https://elmitechsite.pages.dev' }}
