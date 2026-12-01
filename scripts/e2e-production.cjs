@@ -47,7 +47,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
           if (overflow.document > overflow.viewport + 2 || overflow.body > overflow.viewport + 2) {
             const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')].map(el => {
               const rect = el.getBoundingClientRect();
-              return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', id: el.id, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), overflowX: getComputedStyle(el).overflowX };
+              return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', id: el.id, text: (el.textContent || '').trim().slice(0,80), href: el.getAttribute('href'), parent: el.parentElement ? { tag: el.parentElement.tagName, className: el.parentElement.className, right: Math.round(el.parentElement.getBoundingClientRect().right) } : null, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), overflowX: getComputedStyle(el).overflowX };
             }).filter(item => item.right > innerWidth + 1 || item.left < -1).sort((a,b) => b.right - a.right).slice(0,12));
             fail(viewport.name + ' ' + route + ' horizontal overflow: ' + JSON.stringify({ ...overflow, offenders }));
           } else pass(viewport.name + ' ' + route + ' has no horizontal page overflow');
