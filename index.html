@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="homepage-redesign.css">
-  <link rel="stylesheet" href="homepage-professional.css">
+  <link rel="stylesheet" href="homepage-professional.css">\n  <link rel="stylesheet" href="homepage-feature-slider.css">
   <link rel="stylesheet" href="assistant.css">
 </head>
 <body>
@@ -25,15 +25,18 @@
 
   <main class="et-home-layout" id="home">
     <div class="et-main-column">
-      <section class="et-hero" aria-labelledby="et-hero-title">
-        <div class="et-hero-copy">
-          <div class="et-logo-lockup"><img class="et-brand-mark" src="assets/elmitech-primary-logo.jpg" alt="ElmiTech official logo"><span class="et-wordmark">Elmi<span>Tech</span></span></div>
-          <h1 id="et-hero-title">Empowering Your Digital Tech in <span>One Click ✳</span></h1>
-          <p>Buy quality technology · Learn practical skills · Stay updated with ElmiTech</p>
-          <div class="et-hero-actions"><a class="et-btn et-btn-gold" href="laptops.html">🛒 Shop Now</a><a class="et-btn et-btn-outline" href="tech-videos.html">▶ Start Learning</a></div>
-          <div class="et-hero-services"><span><b>▣</b> Buy Tech</span><span><b>♧</b> Learn Tech</span><span><b>▶</b> Watch & Learn</span></div>
+      <section class="et-feature-slider" aria-label="Featured ElmiTech videos and laptops">
+        <div class="et-slider-track" id="et-slider-track" aria-live="polite">
+          <article class="et-slide et-slide-loading">
+            <div class="et-slide-copy"><span class="et-slide-eyebrow">ELMITECH · LEARN & SHOP</span><h1>Practical tech.<br><em>Trusted laptops.</em></h1><p>Explore useful tutorials from ElmiTech and selected laptops from our store.</p><span class="et-slide-loading-note">Loading published videos and products…</span></div>
+            <div class="et-slide-loading-art" aria-hidden="true">ET</div>
+          </article>
         </div>
-        <div class="et-hero-visual"><img src="assets/hp-elitebook-840-g6.jpg" alt="HP EliteBook laptop available from ElmiTech" fetchpriority="high"></div>
+        <div class="et-slider-controls">
+          <div class="et-slider-arrows"><button type="button" class="et-slider-arrow" id="et-slide-prev" aria-label="Previous featured slide">←</button><button type="button" class="et-slider-arrow" id="et-slide-next" aria-label="Next featured slide">→</button></div>
+          <div class="et-slider-dots" id="et-slider-dots" aria-label="Choose featured slide"></div>
+          <span class="et-slider-count" id="et-slider-count">01 / 03</span>
+        </div>
       </section>
 
       <section class="et-benefits" aria-label="ElmiTech services">
@@ -90,6 +93,6 @@
     <div class="footer-bottom section-wrap"><span>© <span id="year"></span> ELMITECH. ALL RIGHTS RESERVED.</span><span>EMPOWERING YOUR DIGITAL TECH IN ONE CLICK <b>✳</b></span><a href="#home">BACK TO TOP ↑</a></div>
   </footer>
   <section class="assistant" aria-label="ElmiTech AI assistant"><div class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title" hidden><div class="assistant-header"><span class="assistant-mark" aria-hidden="true">e</span><div><strong id="assistant-title">ElmiTech AI</strong><small data-assistant-copy="subtitle">Friendly tech help · AI assistant</small></div><button class="assistant-close" type="button" aria-label="Close chat">×</button></div><div class="assistant-disclosure" data-assistant-copy="disclosure">I’m ElmiTech’s AI assistant. I can help with listed laptops and everyday tech questions. Prices and stock need human confirmation.</div><div class="assistant-messages" id="assistant-messages" aria-live="polite" aria-relevant="additions text"></div><div class="assistant-prompts" id="assistant-prompts"><button type="button" data-prompt="Help me choose a laptop">Help me choose</button><button type="button" data-prompt="Is the HP EliteBook 840 G6 good for video editing?">Video editing?</button></div><form class="assistant-form" id="assistant-form"><label class="sr-only" for="assistant-input">Ask ElmiTech AI</label><input id="assistant-input" name="message" maxlength="600" autocomplete="off" placeholder="Ask me anything about tech…" required><button type="submit" aria-label="Send message">↑</button></form><div class="assistant-foot"><span data-assistant-copy="privacy">Please don’t share passwords or payment details.</span><a href="https://wa.me/254729111898" target="_blank" rel="noreferrer" data-assistant-copy="human">Talk to our team ↗</a></div></div><button class="assistant-launcher" id="assistant-launcher" type="button" aria-expanded="false" aria-controls="assistant-panel"><span class="assistant-launcher-icon" aria-hidden="true">✳</span><span data-assistant-copy="open">Ask ElmiTech AI</span></button></section>
-  <script src="script.js"></script><script src="youtube-feed.js" defer></script><script src="site-translations.js"></script><script src="assistant.js"></script><script src="content-manager.js"></script>
+  <script src="script.js"></script><script src="homepage-feature-slider.js" defer></script><script src="youtube-feed.js" defer></script><script src="site-translations.js"></script><script src="assistant.js"></script><script src="content-manager.js"></script>
 </body>
 </html>
