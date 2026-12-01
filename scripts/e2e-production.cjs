@@ -1,0 +1,93 @@
+const { chromium } = require('playwright');
+
+const base = (process.env.SITE_URL || 'https://elmitechsite.pages.dev').replace(/\/$/, '');
+const routes = ['/', '/laptops.html', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html'];
+const failures = [];
+const pass = (message) => console.log('PASS ' + message);
+const fail = (message) => { failures.push(message); console.error('FAIL ' + message); };
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
+      const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+      for (const route of routes) {
+        const page = await context.newPage();
+        const runtimeErrors = [];
+        page.on('pageerror', error => runtimeErrors.push(error.message));
+        let response;
+        try {
+          response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
+          if (!response || !response.ok()) {
+            fail(viewport.name + ' ' + route + ' returned HTTP ' + (response ? response.status() : 'no response'));
+            await page.close();
+            continue;
+          }
+          await page.waitForTimeout(1800);
+          const title = await page.title();
+          if (!title.trim()) fail(viewport.name + ' ' + route + ' has no document title');
+          else pass(viewport.name + ' ' + route + ' HTTP ' + response.status() + ' — ' + title);
+
+          const overflow = await page.evaluate(() => ({
+            viewport: document.documentElement.clientWidth,
+            document: document.documentElement.scrollWidth,
+            body: document.body.scrollWidth
+          }));
+          if (overflow.document > overflow.viewport + 2 || overflow.body > overflow.viewport + 2) {
+            fail(viewport.name + ' ' + route + ' horizontal overflow: ' + JSON.stringify(overflow));
+          } else pass(viewport.name + ' ' + route + ' has no horizontal page overflow');
+
+          if (viewport.name === 'mobile') {
+            const toggle = page.locator('.menu-toggle');
+            if (await toggle.count()) {
+              await toggle.click();
+              const opened = await page.locator('.main-nav').evaluate(el => el.classList.contains('open'));
+              if (!opened) fail(route + ' mobile navigation did not open');
+              else pass(route + ' mobile navigation opens');
+            }
+          }
+
+          if (route === '/') {
+            const banner = page.locator('.store-promo');
+            if (!(await banner.isVisible())) fail(viewport.name + ' homepage Store banner is not visible');
+            else pass(viewport.name + ' homepage Store banner is visible');
+            const bannerImage = page.locator('.store-promo-product img');
+            const imageLoaded = await bannerImage.evaluate(img => img.complete && img.naturalWidth > 0);
+            if (!imageLoaded) fail(viewport.name + ' homepage Store banner image did not load');
+            else pass(viewport.name + ' homepage Store banner image loaded');
+            const tagline = page.locator('.site-header .brand small');
+            if (!(await tagline.isVisible())) fail(viewport.name + ' homepage brand tagline is hidden');
+            else {
+              const style = await tagline.evaluate(el => ({ weight: Number(getComputedStyle(el).fontWeight), size: parseFloat(getComputedStyle(el).fontSize) }));
+              if (style.weight < 700 || style.size < 9) fail(viewport.name + ' homepage tagline is not bold/readable: ' + JSON.stringify(style));
+              else pass(viewport.name + ' homepage tagline is visible, bold and readable: ' + JSON.stringify(style));
+            }
+          }
+          if (route === '/laptops.html') {
+            const cards = await page.locator('.catalog-grid .cms-product-card').count();
+            if (!cards) fail(viewport.name + ' laptop catalogue did not load CMS product cards');
+            else pass(viewport.name + ' laptop catalogue loaded ' + cards + ' CMS product cards');
+          }
+          if (route === '/tech-videos.html') {
+            const cards = await page.locator('.video-page-grid .cms-video-card').count();
+            if (!cards) fail(viewport.name + ' Tech Videos page did not load published video cards');
+            else pass(viewport.name + ' Tech Videos page loaded ' + cards + ' published video cards');
+          }
+          if (runtimeErrors.length) fail(viewport.name + ' ' + route + ' JavaScript errors: ' + runtimeErrors.join(' | '));
+        } catch (error) {
+          fail(viewport.name + ' ' + route + ' test exception: ' + error.message);
+        } finally {
+          await page.close();
+        }
+      }
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+  }
+  if (failures.length) {
+    console.error('\n' + failures.length + ' browser test(s) failed.');
+    process.exit(1);
+  }
+  console.log('\nAll ElmiTech production browser checks passed.');
+})();
