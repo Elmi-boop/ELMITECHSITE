@@ -23,9 +23,20 @@ jobs:
           node-version: 22
       - name: Install Playwright
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright http-server
           npx playwright install --with-deps chromium
-      - name: Test live ElmiTech pages on desktop and mobile
+      - name: Start local preview for pull request browser tests
+        if: github.event_name == 'pull_request'
+        run: |
+          npx http-server . -p 8788 -c-1 > /tmp/elmitech-http.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8788/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/elmitech-http.log
+          exit 1
+      - name: Test ElmiTech pages across desktop, tablet and mobile
         env:
-          SITE_URL: https://elmitechsite.pages.dev
+          SITE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:8788' || 'https://elmitechsite.pages.dev' }}
+          API_URL: https://elmitechsite.pages.dev
         run: node scripts/e2e-production.cjs
