@@ -106,10 +106,22 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             const storeBanner = page.locator('.et-promo-store');
             if (!(await storeBanner.isVisible())) fail(viewport.name + ' homepage Store banner is not visible');
             else pass(viewport.name + ' homepage Store banner is visible');
-            const heroImage = page.locator('.et-hero-visual img');
-            const heroImageLoaded = await heroImage.evaluate(img => img.complete && img.naturalWidth > 0);
-            if (!heroImageLoaded) fail(viewport.name + ' homepage hero laptop image did not load');
-            else pass(viewport.name + ' homepage hero laptop image loaded');
+            const featureSlides = page.locator('.et-feature-slide');
+            if (await featureSlides.count() !== 3) fail(viewport.name + ' homepage should contain 3 featured carousel slides');
+            else pass(viewport.name + ' homepage contains 3 featured carousel slides');
+            await page.waitForFunction(() => document.querySelectorAll('.et-feature-video-card').length > 0 && document.querySelectorAll('.et-feature-product-card').length > 0, { timeout: 8000 }).catch(() => {});
+            const featuredVideoCards = await page.locator('.et-feature-video-card').count();
+            const featuredProductCards = await page.locator('.et-feature-product-card').count();
+            if (!featuredVideoCards) fail(viewport.name + ' homepage slider did not load published YouTube video cards');
+            else pass(viewport.name + ' homepage slider loaded ' + featuredVideoCards + ' published YouTube videos');
+            if (!featuredProductCards) fail(viewport.name + ' homepage slider did not load published product cards');
+            else pass(viewport.name + ' homepage slider loaded ' + featuredProductCards + ' published products');
+            const featuredLaptopImage = page.locator('.et-feature-panel img').last();
+            if (await featuredLaptopImage.count()) {
+              const loaded = await featuredLaptopImage.evaluate(img => img.complete && img.naturalWidth > 0);
+              if (!loaded) fail(viewport.name + ' homepage featured product image did not load');
+              else pass(viewport.name + ' homepage featured product image loaded');
+            }
             const homeProducts = await page.locator('.home-product-grid .cms-product-card').count();
             if (!homeProducts) fail(viewport.name + ' homepage did not render products from the admin content feed');
             else pass(viewport.name + ' homepage rendered ' + homeProducts + ' admin-published product cards');
