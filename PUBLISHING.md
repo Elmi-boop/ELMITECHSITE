@@ -2,11 +2,11 @@
 
 ## Current version
 
-The public website is in `index.html`, `styles.css`, and `script.js`. The laptop images are in `assets/`. The first product's details are kept in `content/products/hp-elitebook-840-g6.json`; article and video examples are in their content folders. The visitor chat interface is in `assistant.js` and `assistant.css`, with its server endpoint in `functions/api/assistant.js`.
+The public website is in the root HTML files, `styles.css`, and shared JavaScript files. The homepage, laptop catalogue, product detail, guides, and video library use the published feeds through `content-manager.js`. Individual products, articles, and videos live in `content/products/`, `content/articles/`, and `content/videos/`; the aggregate public feeds are generated into `content/*.json`. The visitor chat interface is in `assistant.js` and `assistant.css`, with its server endpoint in `functions/api/assistant.js`.
 
-The customer-facing order link opens WhatsApp. The visitor AI reads the published laptop record and answers general everyday tech questions. It does not know live stock or price, save chat history, or publish content. New products, articles, and videos still need a publishing layer before they automatically appear on the public site.
+The customer-facing order link opens WhatsApp. The visitor AI reads the published product feed and answers general everyday tech questions. It does not know live stock, cannot confirm current prices, does not save chat history in the ElmiTech application, and cannot publish content. The Decap CMS at `/admin/` is the publishing interface for products, articles, and videos. It writes individual JSON entries to the GitHub repository; the `Build published content feeds` workflow rebuilds the public JSON feeds, and Cloudflare Pages deploys the updated site from `main`.
 
-The AI endpoint requires a Cloudflare Workers AI binding named `AI`; without it, the chat stays in a clear “being connected” state and directs people to WhatsApp. Cloudflare currently provides 10,000 Neurons/day free, after which inference stops on the Workers Free plan. Workers Paid usage above that allocation is billed. Monitor usage before promoting the assistant widely. See [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+The AI endpoint requires a Cloudflare Workers AI binding named `AI`; without it, the chat stays in a clear “being connected” state and directs people to WhatsApp. Check the current Cloudflare Workers AI pricing and account limits before promoting the assistant widely. Pricing and free allowances can change. See [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 
 ## Updating this draft
 
@@ -18,15 +18,15 @@ Do not open `admin/index.html` directly as a `file://` URL. Browsers block the C
 
 An initial Decap CMS editor configuration is in `admin/`. The content model covers laptops and equipment, articles, and video/social links. The CMS uses GitHub as its content store, so each editor needs a GitHub account with write access to the repository. You can invite the second person later.
 
-The CMS uses the configured Decap Turbo authentication service. The Laptop Shop, Guides & Articles, and YouTube Videos collections are folder collections: each saved entry is an individual file, so Add Laptop opens a clean form instead of displaying the entire existing inventory. Images and thumbnails upload to `assets/uploads/`; videos themselves remain hosted on YouTube. The editor commits changes to the configured GitHub branch.
+The CMS uses the configured Decap Turbo authentication service. The Laptop Shop, Guides & Articles, and YouTube Videos collections are folder collections: each saved entry is an individual file, so Add Laptop opens a clean form instead of displaying the entire existing inventory. Product photos are stored within the product content folder under `content/products/assets/uploads/products/`; the frontend image helper resolves those paths from that location. Article covers and video thumbnails use their configured upload folders. Videos themselves remain hosted on YouTube. The editor commits changes to the configured GitHub branch.
 
 ### Enable the visitor AI
 
 1. In Cloudflare, open **Workers & Pages → elmitechsite → Settings → Functions → Bindings → Add → Workers AI**.
 2. Set the variable name to `AI`, save the binding for Production (and Preview if desired), then redeploy the Pages project.
-3. The public chat endpoint is `/api/assistant`. It reads the published HP EliteBook product JSON and uses the `@cf/zai-org/glm-4.7-flash` model. It is instructed not to invent prices or stock and to hand those questions to WhatsApp.
+3. The public chat endpoint is `/api/assistant`. It reads the published product feed and currently calls the `@cf/qwen/qwen3-30b-a3b-fp8` model. It is instructed not to invent prices or stock and to hand those questions to WhatsApp.
 4. Test the chat in English, Swahili, and Somali. Review translations before advertising language support. The widget tells visitors it is AI and warns them not to share passwords or payment details. The server does not persist conversation history.
-5. Monitor Workers AI usage. The endpoint has request-size and answer-length limits, but it does not yet have a robust per-visitor abuse limiter. Before promoting the chat heavily, add bot protection or a rate-limit service.
+5. Monitor Workers AI usage. The endpoint has request-size and answer-length limits, but it does not yet have a robust per-visitor abuse limiter. Before promoting the chat heavily, add bot protection or a rate-limit service. The application does not persist chat history; visitors should still avoid entering passwords, payment details, or other sensitive information.
 
 ### Recommended account setup
 
