@@ -326,3 +326,110 @@
 .et-banner-wordmark span { color:#d5a900; }
 @media(max-width:760px) { .et-promo-learn .et-promo-brand-art { width:37%; height:48%; right:10px; bottom:12px; padding:8px; } .et-banner-brand-lockup { gap:5px; } .et-banner-monogram { width:38px; height:30px; border-width:2px; font-size:15px; } .et-banner-wordmark { font-size:17px; letter-spacing:-.8px; } }
 @media(max-width:390px) { .et-promo-learn .et-promo-brand-art { width:35%; padding:6px; } .et-banner-monogram { width:31px; height:25px; font-size:12px; } .et-banner-wordmark { font-size:14px; } }
+
+
+/* Banner repair: distinct visuals, real supplied logo, and collision-free text. */
+.et-promo {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(132px,.72fr);
+  grid-template-rows:auto auto auto 1fr;
+  align-items:center;
+  column-gap:14px;
+  row-gap:0;
+  min-height:202px;
+  padding:19px 20px;
+}
+.et-promo-kicker { grid-column:1 / -1; grid-row:1; justify-self:start; }
+.et-promo h2 {
+  grid-column:1; grid-row:2;
+  max-width:none!important; width:100%;
+  min-width:0; overflow-wrap:anywhere;
+  margin:10px 0 5px;
+  font-size:clamp(20px,2vw,28px);
+  line-height:1.12;
+}
+.et-promo p {
+  grid-column:1; grid-row:3;
+  max-width:none!important; width:100%;
+  min-width:0; overflow-wrap:anywhere;
+  margin:0;
+}
+.et-promo-points {
+  grid-column:1; grid-row:4;
+  align-self:start;
+  max-width:none!important; width:100%;
+  min-width:0; gap:7px 11px;
+  margin-top:12px;
+  font-size:9px; line-height:1.35;
+}
+.et-promo-art {
+  position:relative; inset:auto;
+  grid-column:2; grid-row:2 / 5;
+  align-self:stretch; justify-self:stretch;
+  width:100%!important; height:auto!important;
+  min-width:0; min-height:110px;
+  margin:0; padding:10px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid #ffffff50;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ffffff18,#ffffff08);
+  opacity:1!important;
+}
+.et-promo-art img {
+  display:block; width:100%; height:100%;
+  max-width:100%; max-height:100%;
+  object-fit:contain; filter:none!important;
+}
+.et-promo-tech-art { flex-direction:column; gap:5px; text-align:center; }
+.et-tech-orbit {
+  display:grid; place-items:center;
+  width:82px; height:82px;
+  border:2px solid #f4c51c;
+  border-radius:50%;
+  color:#f4c51c;
+  font:800 35px/1 'Manrope',Arial,sans-serif;
+  box-shadow:inset 0 0 0 8px #ffffff12,0 0 28px #f4c51c20;
+}
+.et-promo-tech-art strong { color:#fff; font-size:10px; letter-spacing:.16em; }
+.et-promo-tech-art small { color:#dce6ff; font-size:8px; letter-spacing:.12em; }
+.et-promo-store-art { gap:6px; padding:8px; }
+.et-promo-store-art>span {
+  flex:1 1 0; min-width:0; min-height:84px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+  border:1px solid #ffffff55; border-radius:10px;
+  background:#ffffff12; text-align:center;
+}
+.et-promo-store-art b { color:#f4c51c; font-size:27px; line-height:1; }
+.et-promo-store-art small { color:#fff; font-size:7px; font-weight:800; letter-spacing:.07em; }
+.et-promo-learn .et-promo-brand-art {
+  background:#fff; border:1px solid #f4d76b;
+  box-shadow:0 10px 24px #0002;
+}
+.et-promo-learn .et-promo-brand-art img { object-fit:contain; }
+@media(max-width:1050px) {
+  .et-promo { grid-template-columns:minmax(0,1fr) minmax(120px,.62fr); column-gap:10px; }
+}
+@media(max-width:760px) {
+  .et-promo {
+    grid-template-columns:minmax(0,1fr) minmax(105px,.55fr);
+    grid-template-rows:auto auto auto 1fr;
+    min-height:170px; padding:15px 14px;
+    column-gap:9px;
+  }
+  .et-promo h2 { font-size:clamp(18px,4.8vw,23px); margin:9px 0 4px; line-height:1.1; }
+  .et-promo p { font-size:10px; line-height:1.4; }
+  .et-promo-points { font-size:8px; gap:5px 8px; margin-top:9px; }
+  .et-promo-art { min-height:102px; padding:7px; border-radius:11px; }
+  .et-tech-orbit { width:62px; height:62px; font-size:27px; }
+  .et-promo-store-art>span { min-height:76px; gap:7px; }
+  .et-promo-store-art b { font-size:22px; }
+  .et-promo-store-art small { font-size:6px; }
+}
+@media(max-width:360px) {
+  .et-promo { grid-template-columns:minmax(0,1fr) 96px; padding:13px 11px; column-gap:7px; }
+  .et-promo h2 { font-size:18px; }
+  .et-promo-points { font-size:7px; }
+  .et-promo-art { padding:5px; }
+  .et-promo-store-art { gap:3px; }
+  .et-promo-store-art small { font-size:5px; }
+}
