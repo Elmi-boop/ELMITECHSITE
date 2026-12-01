@@ -236,6 +236,11 @@
       const catalog = document.querySelector('.catalog-grid');
       if (catalog && products.length) { catalog.replaceChildren(...products.map(x => productCard(x))); }
       setupEquipmentCategories(products);
+      const homeGrid = document.querySelector('.home-product-grid');
+      if (homeGrid) {
+        const homeItems = products.slice(0, 4);
+        homeGrid.replaceChildren(...(homeItems.length ? homeItems.map(item => productCard(item)) : [node('div', 'equipment-empty', 'No products are published yet. Add a product in the ElmiTech admin panel to display it here.')]));
+      }
       const homeProduct = document.querySelector('.product-layout .product-card');
       const featured = products.find(x => x.featured) || products[0];
       if (homeProduct && featured) homeProduct.replaceWith(productCard(featured, true));
