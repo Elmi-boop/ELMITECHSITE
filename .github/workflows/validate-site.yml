@@ -1,0 +1,37 @@
+name: Validate ElmiTech website
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check script.js
+          node --check content-manager.js
+          node --check site-translations.js
+          node --check assistant.js
+          node --check youtube-feed.js
+      - name: Check Pages Functions syntax
+        run: |
+          node --input-type=module --check < functions/api/assistant.js
+          node --input-type=module --check < functions/api/youtube-latest.js
+      - name: Verify CMS feeds and page integration
+        run: |
+          node scripts/build-content-feeds.cjs
+          git diff --exit-code -- content/products.json content/articles.json content/videos.json
+          node scripts/validate-site.cjs
