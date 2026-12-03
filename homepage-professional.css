@@ -511,3 +511,22 @@
 @media(max-width:620px){.et-learning-hero{padding:22px 18px;border-radius:14px}.et-learning-hero .et-learning-slide{min-height:280px;gap:12px}.et-learning-hero .et-learning-copy h1,.et-learning-hero .et-learning-copy h2{font-size:clamp(32px,9vw,43px);letter-spacing:-1.4px}.et-learning-hero .et-learning-copy p{font-size:12px;max-width:100%}.et-learning-hero .et-feature-btn-gold{margin-top:19px}.et-learning-tagline{margin-top:22px;font-size:8px}.et-learning-side-note{flex-basis:94px;min-height:135px;padding:12px}.et-learning-side-note>span{font-size:24px}.et-learning-side-note strong{font-size:14px}}
 @media(max-width:390px){.et-learning-hero .et-learning-slide{min-height:270px}.et-learning-side-note{flex-basis:76px;min-height:118px;padding:9px}.et-learning-side-note strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.et-learning-hero .et-learning-slide{animation:none}}
+
+/* Simple single-message homepage hero — no carousel, ad cards or promo rail. */
+.et-home-layout{display:block;width:min(1240px,calc(100% - 52px));margin:30px auto 0}
+.et-main-column{width:100%;max-width:none}
+.et-simple-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;align-items:center;padding:clamp(32px,6vw,72px);border:1px solid #e6e8ed;border-radius:18px;background:linear-gradient(110deg,#fff 0%,#f8f9fc 78%,#f3f0e7 100%);box-shadow:0 12px 34px #17213f0b}
+.et-simple-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-170px;top:-210px;border:1px solid #d8bd7045;border-radius:50%;box-shadow:0 0 0 38px #d8bd7010,0 0 0 78px #d8bd7008}
+.et-simple-hero-copy{max-width:790px}
+.et-simple-eyebrow{color:#a88732;font-size:11px;font-weight:800;letter-spacing:.18em}
+.et-simple-hero h1{margin:18px 0 12px;color:#17213f;font:800 clamp(42px,6vw,70px)/1.02 'Manrope',Arial,sans-serif;letter-spacing:-2.8px}
+.et-simple-hero h1 span{color:#c09a36}
+.et-simple-hero p{max-width:610px;margin:0;color:#687187;font-size:clamp(14px,1.5vw,17px);line-height:1.7}
+.et-simple-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.et-simple-links a{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 17px;border:1px solid #dce1ea;border-radius:8px;background:#fff;color:#17213f;text-decoration:none;font-size:13px;font-weight:800;transition:background .18s,border-color .18s,transform .18s}
+.et-simple-links a:hover{transform:translateY(-2px);border-color:#c8ad5e;background:#fffdf7}
+.et-simple-links a span{color:#a88732}
+.et-simple-links a.et-simple-youtube{border-color:#17213f;background:#17213f;color:#fff}
+.et-simple-links a.et-simple-youtube span{color:#f1ca54}
+.et-simple-tagline{margin-top:26px;color:#9399a6;font-size:10px;font-weight:700;letter-spacing:.08em}
+@media(max-width:620px){.et-home-layout{width:calc(100% - 28px);margin-top:18px}.et-simple-hero{min-height:300px;padding:28px 22px;border-radius:14px}.et-simple-hero h1{font-size:clamp(39px,11vw,52px);letter-spacing:-1.8px}.et-simple-hero p{font-size:13px}.et-simple-links{gap:9px;margin-top:22px}.et-simple-links a{min-height:42px;padding:0 12px;font-size:11px}.et-simple-tagline{font-size:9px}}
