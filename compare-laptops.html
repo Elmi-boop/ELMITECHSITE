@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="Compare published ElmiTech laptops side by side. Review available specifications and ask us to confirm details before ordering.">
+  <title>Compare Laptops | ElmiTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .compare-hero{padding:66px 0 42px;background:linear-gradient(115deg,#fff 0%,#f7f8fc 100%);border-bottom:1px solid #e8eaf0}
+    .compare-hero h1{max-width:780px;margin:22px 0 14px;font:800 clamp(40px,6vw,64px)/1.05 var(--display);letter-spacing:-.06em;color:var(--ink)}
+    .compare-hero h1 span{color:var(--gold)}
+    .compare-hero p{max-width:650px;color:var(--muted);font-size:15px;line-height:1.8}
+    .compare-wrap{padding-top:36px;padding-bottom:80px}
+    .compare-controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+    .compare-choice{padding:18px;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .compare-choice label{display:block;margin-bottom:10px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .compare-choice select{width:100%;min-height:48px;padding:0 13px;border:1px solid #dfe2ea;border-radius:5px;background:#fff;color:var(--ink);font:700 13px var(--sans)}
+    .compare-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .compare-table{width:100%;border-collapse:collapse;min-width:620px}
+    .compare-table th,.compare-table td{width:33.333%;padding:16px 18px;border-bottom:1px solid #eceef2;text-align:left;vertical-align:top;font-size:13px;line-height:1.6}
+    .compare-table thead th{background:#f7f8fc;color:var(--ink);font:800 14px var(--display)}
+    .compare-table thead th:first-child{color:var(--muted);font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+    .compare-table tbody th{background:#fcfcfd;color:#74798a;font-size:11px;font-weight:700}
+    .compare-table td{color:#28314a;font-weight:600}
+    .compare-missing{color:#9297a4!important;font-weight:500!important;font-style:italic}
+    .compare-price{color:#9a7a2d!important;font-weight:800!important}
+    .compare-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .compare-actions .button{min-width:180px}
+    .compare-note{margin-top:22px;padding:17px 19px;border-left:3px solid var(--gold);background:#faf9f5;color:#6e7084;font-size:12px;line-height:1.75}
+    .compare-state{padding:28px;border:1px dashed #d9dce5;border-radius:8px;color:var(--muted);text-align:center}
+    @media(max-width:650px){.section-wrap{width:calc(100% - 32px)}.compare-hero{padding:42px 0 30px}.compare-controls{grid-template-columns:1fr;gap:12px}.compare-choice{padding:14px}.compare-wrap{padding-top:24px;padding-bottom:48px}.compare-table th,.compare-table td{padding:13px 12px}.compare-actions{display:grid}.compare-actions .button{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="announcement"><span class="status-dot"></span><span>Welcome to ElmiTech &nbsp; | &nbsp; Ku Soo Dhawoow ElmiTech</span><a href="tech-videos.html">Tech videos ↗</a></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ElmiTech home"><img src="assets/elmitech-primary-logo.jpg" alt="ElmiTech logo"><span>Elmi<span>Tech</span><small>Empowering Your Digital Tech in One Click</small></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="laptops.html">SHOP</a><a href="compare-laptops.html" aria-current="page">COMPARE</a><a href="guides.html">LEARN</a><a href="tech-videos.html">YOUTUBE</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav>
+    <div class="header-actions"><label class="language-select"><span class="sr-only">Language</span><select id="language" aria-label="Choose language"><option value="en">EN</option><option value="so">SO</option><option value="sw">SW</option></select></label><a class="header-cta" href="laptop-finder.html">Find a laptop ↗</a></div>
+  </header>
+  <main>
+    <section class="compare-hero"><div class="section-wrap"><div class="eyebrow"><span class="eyebrow-line"></span><span>LAPTOP BUYING GUIDE</span></div><h1>Compare laptops.<br><span>Choose with confidence.</span></h1><p>Compare the laptops currently published by ElmiTech. We only show specifications in our product catalogue; anything not confirmed is clearly marked.</p></div></section>
+    <section class="section-wrap compare-wrap">
+      <div class="compare-controls">
+        <div class="compare-choice"><label for="compare-a">Laptop one</label><select id="compare-a"><option>Loading laptops…</option></select></div>
+        <div class="compare-choice"><label for="compare-b">Laptop two</label><select id="compare-b"><option>Loading laptops…</option></select></div>
+      </div>
+      <div id="compare-output" class="compare-state" aria-live="polite">Loading published laptop details…</div>
+      <div class="compare-note"><strong>Before ordering:</strong> refurbished laptop specifications, battery condition, accessories, photos, current price and availability can vary by unit. Contact ElmiTech to confirm the exact laptop you will receive.</div>
+      <div class="compare-actions"><a class="button button-dark" href="laptops.html">Browse all laptops <span>↗</span></a><a class="button button-outline" href="contact.html">Ask ElmiTech for advice <span>↗</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-main section-wrap"><a class="brand brand-footer" href="index.html"><img src="assets/elmitech-primary-logo.jpg" alt=""><span>elmi<span>tech</span><small>Empowering Your Digital Tech in One Click</small></span></a><p>Trusted laptops and useful technology videos. From Nairobi CBD, serving customers with honest guidance.</p><div class="footer-nav"><a href="laptops.html">Laptops & equipment</a><a href="compare-laptops.html">Compare laptops</a><a href="tech-videos.html">Tech videos</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> ELMITECH.</span><span>EMPOWERING YOUR DIGITAL TECH IN ONE CLICK <b>✳</b></span><a href="index.html">HOME</a></div></footer>
+  <script src="script.js"></script><script src="site-translations.js"></script><script src="assistant-widget.js"></script>
+  <script>
+  (async()=>{
+    const selectA=document.getElementById('compare-a'),selectB=document.getElementById('compare-b'),output=document.getElementById('compare-output');
+    const fields=[['Brand','brand'],['Condition','condition'],['Processor','processor'],['Memory','memory'],['Storage','storage'],['Display','display'],['Graphics','graphics'],['Weight','weight'],['Battery','battery'],['Ports','ports'],['Price','priceLabel'],['Availability','status']];
+    const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const val=(item,key)=>{if(key==='priceLabel')return item.priceLabel||(item.price?('KSh '+Number(item.price).toLocaleString('en-KE')):'Ask on WhatsApp');if(key==='status')return item.status||'Confirm with ElmiTech';if(key==='condition')return item.condition||'Not specified';if(key==='brand')return item.brand||'Not specified';return item.specifications?.[key]||'Not provided';};
+    const missing=v=>!v||['Not provided','Not specified'].includes(v);
+    try{
+      const response=await fetch('content/products.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load the laptop catalogue.');
+      const data=await response.json();const items=(data.products||[]).filter(p=>p.published===true&&p.category==='Laptop');
+      if(!items.length){output.textContent='No published laptops are available to compare yet.';return;}
+      const option=item=>'<option value="'+esc(item.slug||item.name)+'">'+esc(item.name)+'</option>';
+      selectA.innerHTML=items.map(option).join('');selectB.innerHTML=items.map(option).join('');
+      selectA.selectedIndex=0;selectB.selectedIndex=Math.min(1,items.length-1);
+      const find=value=>items.find(p=>(p.slug||p.name)===value)||items[0];
+      function render(){
+        const a=find(selectA.value),b=find(selectB.value);
+        const rows=fields.map(([label,key])=>{const av=val(a,key),bv=val(b,key);return '<tr><th scope="row">'+esc(label)+'</th><td class="'+(missing(av)?'compare-missing':key==='priceLabel'?'compare-price':'')+'">'+esc(av)+'</td><td class="'+(missing(bv)?'compare-missing':key==='priceLabel'?'compare-price':'')+'">'+esc(bv)+'</td></tr>';}).join('');
+        const wa=(a.whatsappNumber||'254729111898'),wb=(b.whatsappNumber||'254729111898');
+        const msgA=encodeURIComponent('Hello ElmiTech, please confirm current price, availability and exact specifications for '+a.name+'.');
+        const msgB=encodeURIComponent('Hello ElmiTech, please confirm current price, availability and exact specifications for '+b.name+'.');
+        output.className='compare-table-wrap';
+        output.innerHTML='<table class="compare-table"><thead><tr><th scope="col">Specification</th><th scope="col">'+esc(a.name)+'</th><th scope="col">'+esc(b.name)+'</th></tr></thead><tbody>'+rows+'</tbody></table><div style="display:flex;flex-wrap:wrap;gap:12px;padding:18px"><a class="button button-dark" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'?text='+msgA+'">Ask about '+esc(a.name)+' ↗</a><a class="button button-dark" target="_blank" rel="noopener" href="https://wa.me/'+esc(wb)+'?text='+msgB+'">Ask about '+esc(b.name)+' ↗</a></div>';
+      }
+      selectA.addEventListener('change',render);selectB.addEventListener('change',render);render();
+    }catch(error){output.className='compare-state';output.textContent='Laptop comparison is temporarily unavailable. Please browse laptops or contact ElmiTech for help.';}
+  })();
+  </script>
+</body>
+</html>

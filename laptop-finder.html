@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbfaf7">
+<meta name="description" content="Find an ElmiTech laptop by budget and what you need it for. Browse published laptops and ask for confirmed specifications.">
+<title>Laptop Finder | ElmiTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<style>
+.finder-hero{padding:58px 0 38px;background:linear-gradient(115deg,#fff,#f7f8fc);border-bottom:1px solid #e8eaf0}
+.finder-hero h1{max-width:780px;margin:20px 0 12px;color:var(--ink);font:800 clamp(40px,6vw,62px)/1.06 var(--display);letter-spacing:-.06em}
+.finder-hero h1 span{color:var(--gold)}.finder-hero p{max-width:630px;color:var(--muted);font-size:15px;line-height:1.8}
+.finder-layout{display:grid;grid-template-columns:300px 1fr;gap:28px;padding-top:34px;padding-bottom:80px}
+.finder-panel{align-self:start;padding:22px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.finder-panel h2{margin:0 0 20px;font:800 17px var(--display);color:var(--ink)}
+.finder-field{display:block;margin:0 0 19px}.finder-field span{display:block;margin-bottom:8px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.finder-field select{width:100%;height:46px;padding:0 12px;border:1px solid #dfe2ea;border-radius:5px;background:#fff;color:var(--ink);font:600 12px var(--sans)}
+.finder-hint{margin:8px 0 0;color:#85899a;font-size:11px;line-height:1.6}
+.finder-results-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 16px}
+.finder-results-head h2{margin:0;color:var(--ink);font:800 21px var(--display)}
+.finder-count{color:var(--muted);font-size:11px}
+.finder-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.finder-card{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
+.finder-card img{display:block;width:100%;height:170px;object-fit:cover;background:#f2f3f7}
+.finder-card-copy{padding:16px}.finder-card-copy small{color:#9a7a2d;font-size:9px;font-weight:800;letter-spacing:.12em}
+.finder-card-copy h3{margin:8px 0;color:var(--ink);font:800 16px/1.35 var(--display)}
+.finder-card-copy p{min-height:48px;margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+.finder-card-copy strong{display:block;margin:12px 0;color:#9a7a2d;font-size:12px}
+.finder-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.finder-card-actions a{font-size:10px;font-weight:800;text-decoration:none;color:#1c28ca}
+.finder-empty{grid-column:1/-1;padding:28px;border:1px dashed #d9dce5;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.7}
+.finder-advice{margin-top:24px;padding:17px 19px;border-left:3px solid var(--gold);background:#faf9f5;color:#6e7084;font-size:11px;line-height:1.7}
+.finder-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}.finder-links a{font-size:11px;font-weight:800;color:#1c28ca;text-decoration:none}
+@media(max-width:760px){.finder-layout{grid-template-columns:1fr;gap:20px;padding-top:22px;padding-bottom:50px}.finder-results{grid-template-columns:1fr 1fr}.finder-panel{padding:17px}}
+@media(max-width:480px){.section-wrap{width:calc(100% - 32px)}.finder-results{grid-template-columns:1fr}.finder-card img{height:190px}.finder-hero{padding:40px 0 28px}}
+</style>
+</head>
+<body>
+<div class="announcement"><span class="status-dot"></span><span>Welcome to ElmiTech &nbsp; | &nbsp; Ku Soo Dhawoow ElmiTech</span><a href="tech-videos.html">Tech videos ↗</a></div>
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="ElmiTech home"><img src="assets/elmitech-primary-logo.jpg" alt="ElmiTech logo"><span>Elmi<span>Tech</span><small>Empowering Your Digital Tech in One Click</small></span></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="laptops.html">SHOP⌄</a><a href="laptop-finder.html" aria-current="page">FIND A LAPTOP</a><a href="compare-laptops.html">COMPARE</a><a href="guides.html">LEARN⌄</a><a href="tech-videos.html">YOUTUBE</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav>
+<div class="header-actions"><label class="language-select"><span class="sr-only">Language</span><select id="language" aria-label="Choose language"><option value="en">EN</option><option value="so">SO</option><option value="sw">SW</option></select></label><a class="header-cta" href="laptops.html">Browse laptops ↗</a></div>
+</header>
+<main>
+<section class="finder-hero"><div class="section-wrap"><div class="eyebrow"><span class="eyebrow-line"></span>ELMITECH / LAPTOP FINDER</div><h1>Find a laptop that <span>fits your needs.</span></h1><p>Choose your budget and what you plan to use the laptop for. We’ll show published ElmiTech options and help you confirm the right details before ordering.</p></div></section>
+<section class="section-wrap finder-layout">
+<aside class="finder-panel"><h2>What do you need?</h2>
+<label class="finder-field"><span>Your budget</span><select id="budget"><option value="any">Any budget</option><option value="under30">Under KSh 30,000</option><option value="30to60">KSh 30,000–60,000</option><option value="60to100">KSh 60,000–100,000</option><option value="over100">Over KSh 100,000</option></select></label>
+<label class="finder-field"><span>Main use</span><select id="usage"><option value="any">All uses</option><option value="study">Study & everyday</option><option value="office">Office & business</option><option value="creative">Creative work</option></select><p class="finder-hint">Use is a guide only. Check the exact processor, memory, graphics and screen before choosing.</p></label>
+<label class="finder-field"><span>Condition</span><select id="condition"><option value="any">New or refurbished</option><option value="new">New only</option><option value="refurbished">Refurbished only</option></select></label>
+</aside>
+<div><div class="finder-results-head"><h2>Matching laptops</h2><span class="finder-count" id="finder-count" aria-live="polite">Loading…</span></div><div class="finder-results" id="finder-results"><div class="finder-empty">Loading published ElmiTech laptops…</div></div>
+<div class="finder-advice"><strong>Need help deciding?</strong> Send ElmiTech your budget and what you’ll use the laptop for. We can confirm current options, exact unit specifications, battery condition and price.</div>
+<div class="finder-links"><a href="compare-laptops.html">Compare two laptops ↗</a><a href="laptops.html">Browse all laptops ↗</a><a href="contact.html">Ask ElmiTech ↗</a></div></div>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-main section-wrap"><a class="brand brand-footer" href="index.html"><img src="assets/elmitech-primary-logo.jpg" alt=""><span>Elmi<span>Tech</span><small>Empowering Your Digital Tech in One Click</small></span></a><p>Trusted laptops and useful technology videos. From Nairobi CBD, serving customers with honest guidance.</p><div class="footer-nav"><a href="laptops.html">Laptops</a><a href="compare-laptops.html">Compare laptops</a><a href="tech-videos.html">Tech videos</a><a href="contact.html">Contact</a></div></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> ELMITECH.</span><span>EMPOWERING YOUR DIGITAL TECH IN ONE CLICK <b>✳</b></span></div></footer>
+<script src="script.js"></script><script src="site-translations.js"></script><script src="assistant-widget.js"></script>
+<script>
+(async()=>{
+const results=document.getElementById('finder-results'),count=document.getElementById('finder-count'),budget=document.getElementById('budget'),usage=document.getElementById('usage'),condition=document.getElementById('condition');
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[];
+const priceOf=p=>Number(String(p.price||'').replace(/[^0-9.]/g,''))||0;
+const useWords={study:/study|student|class|everyday|browse|online|learning|home/i,office:/office|business|work|productivity|meeting|video call/i,creative:/creative|edit|editing|design|graphics|video/i};
+function render(){
+const maxMin={under30:[0,29999],30to60:[30000,60000],60to100:[60001,100000],over100:[100001,Infinity]};
+const range=maxMin[budget.value];
+let found=items.filter(p=>{
+const price=priceOf(p);
+if(range&&(!price||price<range[0]||price>range[1]))return false;
+if(condition.value!=='any'&&String(p.condition||'').toLowerCase()!==condition.value)return false;
+if(usage.value!=='any'){
+const searchable=[p.topic,p.description,p.details,p.specifications?.processor,p.specifications?.graphics].join(' ');
+if(!useWords[usage.value].test(searchable))return false;
+}
+return true;
+});
+count.textContent=found.length+' laptop'+(found.length===1?'':'s')+' found';
+if(!found.length){results.innerHTML='<div class="finder-empty">No published laptop currently matches every filter. Try a wider budget or condition, or <a href="contact.html">ask ElmiTech</a> for help finding an option.</div>';return;}
+results.innerHTML=found.map(p=>{
+const image=(p.images||[]).find(Boolean)||'';
+const price=p.priceLabel|| (priceOf(p)?'KSh '+priceOf(p).toLocaleString('en-KE'):'Ask us for today’s price');
+const detail=p.description||'Contact ElmiTech to confirm the exact unit and specifications.';
+const number=p.whatsappNumber||'254729111898';
+const msg=encodeURIComponent('Hello ElmiTech, help me with '+p.name+'. My budget is '+budget.options[budget.selectedIndex].text+' and my main use is '+usage.options[usage.selectedIndex].text+'. Please confirm current price and specifications.');
+return '<article class="finder-card">'+(image?'<img src="'+escape(image)+'" alt="'+escape(p.name)+'" loading="lazy">':'<div style="height:170px;background:#f2f3f7"></div>')+'<div class="finder-card-copy"><small>'+escape(p.brand||'Laptop')+' · '+escape(p.condition||'Condition not specified')+'</small><h3>'+escape(p.name)+'</h3><p>'+escape(detail)+'</p><strong>'+escape(price)+'</strong><div class="finder-card-actions"><a href="product.html?slug='+encodeURIComponent(p.slug||'')+'">View details ↗</a><a href="https://wa.me/'+escape(number)+'?text='+msg+'" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></div></div></article>';
+}).join('');
+}
+[budget,usage,condition].forEach(el=>el.addEventListener('change',render));
+try{const response=await fetch('content/products.json',{cache:'no-store'});if(!response.ok)throw new Error('Catalogue unavailable');const data=await response.json();items=(data.products||[]).filter(p=>p.published===true&&p.category==='Laptop');render();}
+catch(error){count.textContent='';results.innerHTML='<div class="finder-empty">The laptop catalogue is temporarily unavailable. <a href="laptops.html">Browse the laptop shop</a> or contact ElmiTech.</div>';}
+})();
+</script>
+</body></html>
