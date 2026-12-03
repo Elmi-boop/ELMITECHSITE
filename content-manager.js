@@ -238,8 +238,14 @@
       setupEquipmentCategories(products);
       const homeGrid = document.querySelector('.home-product-grid');
       if (homeGrid) {
-        const homeItems = products.slice(0, 4);
-        homeGrid.replaceChildren(...(homeItems.length ? homeItems.map(item => productCard(item)) : [node('div', 'equipment-empty', 'No products are published yet. Add a product in the ElmiTech admin panel to display it here.')]));
+        const requestedCategory = homeGrid.dataset.homeCategory;
+        const homePool = requestedCategory ? products.filter(item => item.category === requestedCategory) : products;
+        const homeItems = homePool
+          .map((item, index) => ({ item, index, date: Date.parse(item.publishedAt || item.createdAt || item.updatedAt || '') || 0 }))
+          .sort((a, b) => b.date - a.date || a.index - b.index)
+          .slice(0, 4)
+          .map(entry => entry.item);
+        homeGrid.replaceChildren(...(homeItems.length ? homeItems.map(item => productCard(item)) : [node('div', 'equipment-empty', 'No laptops are published yet. Add a laptop in the ElmiTech admin panel to display it here.')]));
       }
       const homeProduct = document.querySelector('.product-layout .product-card');
       const featured = products.find(x => x.featured) || products[0];
