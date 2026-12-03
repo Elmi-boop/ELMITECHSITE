@@ -538,3 +538,28 @@
  .et-simple-links a{font-size:12px}
  .et-simple-tagline{margin-top:27px;font-size:8px;letter-spacing:.08em}
 }
+
+/* Subtle ElmiTech colour polish: warm white, navy, restrained gold and small blue accents. */
+.et-simple-hero{
+  background:radial-gradient(ellipse at 94% 12%,rgba(28,40,202,.075),transparent 28%),radial-gradient(ellipse at 3% 100%,rgba(217,180,77,.09),transparent 32%),linear-gradient(112deg,#fff 0%,#fbfcff 62%,#f7f8fc 100%);
+  border-color:#e5e8f0;
+}
+.et-simple-hero:before{content:"";position:absolute;z-index:-1;right:clamp(24px,5vw,66px);top:clamp(24px,4vw,48px);width:7px;height:7px;border-radius:50%;background:#1c28ca;box-shadow:18px 0 0 #d9b44d,36px 0 0 #dfe4f5}
+.et-simple-eyebrow{color:#9a7a2d}
+.et-simple-hero h1 span{color:#bd983f}
+.et-simple-links a:hover{color:#1c28ca;border-color:#1c28ca}
+.et-simple-links a span{color:#1c28ca}
+.et-simple-links a.et-simple-youtube{border-bottom-color:#d9b44d}
+.et-latest-laptops{position:relative}
+.et-latest-laptops .et-section-icon{color:#1c28ca}
+.et-latest-laptops .et-section-title{color:#17213f}
+.et-latest-laptops .et-view-all{color:#1c28ca}
+.et-latest-laptops .et-view-all:hover{color:#a88732}
+.et-latest-laptops .home-product-grid{margin-top:18px}
+.et-latest-laptops .home-product-grid .catalog-card{overflow:hidden;border:1px solid #e5e8f0;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(23,33,63,.045);transition:transform .18s,border-color .18s,box-shadow .18s}
+.et-latest-laptops .home-product-grid .catalog-card:hover{transform:translateY(-3px);border-color:#cbd4f6;box-shadow:0 12px 28px rgba(23,33,63,.08)}
+.et-latest-laptops .home-product-grid .catalog-photo{background:linear-gradient(145deg,#f8f9fc,#eef1fa)}
+.et-latest-laptops .home-product-grid .catalog-copy h2{color:#17213f}
+.et-latest-laptops .home-product-grid .catalog-price{color:#9a7a2d;font-weight:800}
+.et-latest-laptops .home-product-grid .cms-whatsapp-order{background:#17213f;border-color:#17213f}
+@media(max-width:620px){.et-simple-hero:before{right:25px;top:24px;width:5px;height:5px;box-shadow:13px 0 0 #d9b44d,26px 0 0 #dfe4f5}.et-latest-laptops .home-product-grid{margin-top:12px}}
