@@ -563,3 +563,20 @@
 .et-latest-laptops .home-product-grid .catalog-price{color:#9a7a2d;font-weight:800}
 .et-latest-laptops .home-product-grid .cms-whatsapp-order{background:#17213f;border-color:#17213f}
 @media(max-width:620px){.et-simple-hero:before{right:25px;top:24px;width:5px;height:5px;box-shadow:13px 0 0 #d9b44d,26px 0 0 #dfe4f5}.et-latest-laptops .home-product-grid{margin-top:12px}}
+
+/* Curated channel videos: clean editorial cards, no autoplay or oversized video wall. */
+.et-tech-videos .et-section-icon{color:#1c28ca}
+.et-tech-videos .et-view-all{color:#1c28ca}
+.et-tech-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.et-tech-video-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e5e8f0;border-radius:10px;background:#fff;text-decoration:none;box-shadow:0 6px 20px rgba(23,33,63,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.et-tech-video-card:hover{transform:translateY(-3px);border-color:#cbd4f6;box-shadow:0 12px 26px rgba(23,33,63,.08)}
+.et-tech-video-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#f0f2f8}
+.et-tech-video-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.et-tech-video-card:hover .et-tech-video-thumb img{transform:scale(1.035)}
+.et-tech-video-thumb>span{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;color:#1c28ca;box-shadow:0 3px 12px #10152c33;font-size:15px}
+.et-tech-video-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:16px 17px 17px}
+.et-tech-video-copy small{color:#9a7a2d;font-size:9px;font-weight:800;letter-spacing:.12em}
+.et-tech-video-copy strong{margin-top:9px;color:#17213f;font:800 14px/1.45 var(--display)}
+.et-tech-video-copy em{margin-top:14px;color:#1c28ca;font-size:11px;font-style:normal;font-weight:800}
+@media(max-width:760px){.et-tech-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){.et-tech-video-grid{grid-template-columns:1fr}.et-tech-video-copy{padding:14px}}
