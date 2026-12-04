@@ -48,7 +48,8 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
     else {
       const sitemap = await sitemapResponse.text();
       if (!sitemap.includes('https://www.elmitech.net/privacy') || !sitemap.includes('https://www.elmitech.net/products/dji-osmo-pocket-4-combo/')) fail('/sitemap.xml is missing key privacy or clean product URLs');
-      else pass('/sitemap.xml includes key shop, privacy and clean product URLs');
+      else if ((sitemap.match(/https:\/\/www\.elmitech\.net\/products\/dji-osmo-pocket-4-combo\//g) || []).length !== 1) fail('/sitemap.xml contains duplicate product URLs');
+      else pass('/sitemap.xml includes key shop, privacy and clean product URLs exactly once');
     }
     for (const slug of ['hp-elitebook-840-g3','hp-elitebook-840-g6','lenovo-ideapad-slim-3','dji-osmo-pocket-4-combo']) {
       const productResponse = await api.request.get(apiBase + '/products/' + slug + '/');
