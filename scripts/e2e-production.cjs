@@ -30,8 +30,8 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       if (typeof assistantPayload.answer !== 'string' || !assistantPayload.answer.trim()) fail('/api/assistant did not return a useful answer');
       else if (!assistantPayload.fallback) fail('/api/assistant price/stock handoff did not use the safe WhatsApp fallback');
       else pass('/api/assistant returned its safe product-price handoff without invoking AI inference');
-    for (const key of ['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy']) if (!assistantResponse.headers.get(key)) fail('/api/assistant missing security header ' + key);
-    if (['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy'].every(key => assistantResponse.headers.get(key))) pass('/api/assistant returns security headers');
+    for (const key of ['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy']) if (!assistantResponse.headers()[key]) fail('/api/assistant missing security header ' + key);
+    if (['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy'].every(key => assistantResponse.headers()[key])) pass('/api/assistant returns security headers');
     }
     const youtubeResponse = await api.request.get(apiBase + '/api/youtube-latest');
     if (!youtubeResponse.ok()) fail('/api/youtube-latest returned HTTP ' + youtubeResponse.status());
