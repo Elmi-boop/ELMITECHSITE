@@ -20,7 +20,9 @@ function slug(item) {
 function imagePath(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
   if (value.startsWith('/') || /^https?:|^data:image\//i.test(value)) return value;
-  return '/' + value.replace(/^\.\//, '');
+  const clean = value.replace(/^\.\//, '');
+  if (clean.startsWith('assets/uploads/products/')) return '/content/products/' + clean;
+  return '/' + clean;
 }
 function price(item) {
   const value = Number(String(item.price || '').replace(/,/g, '').trim());
