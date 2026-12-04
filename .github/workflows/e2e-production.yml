@@ -46,8 +46,8 @@ jobs:
         run: |
           echo "Waiting for Cloudflare Pages to publish commit $GITHUB_SHA"
           for i in {1..72}; do
-            if curl -fsSL -H "Cache-Control: no-cache" "$SITE_URL/?deployment-check=$GITHUB_SHA" | grep -q "ELMITECH_PROD_BUILD_20261204_C"; then
-              echo "Cloudflare is serving the verified ElmiTech homepage build."
+            if curl -fsSL -H "Cache-Control: no-cache" "$SITE_URL/?deployment-check=$GITHUB_SHA" | grep -q "ELMITECH_PROD_BUILD_20261204_C" && curl -fsSL -H "Cache-Control: no-cache" "$SITE_URL/products/hp-elitebook-840-g6/" | grep -q 'href="/styles.css"'; then
+              echo "Cloudflare is serving the homepage and generated product-page build."
               exit 0
             fi
             echo "New homepage stylesheet not live yet ($i/72)."
