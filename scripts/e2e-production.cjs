@@ -40,6 +40,13 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       if (!xml.includes('<feed') || !xml.includes('youtube.com')) fail('/api/youtube-latest did not return a YouTube Atom feed');
       else pass('/api/youtube-latest returned a YouTube feed');
     }
+    const homeResponse = await api.request.get(apiBase + '/');
+    if (!homeResponse.ok()) fail('Homepage returned HTTP ' + homeResponse.status());
+    else {
+      const homeHtml = await homeResponse.text();
+      if (homeHtml.includes('/product.html?slug=')) fail('Homepage still links to legacy query-based product URLs');
+      else pass('Homepage uses clean static product URLs');
+    }
     const robotsResponse = await api.request.get(apiBase + '/robots.txt');
     if (!robotsResponse.ok() || !(await robotsResponse.text()).includes('/sitemap.xml')) fail('/robots.txt is missing or does not reference the sitemap');
     else pass('/robots.txt is available and references the sitemap');
@@ -58,7 +65,16 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
         const html = await productResponse.text();
         if (!html.includes('rel="canonical"') || !html.includes('application/ld+json') || !html.includes('"@type": "Product"') || !html.includes('<h1>')) fail('/products/' + slug + '/ is missing static SEO content');
         else if (!html.includes('href="/styles.css"') || !html.includes('src="/script.js"')) fail('/products/' + slug + '/ has broken nested-page asset paths');
-        else pass('/products/' + slug + '/ serves static product content, canonical URL, Product schema and root assets');
+        else {
+          const imagePaths = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(match => match[1]).filter(src => !src.startsWith('http') && !src.startsWith('data:'));
+          const brokenImages = [];
+          for (const src of imagePaths) {
+            const imageResponse = await api.request.get(apiBase + (src.startsWith('/') ? src : '/' + src));
+            if (!imageResponse.ok()) brokenImages.push(src + ' (HTTP ' + imageResponse.status() + ')');
+          }
+          if (brokenImages.length) fail('/products/' + slug + '/ has missing product images: ' + brokenImages.join(', '));
+          else pass('/products/' + slug + '/ serves static SEO content, canonical URL, Product schema, root assets and ' + imagePaths.length + ' working image(s)');
+        }
       }
     }
     await api.close();
