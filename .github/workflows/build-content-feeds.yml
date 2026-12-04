@@ -7,6 +7,8 @@ on:
       - "content/products/**"
       - "content/articles/**"
       - "content/videos/**"
+      - "scripts/build-product-pages.cjs"
+      - "product.html"
       - ".github/workflows/build-content-feeds.yml"
 
 permissions:
