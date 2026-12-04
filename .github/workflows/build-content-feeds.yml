@@ -11,6 +11,10 @@ on:
       - "product.html"
       - ".github/workflows/build-content-feeds.yml"
 
+concurrency:
+  group: elmitech-content-feed-build
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -35,5 +39,6 @@ jobs:
             echo "Public feeds are already up to date."
           else
             git commit -m "Build public content feeds"
+            git pull --rebase origin main
             git push
           fi
