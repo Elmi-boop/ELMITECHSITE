@@ -176,7 +176,7 @@
   .site-header { gap:12px; padding-left:20px; padding-right:20px; }
   .site-header .brand { flex:0 1 auto; min-width:0; }
   .site-header .brand>span { min-width:0; }
-  .site-header .brand small { max-width:230px; font-size:9px!important; }
+  .site-header .brand > span > small { max-width:230px; font-size:11px!important; font-weight:800!important; }
   .site-header .menu-toggle {
     order:3;
     display:flex;
@@ -253,7 +253,7 @@
   .site-header .brand { gap:7px; }
   .site-header .brand img { width:35px; height:35px; }
   .site-header .brand>span { font-size:19px; }
-  .site-header .brand small { max-width:160px; font-size:8px!important; }
+  .site-header .brand > span > small { max-width:160px; font-size:10px!important; font-weight:800!important; }
   .site-header .header-actions { gap:5px; margin-right:0; }
   .site-header .header-cta { display:none; }
   .et-rail-support { gap:8px; }
@@ -309,7 +309,7 @@
   .site-footer .footer-main>p { font-size:10px; }
 }
 @media (max-width:390px) {
-  .site-header .brand small { max-width:160px; font-size:9px!important; }
+  .site-header .brand > span > small { max-width:160px; font-size:10px!important; font-weight:800!important; }
   .site-footer .footer-main { grid-template-columns:minmax(0,1fr); gap:13px; }
   .site-footer .footer-main .brand,
   .site-footer .footer-main>p,
@@ -673,7 +673,7 @@ body.page-laptops .trust-note{margin:18px 0!important;font-size:12px!important;l
 @media(max-width:760px){.et-home-layout{width:calc(100% - 24px);margin-top:12px;gap:0}.et-promo-rail{grid-template-columns:1fr;gap:10px;margin-top:17px}.et-promo,.et-promo-learn{grid-column:auto;min-height:162px;padding:17px 16px}.et-promo h2{font-size:23px;margin:12px 0 5px}.et-promo p{font-size:10px}.et-promo-art{width:36%;height:65%}.et-promo-learn .et-promo-brand-art{right:10px;bottom:10px;width:31%;height:60%;padding:10px}.et-rail-quick,.et-rail-support,.et-ad-slot{grid-column:auto}.et-rail-quick{padding:17px}.et-rail-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Strong, legible brand lockup on both light header and dark footer. */
-.site-header .brand small{font-size:9px!important;font-weight:700;letter-spacing:.055em;color:#565b70}
+.site-header .brand > span > small{font-size:11px!important;font-weight:800!important;letter-spacing:0!important;color:#565b70}
 .site-footer .brand-footer small{font-size:8px;font-weight:700;letter-spacing:.06em;color:#e7d28b}
 
 /* Keep the live YouTube feed light, compact and consistent with the shop. */
