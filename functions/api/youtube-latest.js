@@ -18,6 +18,11 @@ export async function onRequest(context) {
     const xml = await feedResponse.text();
     const response = new Response(xml, {headers:{
       'Content-Type':'application/atom+xml; charset=utf-8',
+      'X-Content-Type-Options':'nosniff',
+      'X-Frame-Options':'DENY',
+      'Referrer-Policy':'strict-origin-when-cross-origin',
+      'Permissions-Policy':'camera=(), microphone=(), geolocation=()',
+      'Strict-Transport-Security':'max-age=31536000',
       'Cache-Control':'public, max-age=900, s-maxage=900',
       'Access-Control-Allow-Origin': context.request.headers.get('Origin') || '*'
     }});
@@ -25,7 +30,7 @@ export async function onRequest(context) {
     return response;
   } catch (error) {
     return new Response('Latest YouTube videos are temporarily unavailable.', {
-      status:502, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+      status:502, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Strict-Transport-Security':'max-age=31536000'}
     });
   }
 }
