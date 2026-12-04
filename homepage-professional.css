@@ -580,3 +580,8 @@
 .et-tech-video-copy em{margin-top:14px;color:#1c28ca;font-size:11px;font-style:normal;font-weight:800}
 @media(max-width:760px){.et-tech-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:520px){.et-tech-video-grid{grid-template-columns:1fr}.et-tech-video-copy{padding:14px}}
+
+/* Crawlable homepage fallback copy: concise and visually consistent. */
+.et-catalog-seo-copy{margin:10px 0 0;color:#65708a;font-size:11px;line-height:1.6}
+.et-catalog-seo-copy a{color:#123bd4;font-weight:700;text-decoration:none}
+.et-catalog-seo-copy a:hover{text-decoration:underline}
