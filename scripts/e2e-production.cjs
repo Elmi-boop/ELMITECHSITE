@@ -21,7 +21,20 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
         else pass(path + ' serves valid JSON (' + payload[key].length + ' records)');
       }
     }
+    const assistantOrigin = new URL(apiBase).origin;
+    const missingOriginResponse = await api.request.post(apiBase + '/api/assistant', {
+      data: { language: 'en', messages: [{ role: 'user', content: 'Hello' }] }
+    });
+    if (missingOriginResponse.status() !== 403) fail('/api/assistant accepted a request without an Origin header');
+    else pass('/api/assistant rejects requests without a same-origin browser Origin header');
+    const foreignOriginResponse = await api.request.post(apiBase + '/api/assistant', {
+      headers: { origin: 'https://attacker.example' },
+      data: { language: 'en', messages: [{ role: 'user', content: 'Hello' }] }
+    });
+    if (foreignOriginResponse.status() !== 403) fail('/api/assistant accepted a cross-origin request');
+    else pass('/api/assistant rejects cross-origin requests');
     const assistantResponse = await api.request.post(apiBase + '/api/assistant', {
+      headers: { origin: assistantOrigin },
       data: { language: 'en', messages: [{ role: 'user', content: 'What is the current price of HP EliteBook 840 G6?' }] }
     });
     if (!assistantResponse.ok()) fail('/api/assistant returned HTTP ' + assistantResponse.status());
