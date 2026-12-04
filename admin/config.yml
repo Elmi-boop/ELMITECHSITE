@@ -6,7 +6,7 @@ backend:
 site_url: https://www.elmitech.net
 display_url: https://www.elmitech.net
 logo:
-  src: /assets/elmitech-logo.jpeg
+  src: /assets/elmitech-primary-logo.jpg
   show_in_header: true
 
 media_folder: "assets/uploads"
