@@ -30,7 +30,7 @@
       photo.append(placeholder);
     }
     const imageLink = node('a', 'cms-product-image-link');
-    imageLink.href = `/product.html?slug=${encodeURIComponent(slug)}`;
+    imageLink.href = `/products/${encodeURIComponent(slug)}/`;
     while (photo.firstChild) imageLink.append(photo.firstChild);
     photo.append(imageLink);
 
@@ -79,7 +79,7 @@
     setMeta('twitter:description', description);
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
-    canonical.href = location.origin + location.pathname + location.search;
+    canonical.href = `https://www.elmitech.net/products/${encodeURIComponent(productSlug(item))}/`;
     const previous = document.getElementById('elmitech-product-jsonld');
     if (previous) previous.remove();
     const schema = document.createElement('script');
@@ -276,7 +276,8 @@
       const videos = (videosData.videos || []).filter(x => x.published);
       addStyles();
       if (document.querySelector('.cms-product-detail')) {
-        const slug = new URLSearchParams(location.search).get('slug');
+        const pathMatch = location.pathname.match(/^\/products\/([^/]+)\/?$/);
+        const slug = pathMatch ? decodeURIComponent(pathMatch[1]) : new URLSearchParams(location.search).get('slug');
         const product = productsData.products?.find(x => productSlug(x) === slug && x.published);
         if (product) {
           renderProductDetail(product);
