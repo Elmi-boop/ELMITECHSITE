@@ -98,7 +98,7 @@
         priceCurrency: 'KES',
         price: String(item.price).replace(/,/g, ''),
         url: canonical.href,
-        seller: { '@type': 'Organization', name: 'ElmiTech', url: 'https://elmitechsite.pages.dev/' }
+        seller: { '@type': 'Organization', name: 'ElmiTech', url: 'https://www.elmitech.net/' }
       } : undefined
     });
     document.head.append(schema);
