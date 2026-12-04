@@ -3,8 +3,8 @@ backend:
   turbo_site_id: e27ddfa8-72db-4783-84ac-1d854efa4c79
   branch: main
 
-site_url: https://elmitechsite.pages.dev
-display_url: https://elmitechsite.pages.dev
+site_url: https://www.elmitech.net
+display_url: https://www.elmitech.net
 logo:
   src: /assets/elmitech-logo.jpeg
   show_in_header: true
