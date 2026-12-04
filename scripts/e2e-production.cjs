@@ -53,6 +53,11 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       if (!xml.includes('<feed') || !xml.includes('youtube.com')) fail('/api/youtube-latest did not return a YouTube Atom feed');
       else pass('/api/youtube-latest returned a YouTube feed');
     }
+    if (apiBase === 'https://www.elmitech.net') {
+      const apexResponse = await api.request.get('https://elmitech.net/', { maxRedirects: 0 });
+      if (apexResponse.status() !== 301 || !String(apexResponse.headers().location || '').startsWith('https://www.elmitech.net/')) fail('Apex domain does not permanently redirect to the canonical www domain');
+      else pass('Apex domain permanently redirects to the canonical www domain');
+    }
     const homeResponse = await api.request.get(apiBase + '/');
     if (!homeResponse.ok()) fail('Homepage returned HTTP ' + homeResponse.status());
     else {
