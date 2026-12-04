@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 
 const base = (process.env.SITE_URL || 'https://elmitechsite.pages.dev').replace(/\/$/, '');
 const apiBase = (process.env.API_URL || base).replace(/\/$/, '');
-const routes = ['/', '/laptops.html', '/product.html?slug=hp-elitebook-840-g6', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html', '/privacy.html'];
+const routes = ['/', '/laptops.html', '/product.html?slug=hp-elitebook-840-g6', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html', '/privacy'];
 const failures = [];
 const pass = (message) => console.log('PASS ' + message);
 const fail = (message) => { failures.push(message); console.error('FAIL ' + message); };
