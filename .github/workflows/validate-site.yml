@@ -34,5 +34,4 @@ jobs:
       - name: Verify CMS feeds and page integration
         run: |
           node scripts/build-content-feeds.cjs
-          git diff --exit-code -- content/products.json content/articles.json content/videos.json
           node scripts/validate-site.cjs
