@@ -57,6 +57,11 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       const apexResponse = await api.request.get('https://elmitech.net/', { maxRedirects: 0 });
       if (apexResponse.status() !== 301 || !String(apexResponse.headers().location || '').startsWith('https://www.elmitech.net/')) fail('Apex domain does not permanently redirect to the canonical www domain');
       else pass('Apex domain permanently redirects to the canonical www domain');
+      for (const [legacyPath, targetPath] of [['/home','/'], ['/products','/laptops'], ['/services','/contact'], ['/%E2%84%B9-about-us','/about']]) {
+        const legacyResponse = await api.request.get('https://www.elmitech.net' + legacyPath, { maxRedirects: 0 });
+        if (legacyResponse.status() !== 301 || new URL(legacyResponse.headers().location || 'https://invalid.example').pathname !== targetPath) fail('Legacy URL ' + legacyPath + ' does not redirect to ' + targetPath);
+        else pass('Legacy URL ' + legacyPath + ' permanently redirects to ' + targetPath);
+      }
     }
     const homeResponse = await api.request.get(apiBase + '/');
     if (!homeResponse.ok()) fail('Homepage returned HTTP ' + homeResponse.status());
