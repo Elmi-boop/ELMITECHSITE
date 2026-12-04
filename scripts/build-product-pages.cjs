@@ -89,7 +89,7 @@ for (const item of products) {
 }
 
 let sitemap = fs.readFileSync(sitemapPath, 'utf8');
-sitemap = sitemap.replace(/  <url><loc>https:\/\/www\.elmitech\.net\/product\.html\?slug=[\s\S]*?<\/url>\s*/g, '');
+sitemap = sitemap.replace(/\s*<url><loc>https:\/\/www\.elmitech\.net\/(?:product\.html\?slug=[^<]+|products\/[^<]+)<\/loc>[\s\S]*?<\/url>/g, '');
 const lastmod = new Date().toISOString().slice(0, 10);
 const productUrls = products.map((item) => '  <url><loc>' + baseUrl + '/products/' + slug(item) + '/</loc><lastmod>' + lastmod + '</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>').join('\n');
 sitemap = sitemap.replace('</urlset>', productUrls + '\n</urlset>');
