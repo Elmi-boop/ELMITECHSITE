@@ -94,73 +94,91 @@ function localAnswer(question, language, products = []) {
   const isSwahili = language === 'sw';
   const isSomali = language === 'so';
   const say = (en, sw, so) => isSwahili ? sw : isSomali ? so : en;
+  const mentioned = products.find((item) => {
+    const name = String(item.name || '').toLowerCase();
+    return name.length > 4 && q.includes(name);
+  });
+  const laptops = products.filter((item) => String(item.category || '').toLowerCase() === 'laptop');
+  const specKeys = ['processor', 'memory', 'storage', 'display', 'graphics', 'weight', 'battery', 'ports'];
+  const specs = (item) => specKeys.filter((key) => item?.specifications?.[key]).map((key) => key + ': ' + item.specifications[key]);
+  const contact = 'https://wa.me/254729111898';
 
   if (/\b(hi|hello|hey|habari|salaam|asc|iska warran)\b/.test(q)) {
     return say(
-      'Hi! I’m Elmitech AI. Tell me what you want to use a laptop for, and I’ll help you check the listed HP EliteBook against your needs.',
-      'Habari! Mimi ni Elmitech AI. Niambie unataka kutumia laptop kwa kazi gani, nami nitakusaidia kulinganisha na HP EliteBook iliyoorodheshwa.',
-      'Salaan! Waxaan ahay Elmitech AI. Ii sheeg waxa aad laptop-ka u adeegsanayso, waxaanan kaa caawin doonaa inaad la barbar dhigto HP EliteBook-ka bogga ku qoran.'
+      'Hi! I’m ElmiTech AI. Ask me about a product or tell me what you need help with.',
+      'Habari! Mimi ni ElmiTech AI. Niulize kuhusu bidhaa au niambie unahitaji msaada gani.',
+      'Salaan! Waxaan ahay ElmiTech AI. I weydii badeecad ama ii sheeg waxa aad u baahan tahay.'
     );
   }
-  if (/price|cost|how much is (?:the|this|it)|how much does (?:it|the laptop|this laptop) cost|bei|ghar|qiimo|imisa|immisa|meeqa|ni kiasi gani/.test(q)) {
-    const mentioned = products.find((item) => q.includes(String(item.name || '').toLowerCase()));
+  if (/price|cost|how much is|how much does|bei|ghar|qiimo|imisa|immisa|meeqa|ni kiasi gani/.test(q)) {
     const item = mentioned || (products.length === 1 ? products[0] : null);
     if (item?.price) {
-      const listedPrice = `KSh ${Number(item.price).toLocaleString('en-KE')}`;
+      const amount = 'KSh ' + Number(item.price).toLocaleString('en-KE');
       return say(
-        `${item.name} is listed at ${listedPrice}. The price can change, so please confirm today’s price and availability with Elmitech on WhatsApp: https://wa.me/254729111898.`,
-        `${item.name} imeorodheshwa kwa ${listedPrice}. Bei inaweza kubadilika; tafadhali thibitisha bei ya leo na upatikanaji kupitia WhatsApp ya Elmitech: https://wa.me/254729111898.`,
-        `${item.name} waxaa lagu qoray ${listedPrice}. Qiimuhu wuu isbeddeli karaa; fadlan WhatsApp ka xaqiiji qiimaha maanta iyo helitaanka: https://wa.me/254729111898.`
+        item.name + ' is listed at ' + amount + '. Please confirm today’s price and availability with ElmiTech on WhatsApp: ' + contact,
+        item.name + ' imeorodheshwa kwa ' + amount + '. Tafadhali thibitisha bei ya leo na upatikanaji kupitia WhatsApp: ' + contact,
+        item.name + ' waxaa lagu qoray ' + amount + '. Fadlan WhatsApp ka xaqiiji qiimaha maanta iyo helitaanka: ' + contact
       );
     }
     return say(
-      'I don’t have a confirmed price on the site. Please ask the Elmitech team on WhatsApp: https://wa.me/254729111898.',
-      'Bei iliyothibitishwa haijawekwa kwenye tovuti. Tafadhali uliza timu ya Elmitech kupitia WhatsApp: https://wa.me/254729111898.',
-      'Qiime la xaqiijiyey kuma jiro bogga. Fadlan WhatsApp kala xiriir kooxda Elmitech: https://wa.me/254729111898.'
+      'I don’t have a confirmed price for that product. Please ask ElmiTech on WhatsApp: ' + contact,
+      'Ma hayo qiime la xaqiijiyey oo badeecaddan ah. Fadlan ElmiTech kala xiriir WhatsApp: ' + contact,
+      'Ma hayo qiime la xaqiijiyey oo badeecaddan ah. Fadlan ElmiTech kala xiriir WhatsApp: ' + contact
     );
   }
   if (/stock|availability|available|in stock|out of stock|ma la heli karaa|ma haysaan|ma ku jiraa|unapatikana|inapatikana|ipo kwa sasa|upo kwa sasa/.test(q)) {
     return say(
-      'I can’t confirm current stock from the site. Please check with the Elmitech team on WhatsApp: https://wa.me/254729111898.',
-      'Siwezi kuthibitisha bidhaa zilizopo kwa sasa kupitia tovuti. Tafadhali uliza timu ya Elmitech kupitia WhatsApp: https://wa.me/254729111898.',
-      'Boggu ma xaqiijin karo in laptop-ku hadda diyaar yahay. Fadlan WhatsApp kala xiriir kooxda Elmitech: https://wa.me/254729111898.'
+      'The website cannot confirm live stock. Please check with ElmiTech on WhatsApp: ' + contact,
+      'Tovuti haiwezi kuthibitisha bidhaa zilizopo sasa. Tafadhali thibitisha kupitia WhatsApp: ' + contact,
+      'Website-ku ma xaqiijin karto stock-ga hadda jira. Fadlan WhatsApp kala xiriir ElmiTech: ' + contact
     );
   }
   if (/video edit|editing|edit videos|premiere|davinci|capcut|tafatir|fiidiyow|muuqaal/.test(q)) {
+    const details = mentioned ? specs(mentioned) : [];
+    const productNote = details.length ? ' Listed details for ' + mentioned.name + ': ' + details.join('; ') + '.' : '';
     return say(
-      'The listed HP EliteBook 840 G6 has an i7-8565U, 16GB RAM, and integrated Intel UHD 620 graphics. It can handle light editing, but the integrated graphics and older processor may feel limiting for demanding or long video projects. Tell me which editor and video resolution you use, or ask us on WhatsApp for advice.',
-      'HP EliteBook 840 G6 iliyoorodheshwa ina i7-8565U, RAM ya 16GB, na michoro jumuishi ya Intel UHD 620. Inaweza kufanya uhariri mwepesi, lakini michoro jumuishi na kichakataji cha zamani vinaweza kupunguza kasi kwenye miradi mikubwa. Niambie programu na ubora wa video unaotumia, au uliza ushauri WhatsApp.',
-      'HP EliteBook 840 G6 ee bogga ku qoran wuxuu leeyahay i7-8565U, 16GB RAM, iyo Intel UHD 620 graphics oo ku dhex jira. Wuxuu qaban karaa tafatir fudud, laakiin graphics-ka iyo processor-ka duugga ah waxay ku adkaan karaan mashaariicda culus. Ii sheeg app-ka iyo tayada muuqaalka aad isticmaasho, ama WhatsApp nagala soo xiriir.'
+      'For video editing, the right laptop depends on your editor, footage resolution and project size. Tell me the laptop model and whether you edit 1080p or 4K.' + productNote,
+      'Kwa uhariri wa video, laptop inayofaa hutegemea programu, ubora wa video na ukubwa wa mradi. Niambie modeli ya laptop na kama unahariri 1080p au 4K.' + productNote,
+      'Tafatirka muuqaalka, laptop-ka ku habboon wuxuu ku xiran yahay app-ka, tayada muuqaalka iyo culayska mashruuca. Ii sheeg model-ka laptop-ka iyo inaad tafatirto 1080p ama 4K.' + productNote
     );
   }
   if (/\bram\b|memory/.test(q)) {
+    const details = mentioned?.specifications?.memory ? ' ' + mentioned.name + ' is listed with ' + mentioned.specifications.memory + '.' : '';
     return say(
-      'RAM is the laptop’s short-term working memory, used by open apps and tasks. This HP EliteBook has 16GB DDR4 RAM, which is suitable for everyday work, study, and moderate multitasking.',
-      'RAM ni kumbukumbu ya muda mfupi inayotumiwa na programu na kazi zilizo wazi. HP EliteBook hii ina RAM ya 16GB DDR4, inayofaa kwa kazi za kawaida, masomo, na kutumia programu kadhaa kwa wakati mmoja.',
-      'RAM waa xusuusta ku-meelgaarka ah ee laptop-ku u isticmaalo apps-ka iyo hawlaha furan. HP EliteBook-kan wuxuu leeyahay 16GB DDR4 RAM, taas oo ku habboon shaqada maalinlaha ah, waxbarashada, iyo hawlo badan oo isku mar socda.'
+      'RAM is short-term working memory used by open apps and tasks. The amount you need depends on your workload.' + details,
+      'RAM ni kumbukumbu ya muda mfupi inayotumiwa na programu zilizo wazi. Kiasi unachohitaji hutegemea kazi zako.' + details,
+      'RAM waa xusuusta ku-meelgaarka ah ee apps-ka iyo hawlaha furan isticmaalaan. Inta aad u baahan tahay waxay ku xiran tahay shaqadaada.' + details
     );
   }
   if (/help me choose|choose a laptop|recommend.*laptop|which laptop|what laptop|need a laptop|doorashada|dooran|miisaaniyad|waxbarasho|arday|shaqo|ganacsi|isticmaal|ku fiican/.test(q)) {
+    const names = laptops.map((item) => item.name + (specs(item).length ? ' (' + specs(item).slice(0, 3).join(', ') + ')' : '')).join('; ');
     return say(
-      'Sure. What will you mainly use it for—study, office work, browsing, or video editing—and what is your budget? Elmitech currently lists one laptop, the HP EliteBook 840 G6 (i7, 16GB RAM, 512GB SSD). Once I know your needs, I can tell you honestly whether its specs are a fit.',
-      'Sawa. Utaitumia zaidi kwa nini—masomo, kazi ya ofisini, kuvinjari, au kuhariri video—na bajeti yako ni kiasi gani? Kwa sasa Elmitech imeorodhesha laptop moja, HP EliteBook 840 G6 (i7, RAM ya 16GB, SSD ya 512GB). Nikijua mahitaji yako, nitakuambia kwa ukweli kama inakufaa.',
-      'Hagaag. Maxaad ugu badan u isticmaali doontaa—waxbarasho, shaqo xafiis, internet, mise tafatirka muuqaalka—miisaaniyaddaaduna waa imisa? Hadda Elmitech wuxuu ku qoranyahay hal laptop, HP EliteBook 840 G6 (i7, 16GB RAM, 512GB SSD). Markaan baahidaada ogaado, si daacad ah ayaan kuugu sheegi karaa inuu kugu habboon yahay.'
+      'Sure. What will you mainly use it for, and what is your budget? Laptop listings currently shown on ElmiTech: ' + (names || 'Please contact us for current listings.') + '. Stock and prices must be confirmed with ElmiTech.',
+      'Sawa. Utaitumia zaidi kwa kazi gani, na bajeti yako ni kiasi gani? Laptop zilizoorodheshwa ElmiTech: ' + (names || 'Tafadhali wasiliana nasi kwa bidhaa zilizopo.') + '. Thibitisha bei na stock na ElmiTech.',
+      'Hagaag. Maxaad ugu badan u isticmaali doontaa, miisaaniyaddaaduna waa imisa? Laptop-yada hadda bogga ElmiTech ku qoran: ' + (names || 'Fadlan nala xiriir si aad u ogaato liiska hadda jira.') + '. Qiimaha iyo stock-ga waa in ElmiTech laga xaqiijiyaa.'
     );
   }
-  if (/processor|cpu|i7|spec|ram|memory|storage|ssd|screen|display|port|weight|battery|graphics|faahfaahin|xusuus|shaashad|kaydin|batar|miisaan/.test(q)) {
+  if (/processor|cpu|i[3579]|spec|storage|ssd|screen|display|port|weight|battery|graphics|faahfaahin|xusuus|shaashad|kaydin|batar|miisaan/.test(q)) {
+    if (mentioned) {
+      const details = specs(mentioned);
+      return say(
+        details.length ? 'Listed details for ' + mentioned.name + ': ' + details.join('; ') + '.' : 'Detailed specifications for ' + mentioned.name + ' have not been confirmed on the site. Please ask ElmiTech on WhatsApp: ' + contact,
+        details.length ? 'Maelezo yaliyoorodheshwa ya ' + mentioned.name + ': ' + details.join('; ') + '.' : 'Vipimo vya kina vya ' + mentioned.name + ' havijathibitishwa kwenye tovuti. Tafadhali uliza ElmiTech kupitia WhatsApp: ' + contact,
+        details.length ? 'Faahfaahinta ' + mentioned.name + ' ee bogga ku qoran: ' + details.join('; ') + '.' : 'Faahfaahinta ' + mentioned.name + ' laguma xaqiijin website-ka. Fadlan WhatsApp kala xiriir ElmiTech: ' + contact
+      );
+    }
     return say(
-      'The listed HP EliteBook 840 G6 has an Intel Core i7-8565U, 16GB DDR4 RAM, 512GB NVMe SSD, 14-inch Full HD IPS display, and Intel UHD 620 integrated graphics. The listed details also include Thunderbolt 3 over USB-C, HDMI, and two USB-A ports.',
-      'HP EliteBook 840 G6 iliyoorodheshwa ina Intel Core i7-8565U, RAM ya 16GB DDR4, SSD ya 512GB NVMe, skrini ya inchi 14 Full HD IPS, na Intel UHD 620. Pia ina Thunderbolt 3 kupitia USB-C, HDMI, na milango miwili ya USB-A.',
-      'HP EliteBook 840 G6 ee bogga ku qoran wuxuu leeyahay Intel Core i7-8565U, 16GB DDR4 RAM, 512GB NVMe SSD, shaashad 14-inch Full HD IPS, iyo Intel UHD 620. Waxa kale oo ku jira Thunderbolt 3 oo USB-C ah, HDMI, iyo laba USB-A.'
+      'Which product are you asking about? Tell me its model and I’ll check the specifications listed on ElmiTech.',
+      'Unazungumzia bidhaa gani? Niambie modeli yake nami nitaangalia vipimo vilivyoorodheshwa ElmiTech.',
+      'Badeecaddee ayaad ka hadlayaa? Ii sheeg model-keeda si aan u eego faahfaahinta ElmiTech ku qoran.'
     );
   }
   return say(
-    'I’m having trouble reaching the AI service right now. I can confirm the listed laptop details, but for other tech questions please try again shortly or message the Elmitech team on WhatsApp: https://wa.me/254729111898.',
-    'Kwa sasa nina shida kuunganishwa na huduma ya AI. Naweza kuthibitisha maelezo ya laptop iliyoorodheshwa; kwa maswali mengine jaribu tena baadaye au tuma ujumbe kwa Elmitech WhatsApp: https://wa.me/254729111898.',
-    'Hadda dhibaato ayaa iga haysata adeegga AI. Waxaan xaqiijin karaa faahfaahinta laptop-ka bogga ku qoran; su’aalaha kale mar kale isku day ama WhatsApp kala xiriir Elmitech: https://wa.me/254729111898.'
+    'I’m having trouble reaching the AI service right now. Please try again shortly or contact ElmiTech on WhatsApp: ' + contact,
+    'Kwa sasa nina shida kuunganishwa na huduma ya AI. Jaribu tena baadaye au wasiliana na ElmiTech kupitia WhatsApp: ' + contact,
+    'Hadda dhibaato ayaa iga haysata adeegga AI. Mar kale isku day ama WhatsApp kala xiriir ElmiTech: ' + contact
   );
 }
-
 export async function onRequestPost(context) {
   const { request, env } = context;
   const origin = request.headers.get('origin');
