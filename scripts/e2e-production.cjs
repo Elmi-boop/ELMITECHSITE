@@ -30,6 +30,8 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       if (typeof assistantPayload.answer !== 'string' || !assistantPayload.answer.trim()) fail('/api/assistant did not return a useful answer');
       else if (!assistantPayload.fallback) fail('/api/assistant price/stock handoff did not use the safe WhatsApp fallback');
       else pass('/api/assistant returned its safe product-price handoff without invoking AI inference');
+    for (const key of ['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy']) if (!assistantResponse.headers.get(key)) fail('/api/assistant missing security header ' + key);
+    if (['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy'].every(key => assistantResponse.headers.get(key))) pass('/api/assistant returns security headers');
     }
     const youtubeResponse = await api.request.get(apiBase + '/api/youtube-latest');
     if (!youtubeResponse.ok()) fail('/api/youtube-latest returned HTTP ' + youtubeResponse.status());
@@ -45,8 +47,8 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
     if (!sitemapResponse.ok()) fail('/sitemap.xml returned HTTP ' + sitemapResponse.status());
     else {
       const sitemap = await sitemapResponse.text();
-      if (!sitemap.includes('https://www.elmitech.net/privacy') || !sitemap.includes('dji-osmo-pocket-4-combo')) fail('/sitemap.xml is missing key privacy or product URLs');
-      else pass('/sitemap.xml includes key shop and privacy URLs');
+      if (!sitemap.includes('https://www.elmitech.net/privacy') || !sitemap.includes('https://www.elmitech.net/products/dji-osmo-pocket-4-combo/')) fail('/sitemap.xml is missing key privacy or clean product URLs');
+      else pass('/sitemap.xml includes key shop, privacy and clean product URLs');
     }
     await api.close();
     for (const viewport of [{ name: 'desktop-wide', width: 1600, height: 1000 }, { name: 'desktop-standard', width: 1280, height: 900 }, { name: 'tablet-landscape', width: 1024, height: 900 }, { name: 'tablet-portrait', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }, { name: 'mobile-small', width: 360, height: 800 }]) {
