@@ -1,0 +1,6 @@
+# Preserve useful paths from the previous ElmiTech website.
+# Cloudflare Pages applies these redirects before serving static files.
+/home / 301
+/products /laptops 301
+/services /contact 301
+/%E2%84%B9-about-us /about 301
