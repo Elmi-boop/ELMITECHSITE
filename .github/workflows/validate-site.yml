@@ -31,6 +31,7 @@ jobs:
         run: |
           node --input-type=module --check < functions/api/assistant.js
           node --input-type=module --check < functions/api/youtube-latest.js
+          node --input-type=module --check < functions/_middleware.js
       - name: Verify CMS feeds and page integration
         run: |
           node scripts/build-content-feeds.cjs
