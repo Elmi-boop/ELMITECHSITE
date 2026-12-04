@@ -1,5 +1,12 @@
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  let decodedPath = url.pathname;
+  try {
+    decodedPath = decodeURIComponent(url.pathname);
+  } catch {
+    // Keep the original path if it contains malformed percent-encoding.
+  }
+
   const legacyPaths = {
     '/home': '/',
     '/home/': '/',
@@ -7,10 +14,12 @@ export async function onRequest(context) {
     '/products/': '/laptops',
     '/services': '/contact',
     '/services/': '/contact',
+    '/ℹ-about-us': '/about',
+    '/ℹ-about-us/': '/about',
     '/%E2%84%B9-about-us': '/about',
     '/%E2%84%B9-about-us/': '/about'
   };
-  const destination = legacyPaths[url.pathname];
+  const destination = legacyPaths[decodedPath] || legacyPaths[url.pathname];
   if (destination) url.pathname = destination;
 
   if (url.hostname.toLowerCase() === 'elmitech.net') {
