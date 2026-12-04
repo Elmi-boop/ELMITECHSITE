@@ -37,7 +37,7 @@
     const copy = node('div', compact ? 'product-info' : 'catalog-copy');
     // The listing preview is intentionally minimal: image, product name, short summary and price.
     const titleLink = node('a', 'cms-product-title-link');
-    titleLink.href = `/product.html?slug=${encodeURIComponent(slug)}`;
+    titleLink.href = `/products/${encodeURIComponent(slug)}/`;
     const title = node(compact ? 'h3' : 'h2', '', textFor(item, 'name')); titleLink.append(title); copy.append(titleLink);
     copy.append(node('p', compact ? 'product-summary' : '', textFor(item, 'description')));
     // Listing cards stay deliberately short. Photos, full details and specifications live on the detail page.
