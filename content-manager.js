@@ -4,7 +4,7 @@
   const textFor = (item, field) => item[`${field}${language() === 'sw' ? 'Sw' : language() === 'so' ? 'So' : ''}`] || item[field] || '';
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
   const imageValue = value => typeof value === 'string' ? value : value && (value.image || value.photo || value.url || value.src || value.path) || '';
-  const imagePath = value => { const path = imageValue(value); if (!path) return ''; if (path.startsWith('/') || /^https?:/i.test(path)) return path; const clean = path.replace(/^\.\//, ''); if (clean.startsWith('assets/uploads/products/')) return `/content/products/${clean}`; return `/${clean}`; };
+  const imagePath = value => { const path = imageValue(value); if (!path) return ''; if (path.startsWith('/') || /^https?:|^data:image\//i.test(path)) return path; const clean = path.replace(/^\.\//, ''); if (clean.startsWith('assets/uploads/products/')) return `/content/products/${clean}`; return `/${clean}`; };
   const productImages = item => (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean);
   const categoryNames = { Laptop: 'Laptops', Camera: 'Cameras', Printer: 'Printers', 'Phone & Tablet': 'Phones & tablets', Accessories: 'Accessories', Networking: 'Networking', 'Storage & Components': 'Storage & components', 'Audio & Video': 'Audio & video', 'Software & Services': 'Software & services', 'Other Tech': 'Other tech' };
   const categoryLabel = value => categoryNames[value] || (value === 'Laptop' ? 'Laptops' : value || 'Other tech');
@@ -51,6 +51,59 @@
     card.append(photo, copy); return card;
   }
 
+
+  function applyProductSEO(item) {
+    const title = item.seoTitle || `${item.name} Price in Kenya | ElmiTech`;
+    const description = item.seoDescription || `${item.name} at ElmiTech. Explore specifications and contact us on WhatsApp to confirm availability and delivery in Kenya.`;
+    const keywords = item.seoKeywords || '';
+    document.title = title;
+    const setMeta = (key, value, property = false) => {
+      if (!value) return;
+      const selector = property ? `meta[property="${key}"]` : `meta[name="${key}"]`;
+      let tag = document.head.querySelector(selector);
+      if (!tag) { tag = document.createElement('meta'); tag.setAttribute(property ? 'property' : 'name', key); document.head.append(tag); }
+      tag.content = value;
+    };
+    setMeta('description', description);
+    setMeta('keywords', keywords);
+    setMeta('robots', 'index,follow');
+    setMeta('og:type', 'product', true);
+    setMeta('og:title', title, true);
+    setMeta('og:description', description, true);
+    setMeta('og:url', location.href, true);
+    const productImage = (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean).map(value => { try { return new URL(imagePath(value), location.origin).href; } catch (_) { return ''; } }).find(Boolean) || '';
+    setMeta('og:image', productImage, true);
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:image', productImage);
+    setMeta('twitter:title', title);
+    setMeta('twitter:description', description);
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
+    canonical.href = location.origin + location.pathname + location.search;
+    const previous = document.getElementById('elmitech-product-jsonld');
+    if (previous) previous.remove();
+    const schema = document.createElement('script');
+    schema.id = 'elmitech-product-jsonld';
+    schema.type = 'application/ld+json';
+    schema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: item.name,
+      description,
+      brand: { '@type': 'Brand', name: item.brand || 'ElmiTech' },
+      category: item.category || 'Technology',
+      image: productImage ? [productImage] : undefined,
+      offers: item.price ? {
+        '@type': 'Offer',
+        priceCurrency: 'KES',
+        price: String(item.price).replace(/,/g, ''),
+        url: canonical.href,
+        seller: { '@type': 'Organization', name: 'ElmiTech', url: 'https://elmitechsite.pages.dev/' }
+      } : undefined
+    });
+    document.head.append(schema);
+  }
+
   function renderProductDetail(item) {
     const root = document.querySelector('.cms-product-detail');
     if (!root || !item) return;
@@ -82,7 +135,7 @@
     const longDescription = textFor(item, 'details');
     if (longDescription) copy.append(node('p', 'cms-product-long-description', longDescription));
     const specs = item.specifications || {};
-    const labels = { processor: 'Processor', memory: 'Memory', storage: 'Storage', display: 'Display', graphics: 'Graphics', weight: 'Weight', battery: 'Battery', ports: 'Ports' };
+    const labels = { processor: 'Processor', memory: 'Memory', storage: 'Storage', display: 'Display', graphics: 'Graphics', weight: 'Weight', battery: 'Battery', ports: 'Ports', sensor: 'Sensor', video: 'Video', stabilization: 'Stabilization', lens: 'Lens', zoom: 'Zoom', tracking: 'Subject tracking', audio: 'Audio' };
     const grid = node('dl', 'cms-detail-specs');
     Object.entries(labels).forEach(([key, label]) => {
       if (!specs[key]) return;
@@ -227,7 +280,7 @@
         const product = productsData.products?.find(x => productSlug(x) === slug && x.published);
         if (product) {
           renderProductDetail(product);
-          document.title = `${textFor(product, 'name')} | Elmitech`;
+          applyProductSEO(product);
         } else {
           const root = document.querySelector('.cms-product-detail');
           if (root) root.textContent = 'This product listing is not available.';
