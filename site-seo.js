@@ -26,7 +26,10 @@
   setMeta('og:description', description, true);
   setMeta('og:url', canonicalUrl, true);
   setMeta('og:locale', 'en_KE', true);
+  setMeta('og:image', SITE + '/assets/elmitech-primary-logo.jpg', true);
+  setMeta('og:image:alt', 'ElmiTech logo', true);
   setMeta('twitter:card', 'summary');
+  setMeta('twitter:image', SITE + '/assets/elmitech-primary-logo.jpg');
   setMeta('twitter:title', document.title);
   setMeta('twitter:description', description);
   if (!document.getElementById('elmitech-site-identity')) {
