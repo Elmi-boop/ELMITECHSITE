@@ -51,7 +51,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
           response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
           if (!response || !response.ok()) {
             const errorBody = response ? (await response.text().catch(() => '')).slice(0,180) : '';
-            fail(viewport.name + ' ' + route + ' returned HTTP ' + (response ? response.status() : 'no response') + (errorBody ? ' — ' + errorBody.replace(/\\s+/g,' ') : ''));
+            fail(viewport.name + ' ' + route + ' returned HTTP ' + (response ? response.status() : 'no response') + (errorBody ? ' — ' + errorBody.replace(/\s+/g,' ') : ''));
             await page.close();
             continue;
           }
