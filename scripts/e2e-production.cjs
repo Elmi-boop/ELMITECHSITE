@@ -217,7 +217,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             if (!(await tagline.isVisible())) fail(viewport.name + ' homepage brand tagline is hidden');
             else {
               const style = await tagline.evaluate(el => ({ weight: Number(getComputedStyle(el).fontWeight), size: parseFloat(getComputedStyle(el).fontSize) }));
-              if (style.weight < 700 || style.size < 9) fail(viewport.name + ' homepage tagline is not bold/readable: ' + JSON.stringify(style));
+              if (style.weight < 700 || style.size < 10) fail(viewport.name + ' homepage tagline is not bold/readable: ' + JSON.stringify(style));
               else pass(viewport.name + ' homepage tagline is visible, bold and readable: ' + JSON.stringify(style));
             }
           }
