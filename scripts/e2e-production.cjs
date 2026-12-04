@@ -38,6 +38,16 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       if (!xml.includes('<feed') || !xml.includes('youtube.com')) fail('/api/youtube-latest did not return a YouTube Atom feed');
       else pass('/api/youtube-latest returned a YouTube feed');
     }
+    const robotsResponse = await api.request.get(apiBase + '/robots.txt');
+    if (!robotsResponse.ok() || !(await robotsResponse.text()).includes('/sitemap.xml')) fail('/robots.txt is missing or does not reference the sitemap');
+    else pass('/robots.txt is available and references the sitemap');
+    const sitemapResponse = await api.request.get(apiBase + '/sitemap.xml');
+    if (!sitemapResponse.ok()) fail('/sitemap.xml returned HTTP ' + sitemapResponse.status());
+    else {
+      const sitemap = await sitemapResponse.text();
+      if (!sitemap.includes('https://www.elmitech.net/privacy') || !sitemap.includes('dji-osmo-pocket-4-combo')) fail('/sitemap.xml is missing key privacy or product URLs');
+      else pass('/sitemap.xml includes key shop and privacy URLs');
+    }
     await api.close();
     for (const viewport of [{ name: 'desktop-wide', width: 1600, height: 1000 }, { name: 'desktop-standard', width: 1280, height: 900 }, { name: 'tablet-landscape', width: 1024, height: 900 }, { name: 'tablet-portrait', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }, { name: 'mobile-small', width: 360, height: 800 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
@@ -56,6 +66,18 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             continue;
           }
           await page.waitForTimeout(1800);
+          if (route === '/') {
+            const headers = await page.evaluate(() => ({
+              nosniff: document.querySelector('meta[http-equiv="X-Content-Type-Options"]')?.content || '',
+              referrer: document.querySelector('meta[name="referrer"]')?.content || ''
+            }));
+            const securityHeaders = await page.evaluate(async () => {
+              const response = await fetch(location.href, {method:'HEAD'});
+              return ['x-content-type-options','referrer-policy','x-frame-options'].map(key => [key,response.headers.get(key)]);
+            });
+            for (const [key,value] of securityHeaders) if (!value) fail(viewport.name + ' homepage missing security header ' + key);
+            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' homepage returns baseline security headers');
+          }
           const title = await page.title();
           if (!title.trim()) fail(viewport.name + ' ' + route + ' has no document title');
           else pass(viewport.name + ' ' + route + ' HTTP ' + response.status() + ' — ' + title);
