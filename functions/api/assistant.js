@@ -182,12 +182,11 @@ function localAnswer(question, language, products = []) {
 export async function onRequestPost(context) {
   const { request, env } = context;
   const origin = request.headers.get('origin');
-  if (origin) {
-    try {
-      if (new URL(origin).origin !== new URL(request.url).origin) return json({ error: 'forbidden' }, 403);
-    } catch {
-      return json({ error: 'forbidden' }, 403);
-    }
+  if (!origin) return json({ error: 'origin_required' }, 403);
+  try {
+    if (new URL(origin).origin !== new URL(request.url).origin) return json({ error: 'forbidden' }, 403);
+  } catch {
+    return json({ error: 'forbidden' }, 403);
   }
 
   const contentType = request.headers.get('content-type') || '';
