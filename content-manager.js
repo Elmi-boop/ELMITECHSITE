@@ -70,16 +70,18 @@
     setMeta('og:type', 'product', true);
     setMeta('og:title', title, true);
     setMeta('og:description', description, true);
-    setMeta('og:url', location.href, true);
+    const productCanonical = 'https://www.elmitech.net' + location.pathname + '?slug=' + encodeURIComponent(productSlug(item));
+    setMeta('og:url', productCanonical, true);
     const productImage = (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean).map(value => { try { return new URL(imagePath(value), location.origin).href; } catch (_) { return ''; } }).find(Boolean) || '';
     setMeta('og:image', productImage, true);
+    setMeta('og:site_name', 'ElmiTech', true);
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:image', productImage);
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
-    canonical.href = location.origin + location.pathname + location.search;
+    canonical.href = productCanonical;
     const previous = document.getElementById('elmitech-product-jsonld');
     if (previous) previous.remove();
     const schema = document.createElement('script');
@@ -98,7 +100,7 @@
         priceCurrency: 'KES',
         price: String(item.price).replace(/,/g, ''),
         url: canonical.href,
-        seller: { '@type': 'Organization', name: 'ElmiTech', url: 'https://elmitechsite.pages.dev/' }
+        seller: { '@type': 'Organization', name: 'ElmiTech', url: 'https://www.elmitech.net/' }
       } : undefined
     });
     document.head.append(schema);
