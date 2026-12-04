@@ -42,6 +42,10 @@ Cloudflare can connect a Pages project to GitHub and deploy automatically on pus
 
 A custom domain is optional and usually has an annual registration cost. Keep original copies of all content and images in the GitHub repository so the site can be moved to another host.
 
+## Privacy and editorial content
+
+A public privacy notice is available at `/privacy`. It describes the current Cloudflare hosting, WhatsApp enquiry and AI-assistant handling. Review and update it before enabling analytics, Google AdSense, online payments or any new third-party tracking. The Guides & Articles collection now includes original laptop buying, laptop specification and camera selection guides; keep these practical and verify product-specific claims before publishing.
+
 ## Before launch
 
 - Confirm laptop condition, actual stock, price, and whether the provided photo depicts the exact unit being sold.
