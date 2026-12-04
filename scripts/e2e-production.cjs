@@ -50,6 +50,16 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       if (!sitemap.includes('https://www.elmitech.net/privacy') || !sitemap.includes('https://www.elmitech.net/products/dji-osmo-pocket-4-combo/')) fail('/sitemap.xml is missing key privacy or clean product URLs');
       else pass('/sitemap.xml includes key shop, privacy and clean product URLs');
     }
+    for (const slug of ['hp-elitebook-840-g3','hp-elitebook-840-g6','lenovo-ideapad-slim-3','dji-osmo-pocket-4-combo']) {
+      const productResponse = await api.request.get(apiBase + '/products/' + slug + '/');
+      if (!productResponse.ok()) fail('/products/' + slug + '/ returned HTTP ' + productResponse.status());
+      else {
+        const html = await productResponse.text();
+        if (!html.includes('rel="canonical"') || !html.includes('application/ld+json') || !html.includes('"@type": "Product"') || !html.includes('<h1>')) fail('/products/' + slug + '/ is missing static SEO content');
+        else if (!html.includes('href="/styles.css"') || !html.includes('src="/script.js"')) fail('/products/' + slug + '/ has broken nested-page asset paths');
+        else pass('/products/' + slug + '/ serves static product content, canonical URL, Product schema and root assets');
+      }
+    }
     await api.close();
     for (const viewport of [{ name: 'desktop-wide', width: 1600, height: 1000 }, { name: 'desktop-standard', width: 1280, height: 900 }, { name: 'tablet-landscape', width: 1024, height: 900 }, { name: 'tablet-portrait', width: 768, height: 1024 }, { name: 'mobile', width: 390, height: 844 }, { name: 'mobile-small', width: 360, height: 800 }]) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
