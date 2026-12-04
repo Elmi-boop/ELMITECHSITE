@@ -53,6 +53,6 @@ jobs:
           exit 1
       - name: Test ElmiTech pages across desktop, tablet and mobile
         env:
-          SITE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:8788' || 'https://elmitechsite.pages.dev' }}
-          API_URL: https://elmitechsite.pages.dev
+          SITE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:8788' || 'https://www.elmitech.net' }}
+          API_URL: ${{ github.event_name == 'pull_request' && 'https://elmitechsite.pages.dev' || 'https://www.elmitech.net' }}
         run: node scripts/e2e-production.cjs
