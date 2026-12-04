@@ -73,10 +73,10 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             }));
             const securityHeaders = await page.evaluate(async () => {
               const response = await fetch(location.href, {method:'HEAD'});
-              return ['x-content-type-options','referrer-policy','x-frame-options'].map(key => [key,response.headers.get(key)]);
+              return ['x-content-type-options','referrer-policy','x-frame-options','strict-transport-security'].map(key => [key,response.headers.get(key)]);
             });
             for (const [key,value] of securityHeaders) if (!value) fail(viewport.name + ' homepage missing security header ' + key);
-            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' homepage returns baseline security headers');
+            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' homepage returns baseline security headers including HSTS');
           }
           const title = await page.title();
           if (!title.trim()) fail(viewport.name + ' ' + route + ' has no document title');
