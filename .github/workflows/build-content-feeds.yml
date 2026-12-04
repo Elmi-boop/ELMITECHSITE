@@ -1,4 +1,4 @@
-name: Build published content feeds
+name: Build published content feeds # Includes static product SEO pages
 
 on:
   push:
