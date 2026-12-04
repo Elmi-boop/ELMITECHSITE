@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 
 const base = (process.env.SITE_URL || 'https://elmitechsite.pages.dev').replace(/\/$/, '');
 const apiBase = (process.env.API_URL || base).replace(/\/$/, '');
-const routes = ['/', '/laptops.html', '/product.html?slug=hp-elitebook-840-g6', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html'];
+const routes = ['/', '/laptops.html', '/product.html?slug=hp-elitebook-840-g6', '/tech-videos.html', '/guides.html', '/about.html', '/contact.html', '/policies.html', '/privacy.html'];
 const failures = [];
 const pass = (message) => console.log('PASS ' + message);
 const fail = (message) => { failures.push(message); console.error('FAIL ' + message); };
@@ -17,6 +17,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
       else {
         const payload = await response.json();
         if (!Array.isArray(payload[key])) fail(path + ' does not contain a ' + key + ' array');
+        else if (key === 'articles' && payload[key].length < 3) fail(path + ' should contain the three published ElmiTech guides');
         else pass(path + ' serves valid JSON (' + payload[key].length + ' records)');
       }
     }
@@ -49,7 +50,8 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
         try {
           response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
           if (!response || !response.ok()) {
-            fail(viewport.name + ' ' + route + ' returned HTTP ' + (response ? response.status() : 'no response'));
+            const errorBody = response ? (await response.text().catch(() => '')).slice(0,180) : '';
+            fail(viewport.name + ' ' + route + ' returned HTTP ' + (response ? response.status() : 'no response') + (errorBody ? ' — ' + errorBody.replace(/\\s+/g,' ') : ''));
             await page.close();
             continue;
           }
