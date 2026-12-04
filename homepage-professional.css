@@ -675,3 +675,14 @@ body.page-laptops .trust-note{margin:18px 0!important;font-size:12px!important;l
 /* Strong, legible brand lockup on both light header and dark footer. */
 .site-header .brand small{font-size:9px!important;font-weight:700;letter-spacing:.055em;color:#565b70}
 .site-footer .brand-footer small{font-size:8px;font-weight:700;letter-spacing:.06em;color:#e7d28b}
+
+/* Keep the live YouTube feed light, compact and consistent with the shop. */
+.et-tech-videos .youtube-feed-loading,.et-tech-videos .youtube-feed-empty{min-height:150px;background:#f2f4f8;border:1px solid #e2e6ee;color:#69728b;border-radius:10px}
+.et-tech-videos .youtube-feed-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.et-tech-videos .youtube-feed-card{background:#fff;border:1px solid #e5e8ef;border-radius:10px;color:#152044}
+.et-tech-videos .youtube-feed-card-title{color:#152044;font-size:12px}
+.et-tech-videos .youtube-feed-card-copy{padding:12px}
+.et-tech-videos .youtube-feed-footer{margin-top:12px}
+.et-tech-videos .youtube-feed-footer span{color:#747d91}
+.et-tech-videos .youtube-feed-footer a{color:#8b7022}
+@media(max-width:760px){.et-tech-videos .youtube-feed-grid{grid-template-columns:1fr;gap:8px}.et-tech-videos .youtube-feed-card{grid-template-columns:38% minmax(0,1fr)}}
