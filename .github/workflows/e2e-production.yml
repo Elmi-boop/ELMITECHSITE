@@ -42,7 +42,7 @@ jobs:
         run: |
           echo "Waiting for Cloudflare Pages to publish commit $GITHUB_SHA"
           for i in {1..72}; do
-            if curl -fsSL -H "Cache-Control: no-cache" "$SITE_URL/?deployment-check=$GITHUB_SHA" | grep -q "ELMITECH_PROD_BUILD_20261204"; then
+            if curl -fsSL -H "Cache-Control: no-cache" "$SITE_URL/?deployment-check=$GITHUB_SHA" | grep -q "ELMITECH_PROD_BUILD_20261204_B"; then
               echo "Cloudflare is serving the verified ElmiTech homepage build."
               exit 0
             fi
