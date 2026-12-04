@@ -109,19 +109,23 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             const featureSlides = page.locator('.et-feature-slide');
             if (await featureSlides.count() !== 3) fail(viewport.name + ' homepage should contain 3 featured carousel slides');
             else pass(viewport.name + ' homepage contains 3 featured carousel slides');
-            await page.waitForFunction(() => document.querySelectorAll('.et-feature-video-card').length > 0 && document.querySelectorAll('.et-feature-product-card').length > 0, { timeout: 8000 }).catch(() => {});
-            const featuredVideoCards = await page.locator('.et-feature-video-card').count();
-            const featuredProductCards = await page.locator('.et-feature-product-card').count();
-            if (!featuredVideoCards) fail(viewport.name + ' homepage slider did not load published YouTube video cards');
-            else pass(viewport.name + ' homepage slider loaded ' + featuredVideoCards + ' published YouTube videos');
-            if (!featuredProductCards) fail(viewport.name + ' homepage slider did not load published product cards');
-            else pass(viewport.name + ' homepage slider loaded ' + featuredProductCards + ' published products');
-            const featuredLaptopImage = page.locator('.et-feature-panel img').last();
-            if (await featuredLaptopImage.count()) {
-              const loaded = await featuredLaptopImage.evaluate(img => img.complete && img.naturalWidth > 0);
-              if (!loaded) fail(viewport.name + ' homepage featured product image did not load');
-              else pass(viewport.name + ' homepage featured product image loaded');
-            }
+            const firstSlide = page.locator('.et-feature-slide').nth(0);
+            const secondSlide = page.locator('.et-feature-slide').nth(1);
+            const nextSlide = page.locator('[data-feature-next]');
+            if (!(await firstSlide.isVisible())) fail(viewport.name + ' homepage slider first slide is not visible on load');
+            else pass(viewport.name + ' homepage slider starts on its first slide');
+            await nextSlide.click();
+            if (!(await secondSlide.isVisible())) fail(viewport.name + ' homepage next-slide control did not show slide 2');
+            else pass(viewport.name + ' homepage next-slide control works');
+            await page.locator('[data-feature-dot="0"]').click();
+            if (!(await firstSlide.isVisible())) fail(viewport.name + ' homepage slide navigation dots do not select slide 1');
+            else pass(viewport.name + ' homepage navigation dots work');
+            await page.waitForTimeout(7300);
+            if (!(await secondSlide.isVisible())) fail(viewport.name + ' homepage slider did not auto-advance after its interval');
+            else pass(viewport.name + ' homepage slider auto-advances');
+            const promoImages = await page.locator('.et-promo-art img').count();
+            if (promoImages !== 3) fail(viewport.name + ' homepage promotional imagery is incomplete (found ' + promoImages + ')');
+            else pass(viewport.name + ' homepage promotional images are present');
             const homeProducts = await page.locator('.home-product-grid .cms-product-card').count();
             if (!homeProducts) fail(viewport.name + ' homepage did not render products from the admin content feed');
             else pass(viewport.name + ' homepage rendered ' + homeProducts + ' admin-published product cards');
