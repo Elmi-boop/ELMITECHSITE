@@ -73,7 +73,7 @@ for (const item of products) {
   const title = item.seoTitle || item.name + ' Price in Kenya | ElmiTech';
   const description = item.seoDescription || item.name + ' at ElmiTech in Kenya. View product details and contact us on WhatsApp to confirm price and availability.';
   let html = template;
-  html = html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/)([^"]+)"/g, '$1="/$3"');
+  html = html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/)([^"]+)"/g, '$1="/$2"');
   html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + esc(title) + '</title>');
   html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="' + esc(description) + '">');
   html = html.replace(/<link rel="canonical" href="[^"]*">/i, '');
