@@ -71,7 +71,10 @@
     setMeta('og:title', title, true);
     setMeta('og:description', description, true);
     setMeta('og:url', location.href, true);
+    const productImage = (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean).map(value => { try { return new URL(imagePath(value), location.origin).href; } catch (_) { return ''; } }).find(Boolean) || '';
+    setMeta('og:image', productImage, true);
     setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:image', productImage);
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);
     let canonical = document.head.querySelector('link[rel="canonical"]');
@@ -89,7 +92,7 @@
       description,
       brand: { '@type': 'Brand', name: item.brand || 'ElmiTech' },
       category: item.category || 'Technology',
-      image: (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(x => /^https?:/i.test(x)),
+      image: productImage ? [productImage] : undefined,
       offers: item.price ? {
         '@type': 'Offer',
         priceCurrency: 'KES',
