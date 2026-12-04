@@ -166,6 +166,9 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             const homeProducts = await page.locator('.home-product-grid .cms-product-card').count();
             if (!homeProducts) fail(viewport.name + ' homepage did not render products from the admin content feed');
             else pass(viewport.name + ' homepage rendered ' + homeProducts + ' admin-published product cards');
+            const productTitleLinks = await page.locator('.home-product-grid .cms-product-title-link').evaluateAll(links => links.map(link => link.getAttribute('href')));
+            if (productTitleLinks.some(href => !href || !href.startsWith('/products/'))) fail(viewport.name + ' homepage product titles do not use clean product URLs');
+            else pass(viewport.name + ' homepage product titles use clean product URLs');
             const youtubeFeed = page.locator('#elmitech-youtube-feed .youtube-feed-card');
             if (!base.includes('127.0.0.1') && !base.includes('localhost')) {
               if (!(await youtubeFeed.count())) fail(viewport.name + ' homepage did not render actual ElmiTech YouTube uploads');
