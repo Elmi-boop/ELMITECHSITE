@@ -1,21 +1,18 @@
 {
-  "name": "HP EliteBook 840 G3",
-  "slug": "hp-elitebook-840-g3",
-  "featured": false,
-  "published": true,
+  "name": "HP EliteBook 840 G3 Core i5",
   "brand": "HP",
   "category": "Laptop",
-  "condition": "Refurbished",
-  "topic": "",
-  "price": "",
-  "priceLabel": "Ask on WhatsApp for today’s price and availability",
+  "images": [
+    "assets/uploads/products/oip-2-.webp",
+    "assets/uploads/products/88e3238bc215cc3de9c68a74b258bb6e.jpg",
+    "assets/uploads/products/hpsdrcolain1621934963818_1621934964_view2.jpg"
+  ],
+  "price": "22,500",
+  "seoTitle": "HP EliteBook 840 G3 Price in Kenya | ElmiTech",
+  "seoDescription": "Shop the refurbished HP EliteBook 840 G3 with Intel Core i5, 8GB RAM and 256GB SSD at ElmiTech Kenya. Ask for today's price and availability.",
+  "seoKeywords": "HP EliteBook 840 G3 price in Kenya, HP EliteBook 840 G3 Core i5, HP EliteBook 840 G3 8GB RAM 256GB SSD, refurbished HP laptops Kenya, HP business laptops Nairobi, affordable refurbished laptops Kenya, HP EliteBook laptops Nairobi, buy HP EliteBook 840 G3 Kenya, ElmiTech laptops, ElmiTech Kenya",
   "description": "Refurbished HP EliteBook 840 G3 with Intel Core i5, 8GB RAM and 256GB SSD. Contact ElmiTech to confirm today's price, availability and delivery.",
-  "descriptionSw": "",
-  "descriptionSo": "",
   "details": "A practical business laptop for everyday work, study, browsing and office tasks. Product condition: Refurbished. Please confirm the exact unit, battery condition, included accessories and delivery cost with ElmiTech before ordering.",
-  "detailsSw": "",
-  "detailsSo": "",
-  "images": [],
   "specifications": {
     "processor": "Intel Core i5",
     "memory": "8GB RAM",
@@ -26,9 +23,17 @@
     "battery": "Confirm condition of the exact unit",
     "ports": ""
   },
-  "warranty": "3-month ElmiTech warranty (refurbished products). See Warranty & Support for coverage and exclusions.",
+  "condition": "Refurbished",
   "status": "available",
+  "featured": false,
+  "published": true,
+  "topic": "",
+  "priceLabel": "Ask on WhatsApp for today’s price and availability",
+  "descriptionSw": "",
+  "descriptionSo": "",
+  "detailsSw": "",
+  "detailsSo": "",
+  "warranty": "3-month ElmiTech warranty (refurbished products). See Warranty & Support for coverage and exclusions.",
   "whatsappNumber": "254729111898",
-  "seoTitle": "HP EliteBook 840 G3 Price in Kenya | ElmiTech",
-  "seoDescription": "Shop the refurbished HP EliteBook 840 G3 with Intel Core i5, 8GB RAM and 256GB SSD at ElmiTech Kenya. Ask for today's price and availability."
+  "slug": "hp-elitebook-840-g3"
 }
