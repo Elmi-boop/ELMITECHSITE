@@ -114,25 +114,27 @@
       "brand": "Lenovo",
       "category": "Laptop",
       "images": [
-        "assets/uploads/products/laptop-placeholder.svg"
+        "assets/uploads/products/whatsapp-image-2026-11-30-at-2.48.58-pm-1-.jpeg",
+        "assets/uploads/products/whatsapp-image-2026-11-30-at-2.48.59-pm.jpeg",
+        "assets/uploads/products/whatsapp-image-2026-11-30-at-2.48.58-pm-2-.jpeg"
       ],
       "price": "106000",
+      "seoTitle": "Lenovo IdeaPad Slim 3 i5 13th Gen, 16GB RAM | ElmiTech",
+      "seoDescription": "Lenovo IdeaPad Slim 3 with 13th Gen Intel Core i5, 16GB RAM and 512GB SSD, listed by ElmiTech Kenya. Check current availability, accessories and delivery on WhatsApp.",
       "description": "13th Gen Intel Core i5 · 16GB RAM · 512GB SSD · 14-inch display.",
       "details": "A slim 14-inch laptop designed for everyday productivity. The 13th Generation Intel Core i5 processor, 16GB RAM and 512GB SSD provide a responsive setup for office work, study, browsing and multitasking.\n\nContact ElmiTech to confirm current availability, included accessories and delivery.",
-      "condition": "New",
-      "status": "available",
-      "slug": "lenovo-ideapad-slim-3",
-      "featured": false,
-      "published": true,
-      "whatsappNumber": "254729111898",
       "specifications": {
         "processor": "Intel Core i5, 13th Generation",
         "memory": "16GB RAM",
         "storage": "512GB SSD",
         "display": "14-inch display"
       },
-      "seoTitle": "Lenovo IdeaPad Slim 3 i5 13th Gen, 16GB RAM | ElmiTech",
-      "seoDescription": "Lenovo IdeaPad Slim 3 with 13th Gen Intel Core i5, 16GB RAM and 512GB SSD, listed by ElmiTech Kenya. Check current availability, accessories and delivery on WhatsApp."
+      "condition": "New",
+      "status": "available",
+      "featured": false,
+      "published": true,
+      "whatsappNumber": "254729111898",
+      "slug": "lenovo-ideapad-slim-3"
     }
   ]
 }
