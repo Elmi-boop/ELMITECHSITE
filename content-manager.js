@@ -4,7 +4,7 @@
   const textFor = (item, field) => item[`${field}${language() === 'sw' ? 'Sw' : language() === 'so' ? 'So' : ''}`] || item[field] || '';
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
   const imageValue = value => typeof value === 'string' ? value : value && (value.image || value.photo || value.url || value.src || value.path) || '';
-  const imagePath = value => { const path = imageValue(value); if (!path) return ''; if (path.startsWith('/') || /^https?:|^data:image\//i.test(path)) return path; const clean = path.replace(/^\.\//, ''); if (clean.startsWith('assets/uploads/products/')) return `/content/products/${clean}`; return `/${clean}`; };
+  const imagePath = value => { const path = imageValue(value); if (!path) return ''; if (path.startsWith('/') || /^https?:|^data:image\//i.test(path)) return path; const clean = path.replace(/^\.\//, ''); if (clean.startsWith('assets/uploads/')) return `/${clean}`; return `/${clean}`; };
   const productImages = item => (Array.isArray(item.images) ? item.images : []).map(imageValue).filter(Boolean);
   const categoryNames = { Laptop: 'Laptops', Camera: 'Cameras', Printer: 'Printers', 'Phone & Tablet': 'Phones & tablets', Accessories: 'Accessories', Networking: 'Networking', 'Storage & Components': 'Storage & components', 'Audio & Video': 'Audio & video', 'Software & Services': 'Software & services', 'Other Tech': 'Other tech' };
   const categoryLabel = value => categoryNames[value] || (value === 'Laptop' ? 'Laptops' : value || 'Other tech');
@@ -21,7 +21,8 @@
     const images = productImages(item);
     if (images.length) {
       if (compact) { const badge = node('span', 'product-tag', 'FEATURED PICK'); photo.append(badge); }
-      const img = node('img'); img.src = imagePath(images[0]); img.alt = `${item.name} product photo`;
+      const img = node('img'); img.src = imagePath(images[0]); img.alt = `${item.name} product photo`; img.loading = 'lazy'; img.decoding = 'async';
+      img.addEventListener('error', () => { const fallback = node('div', 'equipment-empty', 'Product photo unavailable. Contact ElmiTech for current photos.'); photo.replaceChildren(fallback); }, { once: true });
       photo.append(img);
     } else {
       photo.classList.add('catalog-photo-placeholder');
