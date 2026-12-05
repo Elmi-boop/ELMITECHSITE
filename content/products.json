@@ -112,6 +112,27 @@
       "seoDescription": "Explore the refurbished HP EliteBook 840 G6 listed by ElmiTech Kenya, with Core i7-8565U, 16GB RAM and 512GB SSD. Ask for current price, unit photos and availability."
     },
     {
+      "name": "Insta360 GO Ultra Creator Combo",
+      "brand": "Insta360",
+      "category": "Camera",
+      "images": [
+        "assets/uploads/products/chatgpt-image-dec-5-2026-05_50_57-pm.png",
+        "assets/uploads/products/insta360-go-ultra-render.jpg",
+        "assets/uploads/products/oip-4-.webp"
+      ],
+      "price": "58,000",
+      "seoDescription": "Insta360 GO Ultra Creator Bundle Kenya, Insta360 GO Ultra price in Kenya, Insta360 action camera Nairobi, Insta360 GO Ultra 4K camera, Insta360 GO Ultra accessories, hands-free POV camera Kenya, compact vlogging camera Kenya, ElmiTech Kenya, ElmiTech cameras",
+      "seoKeywords": "Insta360 GO Ultra Creator Bundle Kenya, Insta360 GO Ultra price in Kenya, Insta360 action camera Nairobi, Insta360 GO Ultra 4K camera, Insta360 GO Ultra accessories, hands-free POV camera Kenya, compact vlogging camera Kenya, ElmiTech Kenya, ElmiTech cameras",
+      "description": "Insta360 GO Ultra Creator Bundle Kenya, Insta360 GO Ultra price in Kenya, Insta360 action camera Nairobi, Insta360 GO Ultra 4K camera, Insta360 GO Ultra accessories, hands-free POV camera Kenya, compact vlogging camera Kenya, ElmiTech Kenya, ElmiTech cameras",
+      "details": "Capture hands-free POV footage, travel adventures, family moments, and creator content with the compact Insta360 GO Ultra Creator Bundle. The lightweight camera pairs with the Action Pod, which provides a flip touchscreen for framing and reviewing shots.\n\nRecord video up to 4K/60fps and capture photos up to 50MP. The camera supports microSD storage and includes features such as FlowState Stabilization and 360° Horizon Lock, applied through the Insta360 app or Studio.\n\nThis Creator Bundle includes the camera and additional mounting and carrying accessories. Bundle contents can vary, so contact ElmiTech to confirm exactly which accessories are included with this unit, along with today’s price and availability.",
+      "condition": "New",
+      "status": "available",
+      "featured": false,
+      "published": true,
+      "whatsappNumber": "254729111898",
+      "slug": "nsta-ltra-reator-ombo"
+    },
+    {
       "name": "Lenovo IdeaPad Slim 3",
       "brand": "Lenovo",
       "category": "Laptop",
