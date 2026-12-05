@@ -264,13 +264,19 @@
 
   async function loadContent() {
     try {
-      const [productsRes, articlesRes, videosRes] = await Promise.all([
-        fetch('/content/products.json', { cache: 'no-cache' }),
-        fetch('/content/articles.json', { cache: 'no-cache' }),
-        fetch('/content/videos.json', { cache: 'no-cache' })
+      // Load the product catalogue independently: an unavailable optional
+      // articles/videos feed must never prevent product cards and category counts.
+      const productsRes = await fetch('/content/products.json', { cache: 'no-cache' }).catch(() => null);
+      if (!productsRes?.ok) return;
+      const productsData = await productsRes.json();
+      const [articlesRes, videosRes] = await Promise.all([
+        fetch('/content/articles.json', { cache: 'no-cache' }).catch(() => null),
+        fetch('/content/videos.json', { cache: 'no-cache' }).catch(() => null)
       ]);
-      if (![productsRes, articlesRes, videosRes].every(r => r.ok)) return;
-      const [productsData, articlesData, videosData] = await Promise.all([productsRes.json(), articlesRes.json(), videosRes.json()]);
+      const [articlesData, videosData] = await Promise.all([
+        articlesRes?.ok ? articlesRes.json().catch(() => ({ articles: [] })) : { articles: [] },
+        videosRes?.ok ? videosRes.json().catch(() => ({ videos: [] })) : { videos: [] }
+      ]);
       const products = (productsData.products || []).filter(x => x.published && x.status !== 'sold');
       const articles = (articlesData.articles || []).filter(x => x.published);
       const videos = (videosData.videos || []).filter(x => x.published);
