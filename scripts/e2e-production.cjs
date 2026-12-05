@@ -185,7 +185,7 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             else pass(viewport.name + ' homepage product titles use clean product URLs');
             const photoPaths = await page.locator('.home-product-grid .catalog-photo img').evaluateAll(images => images.map(img => img.currentSrc || img.src));
             const photoStatus = await Promise.all(photoPaths.map(async src => {
-              try { const response = await api.request.get(new URL(src, base).href); return {src,ok:response.ok(),status:response.status()}; }
+              try { const response = await context.request.get(new URL(src, base).href); return {src,ok:response.ok(),status:response.status()}; }
               catch (_) { return {src,ok:false,status:0}; }
             }));
             if (photoStatus.length < homeProducts || photoStatus.some(image => !image.ok)) fail(viewport.name + ' homepage product photos are missing: ' + JSON.stringify(photoStatus.filter(image => !image.ok)));
