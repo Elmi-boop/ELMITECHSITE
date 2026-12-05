@@ -10,7 +10,7 @@ logo:
   show_in_header: true
 
 media_folder: "assets/uploads"
-public_folder: "assets/uploads"
+public_folder: "/assets/uploads"
 locale: "en"
 publish_mode: simple
 show_preview_links: false
@@ -29,8 +29,8 @@ collections:
     identifier_field: name
     slug: "{{slug}}"
     summary: "{{category}} — {{name}} — {{status}}"
-    media_folder: assets/uploads/products
-    public_folder: assets/uploads/products
+    media_folder: ../../assets/uploads/products
+    public_folder: /assets/uploads/products
     fields:
       - { label: Product title (brand + model only), name: name, widget: string, hint: "Enter only the brand and model, for example: Lenovo IdeaPad Slim 3. Do not add specifications, price or extra punctuation here." }
       - { label: Brand, name: brand, widget: string, default: HP, hint: "Example: HP, Canon, Epson, Lenovo, Dell, Apple" }
@@ -96,8 +96,8 @@ collections:
     identifier_field: title
     slug: "{{slug}}"
     summary: "{{title}} — {{category}}"
-    media_folder: assets/uploads/articles
-    public_folder: assets/uploads/articles
+    media_folder: ../../assets/uploads/articles
+    public_folder: /assets/uploads/articles
     fields:
       - { label: Article title (English), name: title, widget: string }
       - { label: Title (Kiswahili), name: titleSw, widget: string, required: false }
@@ -125,8 +125,8 @@ collections:
     identifier_field: title
     slug: "{{slug}}"
     summary: "{{title}}"
-    media_folder: assets/uploads/videos
-    public_folder: assets/uploads/videos
+    media_folder: ../../assets/uploads/videos
+    public_folder: /assets/uploads/videos
     fields:
       - { label: Video title (English), name: title, widget: string }
       - { label: Title (Kiswahili), name: titleSw, widget: string, required: false }
