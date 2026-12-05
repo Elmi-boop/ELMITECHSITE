@@ -296,17 +296,24 @@
       const catalog = document.querySelector('.catalog-grid');
       if (catalog && products.length) { catalog.replaceChildren(...products.map(x => productCard(x))); }
       setupEquipmentCategories(products);
-      const homeGrid = document.querySelector('.home-product-grid');
-      if (homeGrid) {
-        const requestedCategory = homeGrid.dataset.homeCategory;
-        const homePool = requestedCategory ? products.filter(item => item.category === requestedCategory) : products;
+      const homeGrids = document.querySelectorAll('.home-product-grid');
+      homeGrids.forEach(homeGrid => {
+        const requestedCategory = homeGrid.dataset.homeCategory || 'all';
+        const homePool = requestedCategory === 'all' ? products : products.filter(item => item.category === requestedCategory);
         const homeItems = homePool
           .map((item, index) => ({ item, index, date: Date.parse(item.publishedAt || item.createdAt || item.updatedAt || '') || 0 }))
           .sort((a, b) => b.date - a.date || a.index - b.index)
           .slice(0, 4)
           .map(entry => entry.item);
-        homeGrid.replaceChildren(...(homeItems.length ? homeItems.map(item => productCard(item)) : [node('div', 'equipment-empty', 'No laptops are published yet. Add a laptop in the ElmiTech admin panel to display it here.')]));
-      }
+        const emptyMessage = requestedCategory === 'Accessories'
+          ? 'Accessories are coming soon. Contact ElmiTech for current availability.'
+          : requestedCategory === 'Camera'
+            ? 'More cameras and creator gear are coming soon.'
+            : requestedCategory === 'Laptop'
+              ? 'New laptops are being added. Contact ElmiTech for current availability.'
+              : 'New products are being added. Check back soon.';
+        homeGrid.replaceChildren(...(homeItems.length ? homeItems.map(item => productCard(item)) : [node('div', 'equipment-empty', emptyMessage)]));
+      });
       const homeProduct = document.querySelector('.product-layout .product-card');
       const featured = products.find(x => x.featured) || products[0];
       if (homeProduct && featured) homeProduct.replaceWith(productCard(featured, true));
