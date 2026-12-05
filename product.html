@@ -13,27 +13,45 @@
   <link rel="apple-touch-icon" href="/assets/elmitech-primary-logo.jpg">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .product-detail-wrap{padding-top:34px;padding-bottom:80px}
-    .product-detail-breadcrumb{font-size:12px;color:#77798a;margin-bottom:28px}
-    .product-detail-breadcrumb a{color:#293fe0;text-decoration:none}
-    .cms-product-detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:start}
+    .product-detail-wrap{padding-top:34px;padding-bottom:72px}
+    .product-detail-breadcrumb{font-size:13px;color:#62657b;margin-bottom:22px}
+    .product-detail-breadcrumb a{color:#243fe3;text-decoration:none;font-weight:700}
+    .cms-product-detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,52px);align-items:start}
     .cms-product-gallery{position:sticky;top:22px;min-width:0}
-    .cms-product-main-image{display:block;width:100%;height:390px;max-height:390px;object-fit:contain;background:#f0efeb;border-radius:3px}
-    .cms-product-detail-copy{padding:12px 0;min-width:0}
-    .cms-product-detail-copy h1{color:#171747}
-    .cms-detail-price{color:#171747}
-    .cms-product-detail-copy .button{margin-top:8px}
+    .cms-product-main-image{display:block;width:100%;height:clamp(330px,38vw,490px);max-height:490px;object-fit:contain;padding:22px;background:#f4f3ef;border:1px solid #e7e5dd;border-radius:6px}
+    .cms-detail-thumbs{display:flex;gap:12px;margin-top:12px}
+    .cms-detail-thumb{display:block;width:76px;height:68px;padding:5px;background:#fff;border:1px solid #e5e3dc;border-radius:4px}
+    .cms-detail-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+    .cms-product-detail-copy{padding:24px 28px;min-width:0;background:#fff;border:1px solid #e8e6df;border-radius:6px;box-shadow:0 12px 35px #1717470a}
+    .cms-product-detail-copy .eyebrow{font-size:11px;line-height:1.5}
+    .cms-product-detail-copy h1{color:#171747;font:800 clamp(30px,3.2vw,43px)/1.12 var(--display);letter-spacing:-.045em;margin:15px 0 12px;overflow-wrap:anywhere}
+    .cms-product-lede{margin:0 0 13px;color:#40435b;font-size:16px;line-height:1.65;font-weight:600}
+    .cms-product-long-description{margin:0 0 20px;color:#62657b;font-size:14px;line-height:1.75}
+    .cms-detail-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:20px 0;padding:16px 0;border-top:1px solid #ecebe6;border-bottom:1px solid #ecebe6}
+    .cms-detail-specs>div{padding:9px 0;min-width:0}
+    .cms-detail-specs dt{font-size:10px;color:#707287;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .cms-detail-specs dd{margin:5px 0 0;color:#292b45;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+    .cms-detail-warranty{color:#555970;font-size:13px;line-height:1.6}
+    .cms-detail-price{margin:18px 0 5px;color:#171747;font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:-.04em}
+    .cms-product-detail-copy .cms-whatsapp-order{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;margin-top:14px;padding:14px 18px;font-size:14px;font-weight:700}
+    .cms-product-detail-copy>p:last-child{margin:12px 0 0;color:#6c6e81;font-size:12px;line-height:1.6}
     .cms-related-video{max-width:800px;margin:55px auto 0;padding-bottom:30px}
     .cms-related-video[hidden]{display:none}
-    .product-detail-back{display:inline-flex;margin-top:28px;color:#293fe0;text-decoration:none;font-size:12px;font-weight:700}
+    .product-detail-back{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:13px 17px;border:1px solid #d9d8d2;border-radius:4px;background:#fff;color:#22256d;text-decoration:none;font-size:14px;font-weight:700;transition:background .2s,border-color .2s}
+    .product-detail-back:hover{background:#f0efe9;border-color:#c7a536}
+    @media(max-width:900px){.cms-product-detail{gap:22px}.cms-product-detail-copy{padding:21px 20px}.cms-detail-specs{gap:0 12px}}
     @media(max-width:760px){
       .product-detail-wrap{padding-top:22px;padding-bottom:48px}
-      .cms-product-detail{grid-template-columns:1fr;gap:24px}
+      .product-detail-breadcrumb{margin-bottom:16px}
+      .cms-product-detail{grid-template-columns:1fr;gap:20px}
       .cms-product-gallery{position:static}
-      .cms-product-main-image{height:320px}
-      .cms-product-detail-copy{padding:0}
-      .cms-detail-specs{grid-template-columns:1fr}
+      .cms-product-main-image{height:clamp(260px,72vw,370px);padding:16px}
+      .cms-product-detail-copy{padding:20px 18px}
+      .cms-detail-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .product-detail-back{width:100%;justify-content:center;margin-top:22px}
     }
+    @media(max-width:420px){.cms-detail-specs{grid-template-columns:1fr}.cms-detail-thumb{width:66px;height:60px}}
+
   </style>
 </head>
 <body>
@@ -45,10 +63,10 @@
     <div class="header-actions"><label class="language-select"><span class="sr-only">Language</span><select id="language" aria-label="Choose language"><option value="en">English</option><option value="sw">Kiswahili</option><option value="so">Soomaali</option></select></label><a class="header-cta" href="laptops.html">Browse laptops <span>↗</span></a></div>
   </header>
   <main class="section-wrap product-detail-wrap">
-    <div class="product-detail-breadcrumb"><a href="laptops.html">Laptops & equipment</a> / Laptop details</div>
+    <div class="product-detail-breadcrumb"><a href="laptops.html">Laptops &amp; equipment</a> / Laptop details</div>
     <section class="cms-product-detail" aria-live="polite"><p>Loading laptop details…</p></section>
     <section class="cms-related-video" hidden></section>
-    <a class="product-detail-back" href="laptops.html">← Back to all laptops</a>
+    <a class="product-detail-back" href="laptops.html">← Browse all laptops &amp; equipment</a>
   </main>
   <footer class="site-footer">
     <div class="footer-main section-wrap"><a class="brand brand-footer" href="index.html"><img src="assets/elmitech-primary-logo.jpg" alt=""><span>elmi<span>tech</span><small>Empowering Your Digital Tech in One Click</small></span></a><p>Trusted laptops and useful technology videos. From Nairobi CBD, serving customers with honest guidance.</p><div class="footer-nav"><a href="laptops.html">Laptops & equipment</a><a href="tech-videos.html">Tech videos</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="policies.html">Warranty & support</a></div></div>
