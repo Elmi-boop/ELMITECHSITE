@@ -158,56 +158,38 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
           }
 
           if (route === '/') {
-            const railLinks = await page.locator('.et-rail-links a').count();
-            if (railLinks !== 4) fail(viewport.name + ' homepage quick links should contain 4 working destinations (found ' + railLinks + ')');
-            else pass(viewport.name + ' homepage shows 4 quick-link destinations');
-            const supportLink = page.locator('.et-rail-support');
-            if (!(await supportLink.isVisible())) fail(viewport.name + ' homepage WhatsApp support card is not visible');
-            else if (!(await supportLink.getAttribute('href')).startsWith('https://wa.me/')) fail(viewport.name + ' homepage WhatsApp support link is invalid');
-            else pass(viewport.name + ' homepage WhatsApp support card is visible and linked');
-            const promoLinks = await page.locator('.et-promo .et-promo-hit').count();
-            if (promoLinks !== 3) fail(viewport.name + ' homepage promotional banners are not all clickable');
-            else pass(viewport.name + ' all 3 promotional banners are clickable');
-            const learningArt = page.locator('.et-promo-learn .et-promo-art');
-            const artBounds = await learningArt.evaluate(el => {
-              const r = el.getBoundingClientRect(), p = el.closest('.et-promo').getBoundingClientRect();
-              return { left:r.left-p.left, right:p.right-r.right, top:r.top-p.top, bottom:p.bottom-r.bottom, width:r.width, height:r.height };
-            });
-            if (artBounds.left < 0 || artBounds.right < 0 || artBounds.top < 0 || artBounds.bottom < 0) fail(viewport.name + ' learning banner brand logo frame is clipped: ' + JSON.stringify(artBounds));
-            else pass(viewport.name + ' learning banner brand logo frame stays inside its card');
-            const banners = page.locator('.et-promo');
-            const bannerCount = await banners.count();
-            if (bannerCount !== 3) fail(viewport.name + ' homepage should show all 3 ElmiTech promotional banners (found ' + bannerCount + ')');
-            else pass(viewport.name + ' homepage shows all 3 ElmiTech promotional banners');
-            const storeBanner = page.locator('.et-promo-store');
-            if (!(await storeBanner.isVisible())) fail(viewport.name + ' homepage Store banner is not visible');
-            else pass(viewport.name + ' homepage Store banner is visible');
-            const featureSlides = page.locator('.et-feature-slide');
-            if (await featureSlides.count() !== 3) fail(viewport.name + ' homepage should contain 3 featured carousel slides');
-            else pass(viewport.name + ' homepage contains 3 featured carousel slides');
-            const firstSlide = page.locator('.et-feature-slide').nth(0);
-            const secondSlide = page.locator('.et-feature-slide').nth(1);
-            const nextSlide = page.locator('[data-feature-next]');
-            if (!(await firstSlide.isVisible())) fail(viewport.name + ' homepage slider first slide is not visible on load');
-            else pass(viewport.name + ' homepage slider starts on its first slide');
-            await nextSlide.click();
-            if (!(await secondSlide.isVisible())) fail(viewport.name + ' homepage next-slide control did not show slide 2');
-            else pass(viewport.name + ' homepage next-slide control works');
-            await page.locator('[data-feature-dot="0"]').click();
-            if (!(await firstSlide.isVisible())) fail(viewport.name + ' homepage slide navigation dots do not select slide 1');
-            else pass(viewport.name + ' homepage navigation dots work');
-            await page.waitForTimeout(7300);
-            if (!(await secondSlide.isVisible())) fail(viewport.name + ' homepage slider did not auto-advance after its interval');
-            else pass(viewport.name + ' homepage slider auto-advances');
-            const promoImages = await page.locator('.et-promo-art img').count();
-            if (promoImages !== 3) fail(viewport.name + ' homepage promotional imagery is incomplete (found ' + promoImages + ')');
-            else pass(viewport.name + ' homepage promotional images are present');
+            const hero = page.locator('.home-hero');
+            if (!(await hero.isVisible())) fail(viewport.name + ' homepage redesigned hero is not visible');
+            else pass(viewport.name + ' homepage redesigned hero is visible');
+            const heroImage = page.locator('.home-hero-laptop');
+            const heroImageLoaded = await heroImage.evaluate(img => img.complete && img.naturalWidth > 0);
+            if (!heroImageLoaded) fail(viewport.name + ' homepage hero product image did not load');
+            else pass(viewport.name + ' homepage hero product image loaded');
+            const shopCta = page.locator('.home-hero .home-button-primary');
+            if (!(await shopCta.isVisible()) || (await shopCta.getAttribute('href')) !== 'laptops.html') fail(viewport.name + ' homepage shop CTA is missing or points to the wrong page');
+            else pass(viewport.name + ' homepage shop CTA is visible and linked');
+            const shortcuts = page.locator('.home-shortcut');
+            if (await shortcuts.count() !== 3) fail(viewport.name + ' homepage should show three clear shop and learning shortcuts');
+            else pass(viewport.name + ' homepage shows three category and learning shortcuts');
+            const productGrids = page.locator('.home-product-grid');
+            if (await productGrids.count() !== 1) fail(viewport.name + ' homepage should show one product grid without duplicate category listings');
+            else pass(viewport.name + ' homepage uses one product grid');
             const homeProducts = await page.locator('.home-product-grid .cms-product-card').count();
-            if (!homeProducts) fail(viewport.name + ' homepage did not render products from the admin content feed');
-            else pass(viewport.name + ' homepage rendered ' + homeProducts + ' admin-published product cards');
+            if (homeProducts < 3) fail(viewport.name + ' homepage did not render enough products from the published feed (found ' + homeProducts + ')');
+            else pass(viewport.name + ' homepage rendered ' + homeProducts + ' unique published product cards');
+            const productIds = await page.locator('.home-product-grid .cms-product-card').evaluateAll(cards => cards.map(card => card.id));
+            if (new Set(productIds).size !== productIds.length) fail(viewport.name + ' homepage repeats product cards');
+            else pass(viewport.name + ' homepage product cards are not repeated');
             const productTitleLinks = await page.locator('.home-product-grid .cms-product-title-link').evaluateAll(links => links.map(link => link.getAttribute('href')));
             if (productTitleLinks.some(href => !href || !href.startsWith('/products/'))) fail(viewport.name + ' homepage product titles do not use clean product URLs');
             else pass(viewport.name + ' homepage product titles use clean product URLs');
+            const photoPaths = await page.locator('.home-product-grid .catalog-photo img').evaluateAll(images => images.map(img => img.currentSrc || img.src));
+            const photoStatus = await Promise.all(photoPaths.map(async src => {
+              try { const response = await api.request.get(new URL(src, base).href); return {src,ok:response.ok(),status:response.status()}; }
+              catch (_) { return {src,ok:false,status:0}; }
+            }));
+            if (photoStatus.length < homeProducts || photoStatus.some(image => !image.ok)) fail(viewport.name + ' homepage product photos are missing: ' + JSON.stringify(photoStatus.filter(image => !image.ok)));
+            else pass(viewport.name + ' all homepage product photos return successfully');
             const youtubeFeed = page.locator('#elmitech-youtube-feed .youtube-feed-card');
             if (!base.includes('127.0.0.1') && !base.includes('localhost')) {
               if (!(await youtubeFeed.count())) fail(viewport.name + ' homepage did not render actual ElmiTech YouTube uploads');
