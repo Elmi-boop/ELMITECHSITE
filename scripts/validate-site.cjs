@@ -48,7 +48,7 @@ if (process.exitCode !== 1) ok('published product image paths resolve to reposit
 const feedPages = ['index.html', 'laptops.html', 'product.html', 'guides.html', 'tech-videos.html'];
 for (const page of feedPages) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
-  const count = (html.match(/<script\s+src=["']content-manager\.js["']/gi) || []).length;
+  const count = (html.match(/<script\s+src=["']content-manager\.js(?:\?[^"']*)?["']/gi) || []).length;
   if (count !== 1) fail(page + ' must load content-manager.js exactly once (found ' + count + ')');
   else ok(page + ' loads the publishing feed exactly once');
 }
