@@ -306,7 +306,6 @@
         const homeSorted = homePool
           .map((item, index) => ({ item, index, date: Date.parse(item.publishedAt || item.createdAt || item.updatedAt || '') || 0 }))
           .sort((a, b) => b.date - a.date || a.index - b.index);
-        const latestLimit = Number(latestGrid?.dataset.homeLimit) || 4;
         const selected = homeGrid.dataset.homeMode === 'latest'
           ? homeSorted.slice(0, Number(homeGrid.dataset.homeLimit) || 4).map(entry => entry.item)
           : homeSorted.filter(entry => !latestGrid || !latestIds.has(entry.item)).slice(0, Number(homeGrid.dataset.homeLimit) || 4).map(entry => entry.item);
