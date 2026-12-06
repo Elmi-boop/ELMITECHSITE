@@ -297,15 +297,21 @@
       const catalog = document.querySelector('.catalog-grid');
       if (catalog && products.length) { catalog.replaceChildren(...products.map(x => productCard(x))); }
       setupEquipmentCategories(products);
-      const homeGrids = document.querySelectorAll('.home-product-grid');
+      const homeGrids = [...document.querySelectorAll('.home-product-grid')];
+      const latestGrid = homeGrids.find(grid => grid.dataset.homeMode === 'latest');
+      const latestIds = new Set();
       homeGrids.forEach(homeGrid => {
         const requestedCategory = homeGrid.dataset.homeCategory || 'all';
         const homePool = requestedCategory === 'all' ? products : products.filter(item => item.category === requestedCategory);
-        const homeItems = homePool
+        const homeSorted = homePool
           .map((item, index) => ({ item, index, date: Date.parse(item.publishedAt || item.createdAt || item.updatedAt || '') || 0 }))
-          .sort((a, b) => b.date - a.date || a.index - b.index)
-          .slice(0, Number(homeGrid.dataset.homeLimit) || 4)
-          .map(entry => entry.item);
+          .sort((a, b) => b.date - a.date || a.index - b.index);
+        const latestLimit = Number(latestGrid?.dataset.homeLimit) || 4;
+        const selected = homeGrid.dataset.homeMode === 'latest'
+          ? homeSorted.slice(0, Number(homeGrid.dataset.homeLimit) || 4).map(entry => entry.item)
+          : homeSorted.filter(entry => !latestGrid || !latestIds.has(entry.item)).slice(0, Number(homeGrid.dataset.homeLimit) || 4).map(entry => entry.item);
+        if (homeGrid === latestGrid) selected.forEach(item => latestIds.add(item));
+        const homeItems = selected;
         const emptyMessage = requestedCategory === 'Accessories'
           ? 'Accessories are coming soon. Contact ElmiTech for current availability.'
           : requestedCategory === 'Camera'
