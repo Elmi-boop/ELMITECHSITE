@@ -304,7 +304,7 @@
         const homeItems = homePool
           .map((item, index) => ({ item, index, date: Date.parse(item.publishedAt || item.createdAt || item.updatedAt || '') || 0 }))
           .sort((a, b) => b.date - a.date || a.index - b.index)
-          .slice(0, 4)
+          .slice(0, Number(homeGrid.dataset.homeLimit) || 4)
           .map(entry => entry.item);
         const emptyMessage = requestedCategory === 'Accessories'
           ? 'Accessories are coming soon. Contact ElmiTech for current availability.'
