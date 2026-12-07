@@ -1,0 +1,31 @@
+{
+  "name": "HP EliteBook x360 1030 G8",
+  "slug": "hp-elitebook-x360-1030-g8",
+  "brand": "HP",
+  "category": "Laptop",
+  "condition": "Refurbished",
+  "status": "available",
+  "published": true,
+  "featured": false,
+  "price": "56000",
+  "priceLabel": "KSh 56,000",
+  "images": [
+    "assets/uploads/products/hp-elitebook-x360-1030-g8-display.jpg",
+    "assets/uploads/products/hp-elitebook-x360-1030-g8-front.jpg",
+    "assets/uploads/products/hp-elitebook-x360-1030-g8-ports.jpg"
+  ],
+  "description": "11th Gen Intel Core i7 · 16GB RAM · 512GB SSD · 13.3-inch x360 touchscreen · Windows 11.",
+  "details": "A flexible premium business laptop with a 360-degree hinge and touchscreen, so you can use it in laptop, tablet, tent, or presentation mode. The 11th Gen Intel Core i7 processor, 16GB RAM, and 512GB SSD support everyday work, study, browsing, video calls, and multitasking. Windows 11 is installed.\n\nThis refurbished unit is listed with 16GB RAM and a 512GB SSD. Screen resolution, battery condition, included accessories, and the exact port configuration can vary by unit; please confirm these details with ElmiTech before ordering.",
+  "specifications": {
+    "processor": "Intel Core i7, 11th Generation (exact processor model may vary by configuration)",
+    "memory": "16GB RAM",
+    "storage": "512GB SSD",
+    "display": "13.3-inch touchscreen; resolution varies by configuration",
+    "ports": "2× Thunderbolt 4 USB-C, 2× USB-A, HDMI 2.0, 3.5 mm audio combo jack; nano-SIM availability varies by configuration"
+  },
+  "seoTitle": "HP EliteBook x360 1030 G8 Core i7 16GB 512GB | ElmiTech Kenya",
+  "seoDescription": "Shop the refurbished HP EliteBook x360 1030 G8 at ElmiTech Kenya. Intel Core i7 11th Gen, 16GB RAM, 512GB SSD, Windows 11, and a 13.3-inch convertible touchscreen. KSh 56,000.",
+  "seoKeywords": "HP EliteBook x360 1030 G8 Kenya, HP EliteBook 1030 G8 Core i7, HP Core i7 11th Gen laptop Kenya, HP EliteBook 16GB RAM 512GB SSD, HP touchscreen laptop Nairobi, HP convertible laptop Kenya, ElmiTech laptops Kenya",
+  "whatsappNumber": "254729111898",
+  "publishedAt": "2026-12-07"
+}
