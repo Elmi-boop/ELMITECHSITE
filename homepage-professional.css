@@ -951,3 +951,60 @@ body { background:#fff; color:#170B5F; }
   .home-redesign .home-product-grid .cms-whatsapp-order,
   .home-shortcut { transition:none; }
 }
+
+
+/* Mostly white storefront with compact ElmiTech blue and gold accents. */
+:root {
+  --ink:#170B5F;
+  --ink2:#21117f;
+  --blue:#1C28CA;
+  --gold:#C9A63A;
+  --paper:#fff;
+  --white:#fff;
+  --muted:#667085;
+  --line:#e7e9f2;
+}
+body,.site-header { background:#fff; }
+.announcement { background:#fff; color:#170B5F; border-bottom:1px solid #ececf3; }
+.announcement a { color:#1C28CA; }
+.status-dot { background:#C9A63A; box-shadow:0 0 0 3px #c9a63a22; }
+.header-cta { background:#170B5F; }
+.home-hero {
+  border-color:#e6e8f1;
+  background:radial-gradient(ellipse at 84% 44%,#f4f5fc 0%,#fff 64%);
+  color:#170B5F;
+  box-shadow:0 14px 40px #170b5f0c;
+}
+.home-hero:before { border-color:#c9a63a55; box-shadow:0 0 0 36px #c9a63a0a,0 0 0 92px #1c28ca06; }
+.home-hero h1 { color:#170B5F; }
+.home-hero-copy>p,.home-hero-proof { color:#62657b; }
+.home-hero-proof b { color:#C9A63A; }
+.home-stage-orbit-one { border-color:#C9A63A88; }
+.home-stage-orbit-two { border-color:#1C28CA22; }
+.home-device-stage:before { background:radial-gradient(ellipse,#1c28ca0c,#c9a63a12 44%,transparent 72%); }
+.home-stage-label { border-color:#e8e9f1; background:#fff;color:#170B5F;box-shadow:0 4px 14px #170b5f0b; }
+.home-hero-index { color:#62657b; }
+.home-hero-index span { color:#C9A63A; }
+.home-button-primary { background:#C9A63A;color:#170B5F; }
+.home-button-secondary { border-color:#dcdfea;background:#fff;color:#170B5F; }
+.home-eyebrow,.home-section-kicker { color:#98761c; }
+.home-redesign .home-product-grid .catalog-photo { background:#f8f9fc; }
+.home-redesign .home-product-grid .cms-whatsapp-order { background:#170B5F; }
+.home-redesign .home-product-grid .cms-whatsapp-order:hover { background:#1C28CA; }
+.home-shortcut-icon { background:#f2f3fb;color:#1C28CA; }
+.home-guides .et-learn-card>span:first-child { background:#f3f2fb;color:#1C28CA; }
+.home-contact { background:#f7f7fb;color:#170B5F;border:1px solid #e6e8f1; }
+.home-contact h2 { color:#170B5F; }
+.home-contact p { color:#62657b; }
+.home-contact>div>span { color:#98761c; }
+.home-contact>a { background:#C9A63A;color:#170B5F; }
+.assistant-launcher { background:#170B5F; }
+.assistant-header { background:#170B5F; }
+.assistant-launcher-icon { background:#C9A63A;color:#170B5F; }
+.assistant-form button { background:#1C28CA; }
+.assistant-message.user-message { background:#21117f; }
+@media(prefers-reduced-motion:reduce) {
+  .home-redesign .home-product-grid .catalog-card,
+  .home-redesign .home-product-grid .cms-whatsapp-order,
+  .home-shortcut { transition:none; }
+}
