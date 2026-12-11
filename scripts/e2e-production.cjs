@@ -123,12 +123,11 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
               nosniff: document.querySelector('meta[http-equiv="X-Content-Type-Options"]')?.content || '',
               referrer: document.querySelector('meta[name="referrer"]')?.content || ''
             }));
-            const securityHeaders = await page.evaluate(async () => {
-              const response = await fetch(location.href, {method:'HEAD'});
-              return ['x-content-type-options','referrer-policy','x-frame-options','strict-transport-security'].map(key => [key,response.headers.get(key)]);
-            });
-            for (const [key,value] of securityHeaders) if (!value) fail(viewport.name + ' homepage missing security header ' + key);
-            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' homepage returns baseline security headers including HSTS');
+            const securityResponse = await context.request.get(apiBase + '/', { maxRedirects: 5 });
+            const securityHeaders = ['x-content-type-options','referrer-policy','x-frame-options','strict-transport-security']
+              .map(key => [key, securityResponse.headers()[key]]);
+            for (const [key,value] of securityHeaders) if (!value) fail(viewport.name + ' deployed homepage missing security header ' + key);
+            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' deployed homepage returns baseline security headers including HSTS');
           }
           const title = await page.title();
           if (!title.trim()) fail(viewport.name + ' ' + route + ' has no document title');
