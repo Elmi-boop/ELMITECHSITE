@@ -1008,3 +1008,21 @@ body,.site-header { background:#fff; }
   .home-redesign .home-product-grid .cms-whatsapp-order,
   .home-shortcut { transition:none; }
 }
+
+
+/* Feature the real camera listing in the hero; keep laptop imagery in product cards only. */
+.home-stage-orbit { display:none; }
+.home-camera-float {
+  top:50%; right:50%; bottom:auto;
+  width:min(250px,68%); min-height:190px; padding:14px;
+  transform:translate(50%,-50%) rotate(0);
+  border-color:#e6e8f1;
+  box-shadow:0 14px 32px #170b5f12;
+}
+.home-camera-float img { height:142px; }
+.home-camera-float span { color:#170B5F; }
+.home-shortcut-laptops>img { display:none; }
+@media(max-width:700px) {
+  .home-camera-float { width:190px; min-height:150px; padding:11px; }
+  .home-camera-float img { height:106px; }
+}
