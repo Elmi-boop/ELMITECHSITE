@@ -884,3 +884,70 @@ body.page-laptops .trust-note{margin:18px 0!important;font-size:12px!important;l
  .home-redesign .home-product-grid .catalog-photo{min-height:150px}
  .home-redesign .home-product-grid .catalog-copy{padding:11px 10px}
 }
+
+
+/* ElmiTech visual system: indigo, electric blue, warm gold and clean white. */
+:root {
+  --ink:#170B5F;
+  --ink2:#21117f;
+  --blue:#1C28CA;
+  --gold:#C9A63A;
+  --paper:#fff;
+  --white:#fff;
+  --muted:#667085;
+  --line:#e7e9f2;
+}
+body { background:#fff; color:#170B5F; }
+.site-header { background:#fff; border-bottom-color:#e8eaf2; }
+.announcement { background:#170B5F; }
+.header-cta,.home-contact { background:#170B5F; }
+.home-hero {
+  border-color:#1C28CA;
+  background:radial-gradient(ellipse at 78% 44%,#2939d8 0%,#1c28ca 34%,#170B5F 82%);
+  box-shadow:0 18px 45px #170b5f20;
+}
+.home-button-primary,.home-contact>a { background:#C9A63A; color:#170B5F; }
+.home-section-kicker,.home-eyebrow { color:#98761c; }
+.home-section-head h2,.home-redesign .home-product-grid .catalog-copy h2,
+.home-redesign .home-product-grid .catalog-price { color:#170B5F; }
+.home-section-link,.home-shortcut-copy b { color:#1C28CA; }
+.home-redesign .home-product-grid .catalog-card {
+  border-color:#e3e6f1; border-radius:10px;
+  box-shadow:0 8px 24px #170b5f0b;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.home-redesign .home-product-grid .catalog-card:hover {
+  transform:translateY(-3px); border-color:#b8bdf0;
+  box-shadow:0 15px 34px #170b5f17;
+}
+.home-redesign .home-product-grid .catalog-photo { background:#f6f7fc; }
+.home-redesign .home-product-grid .catalog-copy h2 { font-size:17px; }
+.home-redesign .home-product-grid .catalog-price { font-size:16px; }
+.home-redesign .home-product-grid .cms-whatsapp-order {
+  background:#170B5F; border-radius:6px; transition:background .18s,transform .18s;
+}
+.home-redesign .home-product-grid .cms-whatsapp-order:hover { background:#1C28CA; transform:translateY(-1px); }
+.home-shortcut,.home-video-panel,.home-guides .et-learn-card {
+  border-color:#e3e6f1; border-radius:9px; box-shadow:0 7px 22px #170b5f08;
+}
+.home-shortcut:hover { border-color:#b8bdf0; box-shadow:0 12px 28px #170b5f12; }
+.home-shortcut-icon { background:#170B5F; color:#e4c75e; }
+.home-guides .et-learn-card>span:first-child { background:#f3f2fb; color:#1C28CA; }
+.home-contact { background:linear-gradient(110deg,#170B5F,#21117f 75%,#1C28CA); }
+.assistant { right:max(18px,calc((100vw - 1220px)/2)); bottom:18px; }
+.assistant-launcher { background:#170B5F; }
+.assistant-launcher-icon { background:#C9A63A; color:#170B5F; }
+.assistant-header { background:#170B5F; }
+.assistant-form button { background:#1C28CA; }
+.assistant-message.user-message { background:#21117f; }
+.assistant-panel { border-color:#e3e6f1; border-radius:12px; }
+@media(max-width:700px) {
+  .assistant { right:12px; bottom:12px; }
+  .assistant-panel { bottom:58px; }
+  .home-redesign .home-product-grid .catalog-copy h2 { font-size:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-redesign .home-product-grid .catalog-card,
+  .home-redesign .home-product-grid .cms-whatsapp-order,
+  .home-shortcut { transition:none; }
+}
