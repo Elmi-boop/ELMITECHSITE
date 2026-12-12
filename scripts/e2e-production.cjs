@@ -123,12 +123,11 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
               nosniff: document.querySelector('meta[http-equiv="X-Content-Type-Options"]')?.content || '',
               referrer: document.querySelector('meta[name="referrer"]')?.content || ''
             }));
-            const securityHeaders = await page.evaluate(async () => {
-              const response = await fetch(location.href, {method:'HEAD'});
-              return ['x-content-type-options','referrer-policy','x-frame-options','strict-transport-security'].map(key => [key,response.headers.get(key)]);
-            });
-            for (const [key,value] of securityHeaders) if (!value) fail(viewport.name + ' homepage missing security header ' + key);
-            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' homepage returns baseline security headers including HSTS');
+            const securityResponse = await context.request.get(apiBase + '/', { maxRedirects: 5 });
+            const securityHeaders = ['x-content-type-options','referrer-policy','x-frame-options','strict-transport-security']
+              .map(key => [key, securityResponse.headers()[key]]);
+            for (const [key,value] of securityHeaders) if (!value) fail(viewport.name + ' deployed homepage missing security header ' + key);
+            if (securityHeaders.every(([,value]) => value)) pass(viewport.name + ' deployed homepage returns baseline security headers including HSTS');
           }
           const title = await page.title();
           if (!title.trim()) fail(viewport.name + ' ' + route + ' has no document title');
@@ -161,10 +160,13 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             const hero = page.locator('.home-hero');
             if (!(await hero.isVisible())) fail(viewport.name + ' homepage redesigned hero is not visible');
             else pass(viewport.name + ' homepage redesigned hero is visible');
-            const heroImage = page.locator('.home-hero-laptop');
-            const heroImageLoaded = await heroImage.evaluate(img => img.complete && img.naturalWidth > 0);
-            if (!heroImageLoaded) fail(viewport.name + ' homepage hero product image did not load');
-            else pass(viewport.name + ' homepage hero product image loaded');
+            const heroLaptopImageCount = await page.locator('.home-hero-laptop').count();
+            if (heroLaptopImageCount) fail(viewport.name + ' homepage still shows the removed laptop hero image');
+            else pass(viewport.name + ' homepage hero has no decorative laptop image');
+            const heroCameraImage = page.locator('.home-camera-float img');
+            const heroCameraLoaded = await heroCameraImage.evaluate(img => img.complete && img.naturalWidth > 0);
+            if (!heroCameraLoaded) fail(viewport.name + ' homepage featured camera image did not load');
+            else pass(viewport.name + ' homepage featured camera image loaded');
             const shopCta = page.locator('.home-hero .home-button-primary');
             if (!(await shopCta.isVisible()) || (await shopCta.getAttribute('href')) !== 'laptops.html') fail(viewport.name + ' homepage shop CTA is missing or points to the wrong page');
             else pass(viewport.name + ' homepage shop CTA is visible and linked');
@@ -172,17 +174,17 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             if (await shortcuts.count() !== 3) fail(viewport.name + ' homepage should show three clear shop and learning shortcuts');
             else pass(viewport.name + ' homepage shows three category and learning shortcuts');
             const productGrids = page.locator('.home-product-grid');
-            if (await productGrids.count() !== 2) fail(viewport.name + ' homepage should show Latest at ElmiTech and Popular picks product grids');
+            if (await productGrids.count() !== 2) fail(viewport.name + ' homepage should show Recently added and More to explore product grids');
             else pass(viewport.name + ' homepage shows separate latest and popular product sections');
-            const latestSection = page.locator('.home-products').filter({hasText: 'Latest at ElmiTech'});
-            const popularSection = page.locator('.home-products').filter({hasText: 'Popular picks'});
+            const latestSection = page.locator('.home-products').filter({hasText: 'Recently added'});
+            const popularSection = page.locator('.home-products').filter({hasText: 'More to explore'});
             const latestProducts = await latestSection.locator('.cms-product-card').count();
             const popularProducts = await popularSection.locator('.cms-product-card').count();
-            if (!(await latestSection.getByRole('heading', {name: 'Latest at ElmiTech'}).count())) fail(viewport.name + ' homepage is missing the Latest at ElmiTech heading');
-            else if (!latestProducts) fail(viewport.name + ' Latest at ElmiTech did not render published products');
-            else pass(viewport.name + ' Latest at ElmiTech rendered ' + latestProducts + ' newest products');
-            if (!popularProducts) fail(viewport.name + ' Popular picks did not render products');
-            else pass(viewport.name + ' Popular picks rendered ' + popularProducts + ' other products');
+            if (!(await latestSection.getByRole('heading', {name: 'Recently added'}).count())) fail(viewport.name + ' homepage is missing the Recently added heading');
+            else if (!latestProducts) fail(viewport.name + ' Recently added did not render published products');
+            else pass(viewport.name + ' Recently added rendered ' + latestProducts + ' newest products');
+            if (!popularProducts) fail(viewport.name + ' More to explore did not render products');
+            else pass(viewport.name + ' More to explore rendered ' + popularProducts + ' other products');
             const homeProducts = await page.locator('.home-product-grid .cms-product-card').count();
             if (homeProducts < 3) fail(viewport.name + ' homepage did not render enough products from the published feed (found ' + homeProducts + ')');
             else pass(viewport.name + ' homepage rendered ' + homeProducts + ' published product cards');
