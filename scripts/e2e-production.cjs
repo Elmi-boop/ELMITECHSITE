@@ -160,10 +160,13 @@ const fail = (message) => { failures.push(message); console.error('FAIL ' + mess
             const hero = page.locator('.home-hero');
             if (!(await hero.isVisible())) fail(viewport.name + ' homepage redesigned hero is not visible');
             else pass(viewport.name + ' homepage redesigned hero is visible');
-            const heroImage = page.locator('.home-hero-laptop');
-            const heroImageLoaded = await heroImage.evaluate(img => img.complete && img.naturalWidth > 0);
-            if (!heroImageLoaded) fail(viewport.name + ' homepage hero product image did not load');
-            else pass(viewport.name + ' homepage hero product image loaded');
+            const heroLaptopImageCount = await page.locator('.home-hero-laptop').count();
+            if (heroLaptopImageCount) fail(viewport.name + ' homepage still shows the removed laptop hero image');
+            else pass(viewport.name + ' homepage hero has no decorative laptop image');
+            const heroCameraImage = page.locator('.home-camera-float img');
+            const heroCameraLoaded = await heroCameraImage.evaluate(img => img.complete && img.naturalWidth > 0);
+            if (!heroCameraLoaded) fail(viewport.name + ' homepage featured camera image did not load');
+            else pass(viewport.name + ' homepage featured camera image loaded');
             const shopCta = page.locator('.home-hero .home-button-primary');
             if (!(await shopCta.isVisible()) || (await shopCta.getAttribute('href')) !== 'laptops.html') fail(viewport.name + ' homepage shop CTA is missing or points to the wrong page');
             else pass(viewport.name + ' homepage shop CTA is visible and linked');
