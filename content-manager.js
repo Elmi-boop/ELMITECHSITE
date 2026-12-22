@@ -144,7 +144,7 @@
     });
     if (grid.childElementCount) copy.append(grid);
     if (item.warranty) copy.append(node('p', 'cms-detail-warranty', `Warranty: ${item.warranty}`));
-    const price = item.price ? `KSh ${Number(item.price).toLocaleString('en-KE')}` : (item.priceLabel || 'Ask us for today’s price');
+    const price = item.price ? (formatPrice(item.price) || item.priceLabel || 'Ask us for today’s price') : (item.priceLabel || 'Ask us for today’s price');
     copy.append(node('p', 'cms-detail-price', price));
     const ask = node('a', 'button button-dark cms-whatsapp-order', 'WhatsApp order');
     ask.href = whatsapp(item.name); ask.target = '_blank'; ask.rel = 'noreferrer'; copy.append(ask);
